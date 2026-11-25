@@ -1,6 +1,6 @@
 mlflow>=3,<4
 dvc>=3,<4
-scikit-learn>=1.5,<1.6
+scikit-learn>=1.7,<1.8
 pandas>=2.0
 pyyaml>=6.0
 joblib>=1.3
