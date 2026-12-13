@@ -143,4 +143,4 @@ Non réalisée.
 | Membre | Contributions |
 |---|---|
 | Ilyas Errifay | `MODEL_PATH`, Dockerfile v1 à v3, `.dockerignore`, `docker-compose.yml`, script de mesures, mesures sur son poste, rapport |
-| Othman Raji | À compléter par Othman |
+| Othman Raji | Aucune contribution au TP6 : injoignable le jour du rendu (13 décembre 2026) |
