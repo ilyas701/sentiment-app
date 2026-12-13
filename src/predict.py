@@ -5,6 +5,7 @@ Usage :
   python src/predict.py "Livraison rapide, très satisfait"
   >>> from predict import predict ; predict("texte")
 """
+import os
 import sys
 from functools import lru_cache
 from pathlib import Path
@@ -12,7 +13,9 @@ from typing import TypedDict
 
 import joblib
 
-MODELE = Path(__file__).resolve().parents[1] / "models" / "sentiment.joblib"
+# Le chemin vient de la variable MODEL_PATH (TP 6 : /models/sentiment.joblib dans le conteneur),
+# sinon du dossier models/ du dépôt, comme avant.
+MODELE = Path(os.getenv("MODEL_PATH", str(Path(__file__).resolve().parents[1] / "models" / "sentiment.joblib")))
 
 
 class Resultat(TypedDict):
@@ -26,7 +29,7 @@ class Resultat(TypedDict):
 def charger_modele():
     """Chargé une seule fois par processus, pas à chaque appel."""
     if not MODELE.exists():
-        raise FileNotFoundError("models/sentiment.joblib absent : lancez python src/train.py")
+        raise FileNotFoundError(f"modèle absent : {MODELE} (python src/train.py, ou montez le volume /models)")
     return joblib.load(MODELE)
 
 
