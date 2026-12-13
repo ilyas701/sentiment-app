@@ -26,6 +26,15 @@ from api.model import Prediction, SentimentClassifier, load_model
 from api.schemas import HealthResponse, PredictRequest, PredictResponse
 from api.securite import charger_cles
 
+# TP7 : le RAG est branché quand ses bibliothèques sont installées (poste du TP7). L'image Docker du TP6
+# et la CI ne les ont pas : l'API démarre alors sans les routes /v1/rag, comme avant.
+try:
+    from api.rag_router import router as rag_router
+    from rag.generate import RagPipeline
+    RAG_DISPONIBLE = True
+except ImportError:  # pragma: no cover  (dépend des bibliothèques installées)
+    RAG_DISPONIBLE = False
+
 load_dotenv()  # lit .env s'il existe ; ne remplace jamais une variable déjà définie
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger("sentiment_api")
@@ -40,6 +49,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         logger.warning("Aucune clé dans API_KEYS : les routes /v1 protégées répondront 401")
     app.state.classifier = load_model()
     logger.info("Modèle chargé : %s ; %d clé(s) d'API", app.state.classifier.model_name, nb_cles)
+    if RAG_DISPONIBLE and os.environ.get("RAG_ACTIF", "1") == "1":  # pragma: no cover
+        app.state.rag = RagPipeline()  # créé une fois : embeddings, index et client LLM (TP7)
     yield
     logger.info("Arrêt de l'API")
 
@@ -63,6 +74,8 @@ app.add_middleware(
     allow_headers=["Content-Type", "X-API-Key"],
 )
 app.include_router(v1.router)
+if RAG_DISPONIBLE:  # pragma: no cover  (TP7 : routes /v1/rag)
+    app.include_router(rag_router)
 
 # ---------------------------------------------------------------- erreurs
 CODES = {400: "REQUETE_INVALIDE", 401: "NON_AUTHENTIFIE", 403: "ACCES_REFUSE", 404: "INTROUVABLE",
