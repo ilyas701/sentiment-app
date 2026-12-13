@@ -1,0 +1,9 @@
+# Dépendances d'exécution de l'API : seulement ce que l'image doit contenir (TP6).
+fastapi==0.115.*
+uvicorn[standard]==0.30.*
+pydantic==2.9.*
+scikit-learn==1.5.*
+joblib==1.4.*
+# Ajouts du binôme : api/main.py importe dotenv, et numpy reste en 1.26 comme à l'entraînement du modèle
+python-dotenv==1.0.*
+numpy==1.26.*
