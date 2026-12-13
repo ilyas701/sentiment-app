@@ -1,0 +1,34 @@
+# Contrôle de version et environnements locaux
+.git
+.dvc
+.venv
+venv
+# Les environnements des sous-dossiers ne sont pas couverts par « .venv » (motif relatif à la racine)
+**/.venv
+# Caches Python
+__pycache__
+**/__pycache__
+*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+# Secrets et configuration locale
+.env
+# Le modèle est monté en volume, les données et tests ne servent pas à l'exécution
+models/
+data/
+tests/
+# Parties du dépôt sans rôle dans les images (MLOps, Java, client web, notebooks, paquets)
+mlops/
+java/
+web/
+notebooks/
+exemples/
+dist/
+# Fichiers de documentation et de déploiement
+*.md
+docs/
+etapes/
+docker-compose*.yml
+Dockerfile*
