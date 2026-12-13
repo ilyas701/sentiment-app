@@ -27,6 +27,8 @@ EXPERIENCE = "sentiment-app"
 
 def construire_pipeline(ngram_max: int, min_df: int, seed: int) -> Pipeline:
     """TF-IDF (mots et groupes de 1 à ngram_max mots) suivi d'une régression logistique."""
+    if ngram_max < 1:  # exercice de l'étape 9 : sans ce test, ngram_range=(1, 0) passe sans erreur
+        raise ValueError(f"ngram_max doit valoir au moins 1 (reçu : {ngram_max})")
     return Pipeline([
         ("tfidf", TfidfVectorizer(ngram_range=(1, ngram_max), min_df=min_df, sublinear_tf=True)),
         ("clf", LogisticRegression(max_iter=1000, class_weight="balanced", random_state=seed)),
