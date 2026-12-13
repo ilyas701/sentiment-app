@@ -16,6 +16,10 @@ models/*
 !models/metrics.json
 data/*
 !data/.gitkeep
+# TP7 : le corpus et le jeu d'évaluation sont versionnés, pas l'index (il se régénère)
+!data/corpus/
+!data/eval/
+data/chroma/
 !data/sample_reviews.csv
 mlruns/
 mlflow.db
