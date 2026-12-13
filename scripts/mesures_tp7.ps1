@@ -8,7 +8,10 @@ Ce que le script fait de lui-meme : installer les bibliotheques du RAG si elles 
 qwen2.5:3b et le modele d'embedding si besoin, completer .env (sans jamais l'afficher), lancer et
 arreter l'API, regler RAG_SEUIL d'apres la mesure du T7. Les fichiers modifies pour une experience
 (rag\chunking.py, corpus piege) sont remis en etat, meme si le script est interrompu.
+    .\scripts\mesures_tp7.ps1 -SeulementT8   # rejoue T8 seul (journal : docs\mesures_tp7_t8.txt)
 #>
+param([switch]$SeulementT8)
+
 $ErrorActionPreference = "Continue"
 $Racine = Split-Path -Parent $PSScriptRoot
 Set-Location $Racine
@@ -17,7 +20,7 @@ $env:PYTHONUTF8 = "1"
 $env:PYTHONIOENCODING = "utf-8"
 $Utf8 = New-Object System.Text.UTF8Encoding($false)
 $Inv = [Globalization.CultureInfo]::InvariantCulture
-$Journal = Join-Path $Racine "docs\mesures_tp7.txt"
+$Journal = Join-Path $Racine $(if ($SeulementT8) { "docs\mesures_tp7_t8.txt" } else { "docs\mesures_tp7.txt" })
 [IO.File]::WriteAllText($Journal, "", $Utf8)
 $Sauvegardes = Join-Path $env:TEMP "tp7_sauvegardes"
 New-Item -ItemType Directory -Force $Sauvegardes | Out-Null
@@ -75,7 +78,20 @@ function ApiPrete {
     catch { return $false }
 }
 
+function LibererPort {
+    # Sous Windows, python.exe du .venv lance un processus enfant : c'est lui qui garde le port 8000
+    foreach ($c in @(Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue)) {
+        $p = Get-Process -Id $c.OwningProcess -ErrorAction SilentlyContinue
+        if ($p -and $p.ProcessName -match "^python") {
+            Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+            Log "  processus python $($p.Id) arrete (il tenait le port 8000)"
+        } elseif ($p) { Log "  ATTENTION : le port 8000 est tenu par $($p.ProcessName) ($($p.Id)), non arrete" }
+    }
+    Start-Sleep -Seconds 1
+}
+
 function DemarrerApi([string]$appli) {
+    LibererPort
     $out = Join-Path $env:TEMP "tp7_api_out.txt"
     $err = Join-Path $env:TEMP "tp7_api_err.txt"
     Log "> uvicorn $appli --port 8000 (en arriere-plan)"
@@ -96,6 +112,7 @@ function ArreterApi {
         Start-Sleep -Seconds 2
     }
     $script:Api = $null
+    LibererPort
 }
 
 function Rag([string]$question, [switch]$Brut) {
@@ -114,6 +131,10 @@ Restaurer (Join-Path $Racine "rag\chunking.py")
 Remove-Item Env:RAG_NETTOYER, Env:LLM_BASE_URL, Env:LLM_MODEL -ErrorAction SilentlyContinue
 
 try {
+  if ($SeulementT8) {
+    Titre "T8 seul (-SeulementT8)"
+    . (Join-Path $Racine "outils_tp7.ps1")
+  } else {
     # -------------------------------------------------------------- T0
     Titre "T0 : prerequis"
     Log ("Date : " + (Get-Date -Format "yyyy-MM-dd HH:mm") + " ; PowerShell " + $PSVersionTable.PSVersion)
@@ -121,6 +142,7 @@ try {
     $ram = [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
     Log "Machine : $proc ; RAM $ram Go"
 
+    LibererPort
     if (Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue) {
         Log "ARRET : le port 8000 est deja occupe (uvicorn lance a la main, ou docker compose du TP6 ?). Liberez-le puis relancez."
         exit 1
@@ -269,6 +291,7 @@ try {
         Log "2 questions ajoutees a data\eval\questions.jsonl"
     }
     Py -m rag.eval --recherche
+  }
 
     # -------------------------------------------------------------- T8
     Titre "T8 : injections, SANS nettoyage"
