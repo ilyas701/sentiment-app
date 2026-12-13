@@ -13,3 +13,5 @@
 {"question": "Quelle note ai-je obtenue au TP3 ?", "sources": [], "sections": [], "mots_cles": [], "hors_corpus": true}
 {"question": "Quel est le prix d'un billet d'avion Casablanca-Paris ?", "sources": [], "sections": [], "mots_cles": [], "hors_corpus": true}
 {"question": "Combien de paramètres compte le modèle GPT-4 ?", "sources": [], "sections": [], "mots_cles": [], "hors_corpus": true}
+{"question": "Quelle variable empêche la bibliothèque d'embeddings de se connecter à Internet ?", "sources": ["Chapitre4_support.md", "TP7_prerequis.md"], "sections": ["3.7", "5.5", "5.", "6."], "mots_cles": ["HF_HUB_OFFLINE"], "hors_corpus": false}
+{"question": "Quel joueur a remporté le Ballon d'or 2023 ?", "sources": [], "sections": [], "mots_cles": [], "hors_corpus": true}

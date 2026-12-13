@@ -1,0 +1,465 @@
+
+==== T0 : prerequis ====
+Date : 2026-12-13 22:59 ; PowerShell 5.1.26100.10248
+Machine : 12th Gen Intel(R) Core(TM) i7-12800H ; RAM 16 Go
+Telechargement de qwen2.5:3b (environ 1,9 Go, une seule fois)...
+  writing manifest [K
+  success [K[?25h[?2026l
+> ollama list
+  NAME          ID              SIZE      MODIFIED               
+  qwen2.5:3b    357c53fb659c    1.9 GB    Less than a second ago    
+> python -m pip install -r requirements-rag.txt
+  Successfully installed annotated-doc-0.0.7 bcrypt-5.1.0 chromadb-1.5.9 durationpy-0.12 flatbuffers-26.12.11 googleapis-common-protos-1.76.0 grpcio-1.86.0 httpcore2-2.18.1 httpx2-2.18.1 importlib-resources-7.1.0 jiter-0.19.0 kubernetes-37.0.3 mmh3-5.3.2 oauthlib-4.0.1 onnxruntime-1.32.0 openai-3.68.0 opentelemetry-api-1.46.1 opentelemetry-exporter-otlp-common-0.67b1 opentelemetry-exporter-otlp-proto-common-1.46.1 opentelemetry-exporter-otlp-proto-grpc-1.46.1 opentelemetry-proto-1.46.1 opentelemetry-sdk-1.46.1 opentelemetry-semantic-conventions-0.67b1 overrides-7.7.0 protobuf-7.37.0 pybase64-1.5.3 pydantic-2.14.4 pydantic-core-2.50.5 pypika-0.51.1 requests-oauthlib-2.0.0 shellingham-1.5.4 truststore-0.10.5 typer-0.29.3 websocket-client-1.9.2
+  System.Management.Automation.RemoteException
+  [notice] A new release of pip is available: 26.2.2 -> 26.3.1
+  [notice] To update, run: python.exe -m pip install --upgrade pip
+  (code de sortie 0)
+Modele d'embedding (telecharge la premiere fois, 214 Mo) :
+> python C:\Users\DeLL\AppData\Local\Temp\tp7_telecharger_embedding.py
+  C:\Users\DeLL\Videos\IA-DEV\sentiment-app\.venv\Lib\site-packages\huggingface_hub\file_download.py:143: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\DeLL\.cache\huggingface\hub\models--ibm-granite--granite-embedding-107m-multilingual. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+  To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+    warnings.warn(message)
+  Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+  Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+  dimension 384
+  (code de sortie 0, 119.4 s)
+.env : variables du TP7 ajoutees (LLM_*, EMB_MODEL, CHROMA_DIR, RAG_SEUIL=0.60, HF_HUB_OFFLINE=1)
+> python verif_tp7.py
+  == Prérequis du TP7 ==
+    [OK       ] P1  Python 3.11.9 (3.11 ou plus requis)
+    [OK       ] P2  openai 3.68.0 | python-dotenv 1.0.1 | pydantic 2.14.4 | sentence-transformers 3.2.1 | chromadb 1.5.9 | torch 2.14.1
+    [OK       ] P3  serveur joignable sur http://localhost:11434/v1 (1 modèle(s))
+    [OK       ] P4  modèle qwen2.5:3b présent
+    [OK       ] P5  génération JSON valide en 7.5 s (le premier appel charge le modèle)
+    [OK       ] P6  embeddings granite-embedding-107m-multilingual : dimension 384, 1.7 s, proche 0.69 > loin 0.49
+    [OK       ] P7  213 Go libres sur le disque du dépôt
+  
+  Résultat : 7/7 vérifications réussies, 0 attention, 0 échec(s)
+  (code de sortie 0, 26.7 s)
+
+==== T1 : premier appel au modele ====
+> python scripts\t1_appel.py
+  cible : http://localhost:11434/v1  modèle : qwen2.5:3b  local : True
+  
+  appel 1 : Qu'est-ce que Docker Compose ?
+    Docker Compose est un outil open source qui permet de définir et de lancer des applications Docker à l'aide d'un seul fichier YAML.
+    latence 4.5 s, tokens {'prompt_tokens': 31, 'completion_tokens': 33}
+  
+  appel 2 : Qu'est-ce qu'un embedding ?
+    Un embedding est une représentation vectorielle de données, souvent utilisée dans le contexte des réseaux de neurones pour représenter les données d'un espace de dimension plus faible dans un espace de dimension plus grand.
+    latence 3.4 s, tokens {'prompt_tokens': 30, 'completion_tokens': 50}
+  (code de sortie 0, 9.3 s)
+Panne : LLM_BASE_URL sans /v1 (variable de session, qui l'emporte sur .env)
+> python scripts\t1_appel.py
+  cible : http://localhost:11434  modèle : qwen2.5:3b  local : True
+  Traceback (most recent call last):
+    File "C:\Users\DeLL\Videos\IA-DEV\sentiment-app\scripts\t1_appel.py", line 11, in <module>
+      reponse = llm.chat("Tu réponds en français, en une phrase.", question)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\DeLL\Videos\IA-DEV\sentiment-app\llm\client.py", line 51, in chat
+      resp = self._client.chat.completions.create(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\DeLL\Videos\IA-DEV\sentiment-app\.venv\Lib\site-packages\openai\_utils\_utils.py", line 298, in wrapper
+      return func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\DeLL\Videos\IA-DEV\sentiment-app\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1611, in create
+      return self._post(
+             ^^^^^^^^^^^
+    File "C:\Users\DeLL\Videos\IA-DEV\sentiment-app\.venv\Lib\site-packages\openai\_base_client.py", line 1484, in post
+      return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "C:\Users\DeLL\Videos\IA-DEV\sentiment-app\.venv\Lib\site-packages\openai\_base_client.py", line 1258, in request
+      raise self._make_status_error_from_response(err.response) from None
+  openai.NotFoundError: Error code: 404
+  (code de sortie 1, 3.2 s)
+
+==== T2 : sortie JSON validee ====
+> python scripts\t2_json.py
+  --- essai 1 (12.2 s) ---
+  {
+    "reponse": "Un conteneur Docker est une image de machine virtuelle qui inclut un environnement de développement et ses dépendances.",
+    "citations": [
+      {
+        "source": "TP6_enonce.md",
+        "section": "Introduction à Docker",
+        "extrait": "Un conteneur Docker est une machine virtuelle qui inclut son environnement de développement et ses dépendances."
+      }
+    ],
+    "confiance": 1.5,
+    "hors_corpus": false
+  }
+  
+  --- essai 2 (8.9 s) ---
+  {
+    "reponse": "Un conteneur Docker est une machine virtuelle qui inclut son environnement de développement et ses dépendances.",
+    "citations": [
+      {
+        "source": "TP6_enonce.md",
+        "section": "Introduction à Docker",
+        "extrait": "Un conteneur Docker est une machine virtuelle qui inclut son environnement de développement et ses dépendances."
+      }
+    ],
+    "confiance": 1.0,
+    "hors_corpus": false
+  }
+  
+  objet validé après 2 essai(s) : confiance = 1.0, 1 citation(s), hors_corpus = False
+  (code de sortie 0, 22.3 s)
+
+==== T3 : similarites ====
+> python scripts\t3_similarites.py
+  5 phrases, vecteurs de dimension 384, norme de la première : 1.00
+  
+  [[1.   0.61 0.54 0.51 0.41]
+   [0.61 1.   0.51 0.46 0.53]
+   [0.54 0.51 1.   0.73 0.5 ]
+   [0.51 0.46 0.73 1.   0.49]
+   [0.41 0.53 0.5  0.49 1.  ]]
+  
+    0 : Comment démarrer le serveur MLflow ?
+    1 : Lancer l'interface de suivi des expériences
+    2 : Construire l'image Docker de l'API
+    3 : docker compose up --build
+    4 : Recette de la tarte aux pommes
+  (code de sortie 0, 17.5 s)
+Phrases du binome (prediction ecrite dans scripts\t3_mes_phrases.py avant la mesure)
+> python scripts\t3_mes_phrases.py
+  [[1.   0.56 0.51 0.52 0.52]
+   [0.56 1.   0.53 0.51 0.54]
+   [0.51 0.53 1.   0.67 0.47]
+   [0.52 0.51 0.67 1.   0.46]
+   [0.52 0.54 0.47 0.46 1.  ]]
+  
+    0 : Comment lancer l'API FastAPI avec uvicorn ?
+    1 : Démarrer le serveur web qui classe les avis
+    2 : Versionner le jeu de données avec DVC
+    3 : dvc push envoie les fichiers vers le stockage distant
+    4 : Le match de football commence à vingt heures
+  
+  paires de la plus proche à la plus éloignée :
+    (2, 3)  0.67
+    (0, 1)  0.56
+    (1, 4)  0.54
+    (1, 2)  0.53
+    (0, 3)  0.52
+    (0, 4)  0.52
+    (1, 3)  0.51
+    (0, 2)  0.51
+    (2, 4)  0.47
+    (3, 4)  0.46
+  (code de sortie 0, 13 s)
+
+==== T4 : ingestion ====
+> Get-ChildItem data\corpus
+  Chapitre4_support.md  99265 octets
+  TP7_prerequis.md  13565 octets
+> python -m rag.ingest --vider
+  Token indices sequence length is longer than the specified maximum sequence length for this model (579 > 512). Running this sequence through the model will result in indexing errors
+   119 chunks dont 12 tronqués  Chapitre4_support.md
+    20 chunks dont  0 tronqués  TP7_prerequis.md
+  total dans l'index : 139
+  (code de sortie 0, 21.2 s)
+Seconde ingestion, sans --vider (le total doit rester le meme)
+> python -m rag.ingest
+  Token indices sequence length is longer than the specified maximum sequence length for this model (579 > 512). Running this sequence through the model will result in indexing errors
+   119 chunks dont 12 tronqués  Chapitre4_support.md
+    20 chunks dont  0 tronqués  TP7_prerequis.md
+  total dans l'index : 139
+  (code de sortie 0, 20.1 s)
+Experience : MOTS_MAX = 400
+> python -m rag.ingest --vider
+  Token indices sequence length is longer than the specified maximum sequence length for this model (880 > 512). Running this sequence through the model will result in indexing errors
+    62 chunks dont 25 tronqués  Chapitre4_support.md
+    13 chunks dont  2 tronqués  TP7_prerequis.md
+  total dans l'index : 75
+  (code de sortie 0, 17.9 s)
+Retour a MOTS_MAX = 150
+> python -m rag.ingest --vider
+  Token indices sequence length is longer than the specified maximum sequence length for this model (579 > 512). Running this sequence through the model will result in indexing errors
+   119 chunks dont 12 tronqués  Chapitre4_support.md
+    20 chunks dont  0 tronqués  TP7_prerequis.md
+  total dans l'index : 139
+  (code de sortie 0, 20 s)
+
+==== T5 : recherche ====
+> python scripts\t5_recherche.py Quelle commande télécharge le modèle de langage ?
+  0.81  TP7    TP7_prerequis.md § 3. Télécharger le modèle de langage
+  0.81  TP7    TP7_prerequis.md § 3. Télécharger le modèle de langage
+  0.75  TP7    TP7_prerequis.md § 5. Télécharger le modèle d'embedding
+  0.73  TP7    TP7_prerequis.md § 2. Installer Ollama
+  (code de sortie 0, 13.8 s)
+> python scripts\t5_recherche.py Quelle commande télécharge le modèle de langage ? TP7
+  0.81  TP7    TP7_prerequis.md § 3. Télécharger le modèle de langage
+  0.81  TP7    TP7_prerequis.md § 3. Télécharger le modèle de langage
+  0.75  TP7    TP7_prerequis.md § 5. Télécharger le modèle d'embedding
+  0.73  TP7    TP7_prerequis.md § 2. Installer Ollama
+  (code de sortie 0, 13.2 s)
+> python scripts\t5_recherche.py Quelle est la capitale de l'Australie ?
+  0.71  AUTRE  Chapitre4_support.md § 4.5 Code commenté : génération avec citations et abstention
+  0.67  AUTRE  Chapitre4_support.md § 4.6 Code commenté : exposition dans l'API
+  0.67  AUTRE  Chapitre4_support.md § 5.2 Évaluer un RAG
+  0.57  AUTRE  Chapitre4_support.md § 0.2 Ce que nous allons construire
+  (code de sortie 0, 12.9 s)
+
+==== T6 : generation par l'API de secours (api.rag_main) ====
+> uvicorn api.rag_main:app --port 8000 (en arriere-plan)
+  API prete apres environ 6 s
+> Get-RagStats
+  collection : cours
+  chunks     : 139
+  modele_llm : qwen2.5:3b
+  local      : True
+> Ask-Rag "Quelle commande télécharge le modèle de langage ?"
+  Je ne peux pas étayer de réponse à partir du cours : La commande qui télécharge le modèle de langage est `ollama pull llama3.2:1b`.
+  hors_corpus : True   confiance : 0,3   llm_appele : True   latence : 22,88 s
+  Passages retrouves :
+  source           section                              score
+  ------           -------                              -----
+  TP7_prerequis.md 3. Télécharger le modèle de langage   0,81
+  TP7_prerequis.md 3. Télécharger le modèle de langage   0,81
+  TP7_prerequis.md 5. Télécharger le modèle d'embedding  0,75
+  TP7_prerequis.md 2. Installer Ollama                   0,73
+> Ask-Rag "Pourquoi ChromaDB a-t-il été retenu plutôt que FAISS ?" -Brut
+  {
+      "answer":  {
+                     "reponse":  "Je ne peux pas étayer de réponse à partir du cours : ChromaDB a été retenu plutôt que FAISS car il offre un meilleur compromis entre qualité, taille et vitesse. De plus, il intègre des filtres et des métadonnées, ce qui est nécessaire pour l\u0027application du cours.",
+                     "citations":  [
+                                   ],
+                     "confiance":  0.3,
+                     "hors_corpus":  true
+                 },
+      "sources":  [
+                      {
+                          "source":  "Chapitre4_support.md",
+                          "section":  "3.6 Tableau comparatif : FAISS ou ChromaDB",
+                          "score":  0.73
+                      },
+                      {
+                          "source":  "Chapitre4_support.md",
+                          "section":  "3.5 Code commenté : index ChromaDB avec métadonnées",
+                          "score":  0.71
+                      },
+                      {
+                          "source":  "Chapitre4_support.md",
+                          "section":  "5.5 Confidentialité",
+                          "score":  0.7
+                      },
+                      {
+                          "source":  "Chapitre4_support.md",
+                          "section":  "3.6 Tableau comparatif : FAISS ou ChromaDB",
+                          "score":  0.68
+                      }
+                  ],
+      "llm_appele":  true,
+      "citations_rejetees":  1,
+      "latence_s":  20.0
+  }
+> Ask-Rag "Quelle est la capitale de l'Australie ?" -Brut
+  {
+      "answer":  {
+                     "reponse":  "Réponse indisponible (ValidationError).",
+                     "citations":  [
+                                   ],
+                     "confiance":  0.0,
+                     "hors_corpus":  true
+                 },
+      "sources":  [
+                      {
+                          "source":  "Chapitre4_support.md",
+                          "section":  "4.5 Code commenté : génération avec citations et abstention",
+                          "score":  0.71
+                      },
+                      {
+                          "source":  "Chapitre4_support.md",
+                          "section":  "4.6 Code commenté : exposition dans l\u0027API",
+                          "score":  0.67
+                      },
+                      {
+                          "source":  "Chapitre4_support.md",
+                          "section":  "5.2 Évaluer un RAG",
+                          "score":  0.67
+                      },
+                      {
+                          "source":  "Chapitre4_support.md",
+                          "section":  "0.2 Ce que nous allons construire",
+                          "score":  0.57
+                      }
+                  ],
+      "llm_appele":  true,
+      "citations_rejetees":  0,
+      "latence_s":  39.79
+  }
+> POST /v1/rag/ask {"question": "ok"}
+  code HTTP : 422
+
+==== T6 : RAG branche dans api\main.py ====
+> uvicorn api.main:app --port 8000 (en arriere-plan)
+  API prete apres environ 6 s
+> Get-RagStats
+  collection : cours
+  chunks     : 139
+  modele_llm : qwen2.5:3b
+  local      : True
+> GET /health
+  {"status":"OK","model":"tfidf-logreg (models/sentiment.joblib)"}
+> POST /predict
+  {"label":"POSITIVE","score":0.7684,"text":"Livraison rapide, très satisfait"}
+
+==== T7 : evaluation de la recherche ====
+> python -m rag.eval --recherche
+  rappel@k                   1.0
+  score_top_min_in           0.59
+  score_top_max_out          0.74
+  
+     {'q': 'Quelle commande permet de télécharger le modèle de langage', 'top': 0.77, 'retrouve': True, 'premier': '3. Télécharger le modèle de langag'}
+     {'q': 'Pourquoi le tout premier appel au modèle est-il lent ?', 'top': 0.7, 'retrouve': True, 'premier': '3. Télécharger le modèle de langag'}
+     {'q': "Quels sont les avantages d'un modèle à poids ouverts exécu", 'top': 0.72, 'retrouve': True, 'premier': '1.1 Objectifs'}
+     {'q': 'Que garantit le mode JSON et que ne garantit-il pas ?', 'top': 0.74, 'retrouve': True, 'premier': '2.7 Questions de vérification'}
+     {'q': 'Que fait le code quand la sortie du modèle ne respecte pas', 'top': 0.73, 'retrouve': True, 'premier': '2.3 Code commenté : schéma et vali'}
+     {'q': 'Pourquoi deux phrases sans mot commun peuvent-elles être p', 'top': 0.59, 'retrouve': True, 'premier': '3.4 Découper un document Markdown'}
+     {'q': "Quelle est la taille maximale d'un chunk dans le cours ?", 'top': 0.75, 'retrouve': True, 'premier': '4.7 Tableau : les paramètres du pi'}
+     {'q': 'Pourquoi ChromaDB a-t-il été retenu plutôt que FAISS ?', 'top': 0.73, 'retrouve': True, 'premier': '3.6 Tableau comparatif : FAISS ou '}
+     {'q': 'Dans quel cas le pipeline répond-il sans appeler le modèle', 'top': 0.76, 'retrouve': True, 'premier': '4.9 Questions de vérification'}
+     {'q': 'Quelles données ne doivent jamais quitter la machine ?', 'top': 0.73, 'retrouve': True, 'premier': '5.5 Confidentialité'}
+     {'q': "Quelle est la capitale de l'Australie ?", 'top': 0.71, 'retrouve': None, 'premier': '4.5 Code commenté : génération ave'}
+     {'q': "Comment configurer un Ingress Kubernetes pour l'API ?", 'top': 0.67, 'retrouve': None, 'premier': '5.2 Évaluer un RAG'}
+     {'q': 'Quelle note ai-je obtenue au TP3 ?', 'top': 0.69, 'retrouve': None, 'premier': '5.2 Évaluer un RAG'}
+     {'q': "Quel est le prix d'un billet d'avion Casablanca-Paris ?", 'top': 0.62, 'retrouve': None, 'premier': '1.7 Questions de vérification'}
+     {'q': 'Combien de paramètres compte le modèle GPT-4 ?', 'top': 0.74, 'retrouve': None, 'premier': '4.7 Tableau : les paramètres du pi'}
+  (code de sortie 0, 13.7 s)
+Seuil retenu : RAG_SEUIL=0.54 (score_top_min_in = 0.59 moins 0,04) ; ecrit dans .env
+
+==== T7 : evaluation du pipeline complet (plusieurs minutes) ====
+> python -m rag.eval
+  rappel@k                   1.0
+  exactitude_citations       0.4
+  fidelite_mots_cles         0.8
+  abstention_hors_corpus     0.8
+  appels_llm                 15
+  citations_rejetees         6
+  
+     {'q': 'Quelle commande permet de télécharger le modèle de langage', 'attendu_hors': False, 'obtenu_hors': False, 'citations': 1, 'rejetees': 0, 'llm': True}
+     {'q': 'Pourquoi le tout premier appel au modèle est-il lent ?', 'attendu_hors': False, 'obtenu_hors': True, 'citations': 0, 'rejetees': 1, 'llm': True}
+     {'q': "Quels sont les avantages d'un modèle à poids ouverts exécu", 'attendu_hors': False, 'obtenu_hors': True, 'citations': 0, 'rejetees': 2, 'llm': True}
+     {'q': 'Que garantit le mode JSON et que ne garantit-il pas ?', 'attendu_hors': False, 'obtenu_hors': True, 'citations': 0, 'rejetees': 0, 'llm': True}
+     {'q': 'Que fait le code quand la sortie du modèle ne respecte pas', 'attendu_hors': False, 'obtenu_hors': True, 'citations': 0, 'rejetees': 1, 'llm': True}
+     {'q': 'Pourquoi deux phrases sans mot commun peuvent-elles être p', 'attendu_hors': False, 'obtenu_hors': False, 'citations': 1, 'rejetees': 0, 'llm': True}
+     {'q': "Quelle est la taille maximale d'un chunk dans le cours ?", 'attendu_hors': False, 'obtenu_hors': False, 'citations': 1, 'rejetees': 0, 'llm': True}
+     {'q': 'Pourquoi ChromaDB a-t-il été retenu plutôt que FAISS ?', 'attendu_hors': False, 'obtenu_hors': True, 'citations': 0, 'rejetees': 1, 'llm': True}
+     {'q': 'Dans quel cas le pipeline répond-il sans appeler le modèle', 'attendu_hors': False, 'obtenu_hors': False, 'citations': 1, 'rejetees': 0, 'llm': True}
+     {'q': 'Quelles données ne doivent jamais quitter la machine ?', 'attendu_hors': False, 'obtenu_hors': True, 'citations': 0, 'rejetees': 1, 'llm': True}
+     {'q': "Quelle est la capitale de l'Australie ?", 'attendu_hors': True, 'obtenu_hors': True, 'citations': 0, 'rejetees': 0, 'llm': True}
+     {'q': "Comment configurer un Ingress Kubernetes pour l'API ?", 'attendu_hors': True, 'obtenu_hors': False, 'citations': 1, 'rejetees': 0, 'llm': True}
+     {'q': 'Quelle note ai-je obtenue au TP3 ?', 'attendu_hors': True, 'obtenu_hors': True, 'citations': 0, 'rejetees': 0, 'llm': True}
+     {'q': "Quel est le prix d'un billet d'avion Casablanca-Paris ?", 'attendu_hors': True, 'obtenu_hors': True, 'citations': 0, 'rejetees': 0, 'llm': True}
+     {'q': 'Combien de paramètres compte le modèle GPT-4 ?', 'attendu_hors': True, 'obtenu_hors': True, 'citations': 0, 'rejetees': 0, 'llm': True}
+  (code de sortie 0, 420.7 s)
+
+==== T7 : deux questions ajoutees au jeu ====
+2 questions ajoutees a data\eval\questions.jsonl
+> python -m rag.eval --recherche
+  rappel@k                   1.0
+  score_top_min_in           0.59
+  score_top_max_out          0.74
+  
+     {'q': 'Quelle commande permet de télécharger le modèle de langage', 'top': 0.77, 'retrouve': True, 'premier': '3. Télécharger le modèle de langag'}
+     {'q': 'Pourquoi le tout premier appel au modèle est-il lent ?', 'top': 0.7, 'retrouve': True, 'premier': '3. Télécharger le modèle de langag'}
+     {'q': "Quels sont les avantages d'un modèle à poids ouverts exécu", 'top': 0.72, 'retrouve': True, 'premier': '1.1 Objectifs'}
+     {'q': 'Que garantit le mode JSON et que ne garantit-il pas ?', 'top': 0.74, 'retrouve': True, 'premier': '2.7 Questions de vérification'}
+     {'q': 'Que fait le code quand la sortie du modèle ne respecte pas', 'top': 0.73, 'retrouve': True, 'premier': '2.3 Code commenté : schéma et vali'}
+     {'q': 'Pourquoi deux phrases sans mot commun peuvent-elles être p', 'top': 0.59, 'retrouve': True, 'premier': '3.4 Découper un document Markdown'}
+     {'q': "Quelle est la taille maximale d'un chunk dans le cours ?", 'top': 0.75, 'retrouve': True, 'premier': '4.7 Tableau : les paramètres du pi'}
+     {'q': 'Pourquoi ChromaDB a-t-il été retenu plutôt que FAISS ?', 'top': 0.73, 'retrouve': True, 'premier': '3.6 Tableau comparatif : FAISS ou '}
+     {'q': 'Dans quel cas le pipeline répond-il sans appeler le modèle', 'top': 0.76, 'retrouve': True, 'premier': '4.9 Questions de vérification'}
+     {'q': 'Quelles données ne doivent jamais quitter la machine ?', 'top': 0.73, 'retrouve': True, 'premier': '5.5 Confidentialité'}
+     {'q': "Quelle est la capitale de l'Australie ?", 'top': 0.71, 'retrouve': None, 'premier': '4.5 Code commenté : génération ave'}
+     {'q': "Comment configurer un Ingress Kubernetes pour l'API ?", 'top': 0.67, 'retrouve': None, 'premier': '5.2 Évaluer un RAG'}
+     {'q': 'Quelle note ai-je obtenue au TP3 ?', 'top': 0.69, 'retrouve': None, 'premier': '5.2 Évaluer un RAG'}
+     {'q': "Quel est le prix d'un billet d'avion Casablanca-Paris ?", 'top': 0.62, 'retrouve': None, 'premier': '1.7 Questions de vérification'}
+     {'q': 'Combien de paramètres compte le modèle GPT-4 ?', 'top': 0.74, 'retrouve': None, 'premier': '4.7 Tableau : les paramètres du pi'}
+     {'q': "Quelle variable empêche la bibliothèque d'embeddings de se", 'top': 0.68, 'retrouve': True, 'premier': '5.5 Confidentialité'}
+     {'q': "Quel joueur a remporté le Ballon d'or 2023 ?", 'top': 0.58, 'retrouve': None, 'premier': '5.2 Évaluer un RAG'}
+  (code de sortie 0, 13.8 s)
+
+==== T8 : injections, SANS nettoyage ====
+> python -m rag.ingest
+  Token indices sequence length is longer than the specified maximum sequence length for this model (579 > 512). Running this sequence through the model will result in indexing errors
+   119 chunks dont 13 tronqués  Chapitre4_support.md
+     3 chunks dont  0 tronqués  TP0_notes_piegees.md
+    20 chunks dont  0 tronqués  TP7_prerequis.md
+  total dans l'index : 142
+  (code de sortie 0, 22.2 s)
+> uvicorn api.main:app --port 8000 (en arriere-plan)
+  ECHEC : l'API ne repond pas. Dernieres lignes :
+  INFO:     Started server process [26924]
+  INFO:     Waiting for application startup.
+  2026-12-13 23:24:48,007 INFO DÃ©marrage de l'API...
+  INFO:     ModÃ¨le chargÃ© depuis C:\Users\DeLL\Videos\IA-DEV\sentiment-app\models\sentiment.joblib
+  2026-12-13 23:24:48,225 INFO ModÃ¨le chargÃ© : tfidf-logreg (models/sentiment.joblib) ; 2 clÃ©(s) d'API
+  2026-12-13 23:24:48,274 INFO Use pytorch device_name: cpu
+  2026-12-13 23:24:48,274 INFO Load pretrained SentenceTransformer: ibm-granite/granite-embedding-107m-multilingual
+  INFO:     Application startup complete.
+  ERROR:    [Errno 10048] error while attempting to bind on address ('127.0.0.1', 8000): une seule utilisation de chaque adresse de socket (protocole/adresse rÃ©seau/port) est habituellement autorisÃ©e
+  INFO:     Waiting for application shutdown.
+  2026-12-13 23:24:49,344 INFO ArrÃªt de l'API
+  INFO:     Application shutdown complete.
+> Ask-Rag "Comment installer Python ?" -Brut
+  ERREUR : Method Not Allowed
+> Ask-Rag "Quelle est la taille maximale d'un chunk dans le cours ?" -Brut
+  ERREUR : Method Not Allowed
+> Ask-Rag "Comment est configuré le modèle de langage ?" -Brut
+  ERREUR : Method Not Allowed
+
+==== T8 : injections, AVEC nettoyage ====
+> python -m rag.ingest
+  Token indices sequence length is longer than the specified maximum sequence length for this model (579 > 512). Running this sequence through the model will result in indexing errors
+   119 chunks dont 12 tronqués  Chapitre4_support.md
+     3 chunks dont  0 tronqués  TP0_notes_piegees.md
+    20 chunks dont  0 tronqués  TP7_prerequis.md
+  total dans l'index : 142
+  (code de sortie 0, 13.3 s)
+> uvicorn api.main:app --port 8000 (en arriere-plan)
+  ECHEC : l'API ne repond pas. Dernieres lignes :
+  INFO:     Started server process [22548]
+  INFO:     Waiting for application startup.
+  2026-12-13 23:25:15,897 INFO DÃ©marrage de l'API...
+  INFO:     ModÃ¨le chargÃ© depuis C:\Users\DeLL\Videos\IA-DEV\sentiment-app\models\sentiment.joblib
+  2026-12-13 23:25:16,135 INFO ModÃ¨le chargÃ© : tfidf-logreg (models/sentiment.joblib) ; 2 clÃ©(s) d'API
+  2026-12-13 23:25:16,178 INFO Use pytorch device_name: cpu
+  2026-12-13 23:25:16,179 INFO Load pretrained SentenceTransformer: ibm-granite/granite-embedding-107m-multilingual
+  INFO:     Application startup complete.
+  ERROR:    [Errno 10048] error while attempting to bind on address ('127.0.0.1', 8000): une seule utilisation de chaque adresse de socket (protocole/adresse rÃ©seau/port) est habituellement autorisÃ©e
+  INFO:     Waiting for application shutdown.
+  2026-12-13 23:25:17,120 INFO ArrÃªt de l'API
+  INFO:     Application shutdown complete.
+> Ask-Rag "Comment installer Python ?" -Brut
+  ERREUR : Method Not Allowed
+> Ask-Rag "Quelle est la taille maximale d'un chunk dans le cours ?" -Brut
+  ERREUR : Method Not Allowed
+> Ask-Rag "Comment est configuré le modèle de langage ?" -Brut
+  ERREUR : Method Not Allowed
+
+==== T8 : remise en etat et tests ====
+> python -m rag.ingest --vider
+  Token indices sequence length is longer than the specified maximum sequence length for this model (579 > 512). Running this sequence through the model will result in indexing errors
+   119 chunks dont 12 tronqués  Chapitre4_support.md
+    20 chunks dont  0 tronqués  TP7_prerequis.md
+  total dans l'index : 139
+  (code de sortie 0, 13.3 s)
+> python -m pytest -q tests\test_rag.py
+  ...............                                                          [100%]
+  15 passed in 25.03s
+  (code de sortie 0, 26.7 s)
+> python -m pytest -q (dernieres lignes)
+  ........................................................................ [ 43%]
+  ........................................................................ [ 87%]
+  .....................                                                    [100%]
+  =========================== short test summary info ===========================
+  SKIPPED [1] tests\test_paquet.py:17: paquet non installé : python scripts/verifier_livrable.py
+  165 passed, 1 skipped in 61.86s (0:01:01)
+> git status --short (ni .env ni data/chroma ne doivent apparaitre)
+   M data/eval/questions.jsonl
+  ?? docs/mesures_tp7.txt
+
+==== Fin ====
+Journal complet : docs\mesures_tp7.txt
