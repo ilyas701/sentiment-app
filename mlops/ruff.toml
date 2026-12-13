@@ -1,0 +1,3 @@
+# Ruff : mêmes règles que le dépôt ; les modules de mlops/src sont du code du projet.
+extend = "../pyproject.toml"
+src = ["src"]
