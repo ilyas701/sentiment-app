@@ -1,0 +1,3843 @@
+
+==== Prerequis ====
+Date : 2026-12-13 21:03 ; PowerShell 5.1.26100.10248
+Docker Desktop n'est pas demarre : lancement, attente de 3 minutes au plus...
+> docker version --format client {{.Client.Version}} / moteur {{.Server.Version}} ({{.Server.Os}})
+  client 29.7.2 / moteur 29.7.2 (linux)
+  (code de sortie 0)
+> docker compose version
+  Docker Compose version v5.5.1
+  (code de sortie 0)
+.env : variables du TP6 ajoutees (API_PORT, UI_PORT, UVICORN_LOG_LEVEL, MLFLOW_PORT)
+
+==== T3 : Dockerfile v1 et contexte de build ====
+Build v1 SANS .dockerignore (peut etre long : tout le dossier est envoye a Docker)
+> docker build --progress=plain -f etapes/Dockerfile.v1 -t sentiment-api:v1 .
+  MESURE [v1 sans .dockerignore] : 1259.9 s (code de sortie 0)
+  #3 transferring context: 2B done
+  #5 transferring context: 61.52MB 5.0s
+  #5 transferring context: 97.92MB 10.1s
+  #5 transferring context: 143.42MB 15.1s
+  #5 transferring context: 170.89MB 20.2s
+  #5 transferring context: 188.40MB 25.3s
+  #5 transferring context: 214.28MB 30.4s
+  #5 transferring context: 347.05MB 35.4s
+  #5 transferring context: 394.00MB 40.5s
+  #5 transferring context: 442.94MB 45.5s
+  #5 transferring context: 452.41MB 50.6s
+  #5 transferring context: 458.34MB 55.6s
+  #5 transferring context: 467.35MB 60.7s
+  #5 transferring context: 473.65MB 65.8s
+  #5 transferring context: 478.52MB 70.9s
+  #5 transferring context: 481.02MB 75.9s
+  #5 transferring context: 486.25MB 80.9s
+  #5 transferring context: 489.39MB 86.0s
+  #5 transferring context: 494.62MB 91.0s
+  #5 transferring context: 501.96MB 96.1s
+  #5 transferring context: 509.15MB 101.1s
+  #5 transferring context: 513.80MB 106.2s
+  #5 transferring context: 519.45MB 111.3s
+  #5 transferring context: 529.48MB 116.4s
+  #5 transferring context: 553.71MB 121.5s
+  #5 transferring context: 571.23MB 126.5s
+  #5 transferring context: 635.85MB 131.6s
+  #5 transferring context: 654.80MB 136.8s
+  #5 transferring context: 667.20MB 141.8s
+  #5 transferring context: 681.34MB 146.9s
+  #5 transferring context: 689.51MB 151.9s
+  #5 transferring context: 697.73MB 156.9s
+  #5 transferring context: 709.43MB 162.0s
+  #5 transferring context: 762.62MB 167.0s
+  #5 transferring context: 785.97MB 172.1s
+  #5 transferring context: 795.97MB 177.2s
+  #5 transferring context: 826.00MB 182.3s
+  #5 transferring context: 835.42MB 187.4s
+  #5 transferring context: 852.29MB 192.4s
+  #5 transferring context: 872.20MB 197.4s
+  #5 transferring context: 905.78MB 202.5s
+  #5 transferring context: 933.18MB 207.5s
+  #5 transferring context: 953.67MB 212.6s
+  #5 transferring context: 971.98MB 217.7s
+  #5 transferring context: 998.30MB 222.7s
+  #5 transferring context: 1.01GB 227.8s
+  #5 transferring context: 1.04GB 232.8s
+  #5 transferring context: 1.06GB 237.9s
+  #5 transferring context: 1.07GB 243.0s
+  #5 transferring context: 1.09GB 248.1s
+  #5 transferring context: 1.11GB 253.1s
+  #5 transferring context: 1.12GB 258.1s
+  #5 transferring context: 1.14GB 263.3s
+  #5 transferring context: 1.15GB 268.3s
+  #5 transferring context: 1.18GB 273.4s
+  #5 transferring context: 1.22GB 278.4s
+  #5 transferring context: 1.24GB 283.5s
+  #5 transferring context: 1.25GB 288.6s
+  #5 transferring context: 1.27GB 293.6s
+  #5 transferring context: 1.28GB 298.6s
+  #5 transferring context: 1.28GB 303.7s
+  #5 transferring context: 1.28GB 308.7s
+  #5 transferring context: 1.28GB 313.9s
+  #5 transferring context: 1.29GB 318.9s
+  #5 transferring context: 1.29GB 324.1s
+  #5 transferring context: 1.29GB 329.2s
+  #5 transferring context: 1.29GB 334.2s
+  #5 transferring context: 1.29GB 339.3s
+  #5 transferring context: 1.30GB 344.3s
+  #5 transferring context: 1.31GB 349.4s
+  #5 transferring context: 1.33GB 354.5s
+  #5 transferring context: 1.38GB 359.5s
+  #5 transferring context: 1.43GB 364.5s
+  #5 transferring context: 1.51GB 369.6s
+  #5 transferring context: 1.62GB 374.6s
+  #5 transferring context: 1.72GB 379.8s
+  #5 transferring context: 1.74GB 384.9s
+  #5 transferring context: 1.76GB 389.9s
+  #5 transferring context: 1.78GB 395.0s
+  #5 transferring context: 1.80GB 400.1s
+  #5 transferring context: 1.81GB 405.5s
+  #5 transferring context: 1.83GB 410.5s
+  #5 transferring context: 1.83GB 415.6s
+  #5 transferring context: 1.84GB 420.6s
+  #5 transferring context: 1.86GB 425.7s
+  #5 transferring context: 1.87GB 430.8s
+  #5 transferring context: 1.95GB 435.8s
+  #5 transferring context: 1.99GB 440.8s
+  #5 transferring context: 2.00GB 445.9s
+  #5 transferring context: 2.02GB 450.9s
+  #5 transferring context: 2.04GB 455.9s
+  #5 transferring context: 2.05GB 461.0s
+  #5 transferring context: 2.05GB 466.1s
+  #5 transferring context: 2.06GB 471.1s
+  #5 transferring context: 2.07GB 476.1s
+  #5 transferring context: 2.08GB 481.2s
+  #5 transferring context: 2.10GB 486.2s
+  #5 transferring context: 2.12GB 491.2s
+  #5 transferring context: 2.13GB 496.2s
+  #5 transferring context: 2.15GB 501.3s
+  #5 transferring context: 2.15GB 506.4s
+  #5 transferring context: 2.18GB 511.6s
+  #5 transferring context: 2.19GB 516.6s
+  #5 transferring context: 2.20GB 521.7s
+  #5 transferring context: 2.21GB 526.8s
+  #5 transferring context: 2.23GB 532.0s
+  #5 transferring context: 2.24GB 537.0s
+  #5 transferring context: 2.27GB 542.1s
+  #5 transferring context: 2.30GB 547.2s
+  #5 transferring context: 2.32GB 552.2s
+  #5 transferring context: 2.34GB 557.2s
+  #5 transferring context: 2.35GB 562.3s
+  #5 transferring context: 2.36GB 567.4s
+  #5 transferring context: 2.36GB 572.4s
+  #5 transferring context: 2.43GB 577.5s
+  #5 transferring context: 2.46GB 582.5s
+  #5 transferring context: 2.48GB 587.6s
+  #5 transferring context: 2.50GB 592.6s
+  #5 transferring context: 2.52GB 597.7s
+  #5 transferring context: 2.55GB 602.8s
+  #5 transferring context: 2.59GB 607.9s
+  #5 transferring context: 2.63GB 613.0s
+  #5 transferring context: 2.66GB 618.1s
+  #5 transferring context: 2.69GB 623.1s
+  #5 transferring context: 2.71GB 628.1s
+  #5 transferring context: 2.72GB 633.2s
+  #5 transferring context: 2.74GB 638.2s
+  #5 transferring context: 2.76GB 643.3s
+  #5 transferring context: 2.78GB 648.3s
+  #5 transferring context: 2.79GB 653.3s
+  #5 transferring context: 2.83GB 658.4s
+  #5 transferring context: 2.84GB 663.5s
+  #5 transferring context: 2.85GB 668.6s
+  #5 transferring context: 2.86GB 673.6s
+  #5 transferring context: 2.87GB 678.6s
+  #5 transferring context: 2.93GB 683.6s
+  #5 transferring context: 3.03GB 688.8s
+  #5 transferring context: 3.05GB 693.9s
+  #5 transferring context: 3.13GB 698.9s
+  #5 transferring context: 3.15GB 704.0s
+  #5 transferring context: 3.16GB 709.0s
+  #5 transferring context: 3.18GB 714.1s
+  #5 transferring context: 3.19GB 719.1s
+  #5 transferring context: 3.22GB 724.1s
+  #5 transferring context: 3.23GB 729.2s
+  #5 transferring context: 3.28GB 734.2s
+  #5 transferring context: 3.31GB 739.3s
+  #5 transferring context: 3.32GB 744.3s
+  #5 transferring context: 3.34GB 749.3s
+  #5 transferring context: 3.40GB 754.3s
+  #5 transferring context: 3.43GB 759.4s
+  #5 transferring context: 3.47GB 764.5s
+  #5 transferring context: 3.48GB 769.7s
+  #5 transferring context: 3.50GB 774.7s
+  #5 transferring context: 3.54GB 779.8s
+  #5 transferring context: 3.57GB 784.8s
+  #5 transferring context: 3.61GB 789.9s
+  #5 transferring context: 3.64GB 794.9s
+  #5 transferring context: 3.67GB 799.9s
+  #5 transferring context: 3.70GB 805.0s
+  #5 transferring context: 3.72GB 810.0s
+  #5 transferring context: 3.75GB 815.0s
+  #5 transferring context: 3.77GB 820.1s
+  #5 transferring context: 3.80GB 825.1s
+  #5 transferring context: 3.83GB 830.2s
+  #5 transferring context: 3.86GB 835.3s
+  #5 transferring context: 3.88GB 840.3s
+  #5 transferring context: 3.90GB 845.4s
+  #5 transferring context: 3.92GB 850.4s
+  #5 transferring context: 3.92GB 855.5s
+  #5 transferring context: 3.93GB 860.5s
+  #5 transferring context: 3.93GB 865.6s
+  #5 transferring context: 3.93GB 870.7s
+  #5 transferring context: 3.93GB 875.7s
+  #5 transferring context: 3.94GB 880.7s
+  #5 transferring context: 3.95GB 885.8s
+  #5 transferring context: 4.06GB 890.9s
+  #5 transferring context: 4.18GB 895.9s
+  #5 transferring context: 4.30GB 901.0s
+  #5 transferring context: 4.37GB 906.1s
+  #5 transferring context: 4.39GB 911.1s
+  #5 transferring context: 4.42GB 916.2s
+  #5 transferring context: 4.44GB 921.3s
+  #5 transferring context: 4.47GB 926.3s
+  #5 transferring context: 4.48GB 931.3s
+  #5 transferring context: 4.50GB 936.4s
+  #5 transferring context: 4.53GB 939.8s done
+  #8 [4/4] RUN pip install -r requirements-api.txt
+  #8 90.71 [notice] To update, run: pip install --upgrade pip
+> docker image ls sentiment-api:v1
+  IMAGE              ID             DISK USAGE   CONTENT SIZE   EXTRA
+  sentiment-api:v1   7999365a46a0       7.07GB          1.6GB        
+  (code de sortie 0)
+> docker run --rm --entrypoint sh sentiment-api:v1 -c ls -a /app
+  .
+  ..
+  .coverage
+  .dockerignore.desactive
+  .editorconfig
+  .env
+  .env.example
+  .git
+  .github
+  .gitignore
+  .mypy_cache
+  .pre-commit-config.yaml
+  .pytest_cache
+  .ruff_cache
+  .venv
+  .vscode
+  AIDE-GIT.md
+  CHANGELOG.md
+  DEPANNAGE.md
+  Dockerfile
+  ENONCE-COMPTE-RENDU.md
+  MARCHE-A-SUIVRE-TP2.md
+  MARCHE-A-SUIVRE-TP3.md
+  MARCHE-A-SUIVRE-TP4.md
+  MARCHE-A-SUIVRE-TP5.md
+  MARCHE-A-SUIVRE-TP6.md
+  MARCHE-A-SUIVRE.md
+  Makefile
+  README-PAQUET.md
+  README.md
+  TESTS.md
+  TP1-ENONCE.md
+  TP2-ENONCE.md
+  TP3-ENONCE.md
+  TP4-ENONCE.md
+  TP5-ENONCE.md
+  TP6-ENONCE.md
+  api
+  app
+  appliquer_tp6.py
+  data
+  dist
+  docker-compose.yml
+  docs
+  etapes
+  exemples
+  java
+  mlops
+  models
+  notebooks
+  pyproject.toml
+  pytest.ini
+  requirements-api.txt
+  requirements-dev.txt
+  requirements-ui.txt
+  requirements.lock
+  requirements.txt
+  scripts
+  src
+  tests
+  ui
+  venv
+  web
+  (code de sortie 0)
+Build v1 AVEC .dockerignore (= build v1 a froid : la copie a change, pip est rejoue)
+> docker build --progress=plain -f etapes/Dockerfile.v1 -t sentiment-api:v1 .
+  MESURE [v1 a froid, avec .dockerignore] : 100.7 s (code de sortie 0)
+  #3 transferring context: 707B 0.0s done
+  #5 transferring context: 141.88kB 0.3s done
+  #6 CACHED
+  #8 [4/4] RUN pip install -r requirements-api.txt
+  #8 86.61 [notice] To update, run: pip install --upgrade pip
+> docker run --rm --entrypoint sh sentiment-api:v1 -c ls -a /app
+  .
+  ..
+  .dockerignore
+  .editorconfig
+  .env.example
+  .github
+  .gitignore
+  .pre-commit-config.yaml
+  .vscode
+  Makefile
+  api
+  app
+  appliquer_tp6.py
+  pyproject.toml
+  pytest.ini
+  requirements-api.txt
+  requirements-dev.txt
+  requirements-ui.txt
+  requirements.lock
+  requirements.txt
+  scripts
+  src
+  ui
+  (code de sortie 0)
+> docker image prune -f
+  Total reclaimed space: 0B
+  (code de sortie 0)
+
+==== T4 : mesures de la v1 ====
+> docker image ls sentiment-api
+  IMAGE              ID             DISK USAGE   CONTENT SIZE   EXTRA
+  sentiment-api:v1   799b06d26965        777MB          222MB        
+  (code de sortie 0)
+> docker history sentiment-api:v1
+  IMAGE          CREATED              CREATED BY                                      SIZE      COMMENT
+  799b06d26965   12 seconds ago       CMD ["uvicorn" "api.main:app" "--host" "0.0.…   0B        buildkit.dockerfile.v0
+  <missing>      12 seconds ago       RUN /bin/sh -c pip install -r requirements-a…   421MB     buildkit.dockerfile.v0
+  <missing>      About a minute ago   COPY . . # buildkit                             344kB     buildkit.dockerfile.v0
+  <missing>      22 minutes ago       WORKDIR /app                                    8.19kB    buildkit.dockerfile.v0
+  <missing>      2 weeks ago          CMD ["python3"]                                 0B        buildkit.dockerfile.v0
+  <missing>      2 weeks ago          RUN /bin/sh -c set -eux;  for src in idle3 p…   16.4kB    buildkit.dockerfile.v0
+  <missing>      2 weeks ago          RUN /bin/sh -c set -eux;   savedAptMark="$(a…   41.4MB    buildkit.dockerfile.v0
+  <missing>      2 weeks ago          ENV PYTHON_SHA256=b5796915dc45ff745cfb4e990a…   0B        buildkit.dockerfile.v0
+  <missing>      2 weeks ago          ENV PYTHON_VERSION=3.12.16                      0B        buildkit.dockerfile.v0
+  <missing>      2 weeks ago          ENV GPG_KEY=7169605F62C751356D054A26A821E680…   0B        buildkit.dockerfile.v0
+  <missing>      2 weeks ago          RUN /bin/sh -c set -eux;  apt-get update;  a…   4.93MB    buildkit.dockerfile.v0
+  <missing>      2 weeks ago          ENV LANG=C.UTF-8                                0B        buildkit.dockerfile.v0
+  <missing>      2 weeks ago          ENV PATH=/usr/local/bin:/usr/local/sbin:/usr…   0B        buildkit.dockerfile.v0
+  <missing>      2 weeks ago          # debian.sh --arch 'amd64' out/ 'trixie' '@1…   87.7MB    debuerreotype 0.17
+  (code de sortie 0)
+> docker build --progress=plain -f etapes/Dockerfile.v1 -t sentiment-api:v1 .
+  MESURE [v1 relance sans changement] : 1.1 s (code de sortie 0)
+  #3 transferring context: 707B done
+  #5 transferring context: 2.65kB done
+  #6 CACHED
+  #7 CACHED
+  #8 [4/4] RUN pip install -r requirements-api.txt
+  #8 CACHED
+> docker build --progress=plain -f etapes/Dockerfile.v1 -t sentiment-api:v1 .
+  MESURE [v1 apres modification de api/main.py] : 103.9 s (code de sortie 0)
+  #3 transferring context: 707B done
+  #5 transferring context: 9.21kB done
+  #6 CACHED
+  #8 [4/4] RUN pip install -r requirements-api.txt
+  #8 91.05 [notice] To update, run: pip install --upgrade pip
+
+==== T5 : Dockerfile v2 ====
+> docker build --progress=plain -f etapes/Dockerfile.v2 -t sentiment-api:v2 .
+  MESURE [v2 a froid] : 85.3 s (code de sortie 0)
+  #3 transferring context: 707B done
+  #4 transferring context: 6.86kB done
+  #5 CACHED
+  #9 [5/7] RUN pip install -r requirements-api.txt
+> docker build --progress=plain -f etapes/Dockerfile.v2 -t sentiment-api:v2 .
+  MESURE [v2 apres modification de api/main.py] : 1.6 s (code de sortie 0)
+  #3 transferring context: 707B done
+  #4 transferring context: 6.88kB done
+  #6 CACHED
+  #7 [5/7] RUN pip install -r requirements-api.txt
+  #7 CACHED
+  #8 CACHED
+  #9 CACHED
+  #10 CACHED
+> docker build --progress=plain -f etapes/Dockerfile.v2 -t sentiment-api:v2 .
+  MESURE [v2 apres modification de requirements-api.txt] : 95.4 s (code de sortie 0)
+  #3 transferring context: 707B done
+  #4 transferring context: 7.20kB done
+  #6 CACHED
+  #7 CACHED
+  #9 [5/7] RUN pip install -r requirements-api.txt
+> docker build --progress=plain -f etapes/Dockerfile.v2 -t sentiment-api:v2 .
+  MESURE [v2 reconstruite apres restauration] : 3 s (code de sortie 0)
+  #3 transferring context: 707B done
+  #4 transferring context: 650B done
+  #6 CACHED
+  #7 CACHED
+  #8 [5/7] RUN pip install -r requirements-api.txt
+  #8 CACHED
+  #9 CACHED
+  #10 CACHED
+  #11 CACHED
+> docker image prune -f
+  Total reclaimed space: 0B
+  (code de sortie 0)
+> docker image ls sentiment-api
+  IMAGE              ID             DISK USAGE   CONTENT SIZE   EXTRA
+  sentiment-api:v1   c756e2dc2016        777MB          222MB        
+  sentiment-api:v2   3e957f57f987        602MB          139MB        
+  (code de sortie 0)
+
+==== T6 : conteneur lance a la main ====
+> docker run -d --name api-tp6 -p 8000:8000 -v C:/Users/DeLL/Videos/IA-DEV/sentiment-app/models:/models:ro sentiment-api:v2
+  e4135849b1237bd4660b50a3ab102552ebac9705ed1fa05c6892ea534b895415
+  (code de sortie 0)
+  etat HEALTHCHECK de api-tp6 : healthy
+> docker ps
+  CONTAINER ID   IMAGE              COMMAND                  CREATED         STATUS                   PORTS                                         NAMES
+  e4135849b123   sentiment-api:v2   "uvicorn api.main:ap…"   7 seconds ago   Up 6 seconds (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp   api-tp6
+  04deb15b16bf   94c3e4af3169       "/usr/bin/dumb-init …"   3 months ago    Up 36 seconds            0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp   amazon-demand-platform-airflow-webserver-1
+  070af7799bcb   a5d7b2551059       "/usr/bin/dumb-init …"   3 months ago    Up 43 seconds            8080/tcp                                      amazon-demand-platform-airflow-scheduler-1
+  (code de sortie 0)
+> curl.exe http://localhost:8000/health
+  {"status":"OK","model":"tfidf-logreg (models/sentiment.joblib)"} [HTTP 200] (code de sortie curl 0)
+> POST /predict : Excellent produit je recommande vivement
+  {"label":"POSITIVE","score":0.6941,"text":"Excellent produit je recommande vivement"}
+> docker logs api-tp6
+  INFO:     Started server process [1]
+  INFO:     Waiting for application startup.
+  2026-12-13 21:31:19,881 INFO Démarrage de l'API...
+  2026-12-13 21:31:19,881 WARNING Aucune clé dans API_KEYS : les routes /v1 protégées répondront 401
+  INFO:     Modèle chargé depuis /models/sentiment.joblib
+  2026-12-13 21:31:20,719 INFO Modèle chargé : tfidf-logreg (models/sentiment.joblib) ; 0 clé(s) d'API
+  INFO:     Application startup complete.
+  INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+  2026-12-13 21:31:25,948 INFO predict: 'Excellent produit je recommande vivement' -> POSITIVE (0.69)
+  INFO:     127.0.0.1:55442 - "GET /health HTTP/1.1" 200 OK
+  INFO:     172.17.0.1:38952 - "GET /health HTTP/1.1" 200 OK
+  INFO:     172.17.0.1:38968 - "POST /predict HTTP/1.1" 200 OK
+  (code de sortie 0)
+> docker exec api-tp6 id
+  uid=10001(appuser) gid=10001(appuser) groups=10001(appuser)
+  (code de sortie 0)
+> docker inspect api-tp6 --format {{.State.Health.Status}}
+  healthy
+  (code de sortie 0)
+> docker stop api-tp6
+  api-tp6
+  (code de sortie 0)
+> docker rm api-tp6
+  api-tp6
+  (code de sortie 0)
+Panne 1 : modele absent (pas de volume)
+> docker run --rm --name sans-volume sentiment-api:v2
+  INFO:     Started server process [1]
+  INFO:     Waiting for application startup.
+  2026-12-13 21:31:28,104 INFO Démarrage de l'API...
+  2026-12-13 21:31:28,104 WARNING Aucune clé dans API_KEYS : les routes /v1 protégées répondront 401
+  ERROR:    Traceback (most recent call last):
+    File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 692, in lifespan
+      async with self.lifespan_context(app) as maybe_state:
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+      return await anext(self.gen)
+             ^^^^^^^^^^^^^^^^^^^^^
+    File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 133, in merged_lifespan
+      async with original_context(app) as maybe_original_state:
+                 ^^^^^^^^^^^^^^^^^^^^^
+    File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+      return await anext(self.gen)
+             ^^^^^^^^^^^^^^^^^^^^^
+    File "/app/api/main.py", line 41, in lifespan
+      app.state.classifier = load_model()
+                             ^^^^^^^^^^^^
+    File "/app/api/model.py", line 65, in load_model
+      classifier = SentimentClassifier()
+                   ^^^^^^^^^^^^^^^^^^^^^
+    File "/app/api/model.py", line 45, in __init__
+      modele = charger_modele()  # FileNotFoundError si le joblib manque : on ne démarre pas
+               ^^^^^^^^^^^^^^^^
+    File "/app/src/predict.py", line 32, in charger_modele
+      raise FileNotFoundError(f"modèle absent : {MODELE} (python src/train.py, ou montez le volume /models)")
+  FileNotFoundError: modèle absent : /models/sentiment.joblib (python src/train.py, ou montez le volume /models)
+  System.Management.Automation.RemoteException
+  ERROR:    Application startup failed. Exiting.
+  (code de sortie 3)
+Panne 2 : uvicorn lie a 127.0.0.1 dans le conteneur
+> docker run -d --rm --name local-only -p 8001:8000 -v C:/Users/DeLL/Videos/IA-DEV/sentiment-app/models:/models:ro sentiment-api:v2 uvicorn api.main:app --host 127.0.0.1 --port 8000
+  d31d471504350dbedaf0048c4c0423f3968b770f2ac55e217eb1882d65b47676
+  (code de sortie 0)
+> docker ps --filter name=local-only
+  CONTAINER ID   IMAGE              COMMAND                  CREATED         STATUS                   PORTS                                         NAMES
+  d31d47150435   sentiment-api:v2   "uvicorn api.main:ap…"   8 seconds ago   Up 8 seconds (healthy)   0.0.0.0:8001->8000/tcp, [::]:8001->8000/tcp   local-only
+  (code de sortie 0)
+> curl.exe http://localhost:8001/health
+   [HTTP 000] (code de sortie curl 52)
+> docker stop local-only
+  local-only
+  (code de sortie 0)
+
+==== T7 : construction en deux etapes (v3) ====
+> docker build --progress=plain -t sentiment-api:v3 .
+  MESURE [v3 multi-etapes] : 86.9 s (code de sortie 0)
+  #3 transferring context: 707B done
+  #4 transferring context: 317B done
+  #5 CACHED
+  #11 [builder 5/5] RUN pip install -r requirements-api.txt
+> docker image ls sentiment-api
+  IMAGE              ID             DISK USAGE   CONTENT SIZE   EXTRA
+  sentiment-api:v1   c756e2dc2016        777MB          222MB        
+  sentiment-api:v2   3e957f57f987        602MB          139MB        
+  sentiment-api:v3   f6b3af8ecded        619MB          143MB        
+  (code de sortie 0)
+> docker history sentiment-api:v3
+  IMAGE          CREATED              CREATED BY                                      SIZE      COMMENT
+  f6b3af8ecded   10 seconds ago       CMD ["uvicorn" "api.main:app" "--host" "0.0.…   0B        buildkit.dockerfile.v0
+  <missing>      10 seconds ago       HEALTHCHECK {Test:[CMD python -c import urll…   0B        buildkit.dockerfile.v0
+  <missing>      10 seconds ago       EXPOSE [8000/tcp]                               0B        buildkit.dockerfile.v0
+  <missing>      10 seconds ago       USER appuser                                    0B        buildkit.dockerfile.v0
+  <missing>      10 seconds ago       COPY api ./api # buildkit                       41kB      buildkit.dockerfile.v0
+  <missing>      10 seconds ago       COPY src/predict.py ./src/predict.py # build…   16.4kB    buildkit.dockerfile.v0
+  <missing>      10 seconds ago       COPY /opt/venv /opt/venv # buildkit             342MB     buildkit.dockerfile.v0
+  <missing>      About a minute ago   WORKDIR /app                                    8.19kB    buildkit.dockerfile.v0
+  <missing>      About a minute ago   RUN /bin/sh -c useradd --create-home --uid 1…   69.6kB    buildkit.dockerfile.v0
+  <missing>      About a minute ago   ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFER…   0B        buildkit.dockerfile.v0
+  <missing>      2 weeks ago          CMD ["python3"]                                 0B        buildkit.dockerfile.v0
+  <missing>      2 weeks ago          RUN /bin/sh -c set -eux;  for src in idle3 p…   16.4kB    buildkit.dockerfile.v0
+  <missing>      2 weeks ago          RUN /bin/sh -c set -eux;   savedAptMark="$(a…   41.4MB    buildkit.dockerfile.v0
+  <missing>      2 weeks ago          ENV PYTHON_SHA256=b5796915dc45ff745cfb4e990a…   0B        buildkit.dockerfile.v0
+  <missing>      2 weeks ago          ENV PYTHON_VERSION=3.12.16                      0B        buildkit.dockerfile.v0
+  <missing>      2 weeks ago          ENV GPG_KEY=7169605F62C751356D054A26A821E680…   0B        buildkit.dockerfile.v0
+  <missing>      2 weeks ago          RUN /bin/sh -c set -eux;  apt-get update;  a…   4.93MB    buildkit.dockerfile.v0
+  <missing>      2 weeks ago          ENV LANG=C.UTF-8                                0B        buildkit.dockerfile.v0
+  <missing>      2 weeks ago          ENV PATH=/usr/local/bin:/usr/local/sbin:/usr…   0B        buildkit.dockerfile.v0
+  <missing>      2 weeks ago          # debian.sh --arch 'amd64' out/ 'trixie' '@1…   87.7MB    debuerreotype 0.17
+  (code de sortie 0)
+> docker run -d --name api-v3 -p 8000:8000 -v C:/Users/DeLL/Videos/IA-DEV/sentiment-app/models:/models:ro sentiment-api:v3
+  82865a3efbf297ce3d6ae35f9e6ba8779fe0b94df2aa843433d67757995fb2a4
+  (code de sortie 0)
+  etat HEALTHCHECK de api-v3 : healthy
+> curl.exe http://localhost:8000/health
+  {"status":"OK","model":"tfidf-logreg (models/sentiment.joblib)"} [HTTP 200] (code de sortie curl 0)
+> docker stop api-v3
+  api-v3
+  (code de sortie 0)
+> docker rm api-v3
+  api-v3
+  (code de sortie 0)
+
+==== T8 : Compose, service api ====
+> docker compose config --quiet
+  (code de sortie 0)
+> docker compose up -d --build --wait api
+   Image sentiment-api:tp6 Building 
+  #1 [internal] load local bake definitions
+  #1 reading from stdin 545B 0.0s done
+  #1 DONE 0.0s
+  
+  #2 [internal] load build definition from Dockerfile
+  #2 DONE 0.0s
+  
+  #2 [internal] load build definition from Dockerfile
+  #2 transferring dockerfile: 1.16kB done
+  #2 DONE 0.0s
+  
+  #3 [internal] load metadata for docker.io/library/python:3.12-slim
+  #3 DONE 0.5s
+  
+  #4 [internal] load .dockerignore
+  #4 transferring context: 707B done
+  #4 DONE 0.0s
+  
+  #5 [internal] load build context
+  #5 transferring context: 317B done
+  #5 DONE 0.0s
+  
+  #6 [builder 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+  #6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+  #6 DONE 0.0s
+  
+  #7 [runtime 3/6] WORKDIR /app
+  #7 CACHED
+  
+  #8 [builder 2/5] RUN python -m venv /opt/venv
+  #8 CACHED
+  
+  #9 [builder 4/5] COPY requirements-api.txt .
+  #9 CACHED
+  
+  #10 [runtime 4/6] COPY --from=builder /opt/venv /opt/venv
+  #10 CACHED
+  
+  #11 [runtime 5/6] COPY src/predict.py ./src/predict.py
+  #11 CACHED
+  
+  #12 [runtime 2/6] RUN useradd --create-home --uid 10001 appuser
+  #12 CACHED
+  
+  #13 [builder 3/5] WORKDIR /build
+  #13 CACHED
+  
+  #14 [builder 5/5] RUN pip install -r requirements-api.txt
+  #14 CACHED
+  
+  #15 [runtime 6/6] COPY api ./api
+  #15 CACHED
+  
+  #16 exporting to image
+  #16 exporting layers done
+  #16 exporting manifest sha256:3a44a20ad7147a0d08139daed87475e17a9618b643083fc66389cd3b8249d753 0.0s done
+  #16 exporting config sha256:ab4d750b4a8be64a7d5c8a3ae892d24f24dd843f94f44af4f1f4b2adc0dc6211 done
+  #16 exporting attestation manifest sha256:65c53a64698ab1b2dda15cbf15f26eabbfc7bf6c9a4d4ffa2e615b2573b72dc4 0.0s done
+  #16 exporting manifest list sha256:a1ff3cb10cd0677c1e042a21200d0df8fb37cbf8ae642e4b3c15bbff6ac35fb4 done
+  #16 naming to docker.io/library/sentiment-api:tp6 done
+  #16 unpacking to docker.io/library/sentiment-api:tp6 done
+  #16 DONE 0.1s
+  
+  #17 resolving provenance for metadata file
+  #17 DONE 0.0s
+   Image sentiment-api:tp6 Built 
+   Network sentiment-app_backend Creating 
+   Network sentiment-app_backend Creating 
+   Network sentiment-app_backend Created 
+   Network sentiment-app_backend Created 
+   Container sentiment-app-api-1 Creating 
+   Container sentiment-app-api-1 Created 
+   Container sentiment-app-api-1 Starting 
+   Container sentiment-app-api-1 Started 
+   Container sentiment-app-api-1 Waiting 
+   Container sentiment-app-api-1 Healthy 
+  (code de sortie 0)
+> docker compose ps
+  NAME                  IMAGE               COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+  sentiment-app-api-1   sentiment-api:tp6   "uvicorn api.main:ap…"   api       6 seconds ago   Up 5 seconds (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+  (code de sortie 0)
+> curl.exe http://localhost:8000/health
+  {"status":"OK","model":"tfidf-logreg (models/sentiment.joblib)"} [HTTP 200] (code de sortie curl 0)
+> docker compose logs api --tail 15
+  api-1  | INFO:     Started server process [1]
+  api-1  | INFO:     Waiting for application startup.
+  api-1  | 2026-12-13 21:33:14,858 INFO Démarrage de l'API...
+  api-1  | INFO:     Modèle chargé depuis /models/sentiment.joblib
+  api-1  | 2026-12-13 21:33:15,577 INFO Modèle chargé : tfidf-logreg (models/sentiment.joblib) ; 2 clé(s) d'API
+  api-1  | INFO:     Application startup complete.
+  api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+  api-1  | INFO:     127.0.0.1:51624 - "GET /health HTTP/1.1" 200 OK
+  api-1  | INFO:     172.21.0.1:38766 - "GET /health HTTP/1.1" 200 OK
+  (code de sortie 0)
+> docker compose down
+   Container sentiment-app-api-1 Stopping 
+   Container sentiment-app-api-1 Stopped 
+   Container sentiment-app-api-1 Removing 
+   Container sentiment-app-api-1 Removed 
+   Network sentiment-app_backend Removing 
+   Network sentiment-app_backend Removed 
+  (code de sortie 0)
+
+==== T9 : services api et ui ====
+> docker compose up -d --build --wait
+   Image sentiment-ui:tp6 Building 
+   Image sentiment-api:tp6 Building 
+  #1 [internal] load local bake definitions
+  #1 reading from stdin 1.00kB 0.0s done
+  #1 DONE 0.0s
+  
+  #2 [ui internal] load build definition from Dockerfile
+  #2 transferring dockerfile: 779B done
+  #2 DONE 0.0s
+  
+  #3 [api internal] load build definition from Dockerfile
+  #3 transferring dockerfile: 1.16kB done
+  #3 DONE 0.1s
+  
+  #4 [api internal] load metadata for docker.io/library/python:3.12-slim
+  #4 DONE 0.2s
+  
+  #5 [api internal] load .dockerignore
+  #5 transferring context: 707B done
+  #5 DONE 0.0s
+  
+  #6 [ui internal] load build context
+  #6 transferring context: 11.23kB done
+  #6 DONE 0.0s
+  
+  #7 [ui 1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+  #7 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+  #7 CACHED
+  
+  #8 [api internal] load build context
+  #8 transferring context: 20.39kB done
+  #8 DONE 0.0s
+  
+  #9 [api runtime 2/6] RUN useradd --create-home --uid 10001 appuser
+  #9 CACHED
+  
+  #10 [api runtime 5/6] COPY src/predict.py ./src/predict.py
+  #10 CACHED
+  
+  #11 [api runtime 3/6] WORKDIR /app
+  #11 CACHED
+  
+  #12 [api builder 3/5] WORKDIR /build
+  #12 CACHED
+  
+  #13 [api builder 5/5] RUN pip install -r requirements-api.txt
+  #13 CACHED
+  
+  #14 [api builder 4/5] COPY requirements-api.txt .
+  #14 CACHED
+  
+  #15 [api runtime 4/6] COPY --from=builder /opt/venv /opt/venv
+  #15 CACHED
+  
+  #16 [api builder 2/5] RUN python -m venv /opt/venv
+  #16 CACHED
+  
+  #17 [api runtime 6/6] COPY api ./api
+  #17 CACHED
+  
+  #18 [api] exporting to image
+  #18 exporting layers done
+  #18 exporting manifest sha256:3a44a20ad7147a0d08139daed87475e17a9618b643083fc66389cd3b8249d753 done
+  #18 exporting config sha256:ab4d750b4a8be64a7d5c8a3ae892d24f24dd843f94f44af4f1f4b2adc0dc6211 done
+  #18 exporting attestation manifest sha256:c23923c4c1bab17c865450cee5b7a92fb91d444370a4e0be6e091b50ff6aaccb 0.0s done
+  #18 exporting manifest list sha256:6b3309e322075ad2b7fdd851ded400741a755ddf3f5739187fc6a6e2ba3cc239 done
+  #18 naming to docker.io/library/sentiment-api:tp6 done
+  #18 unpacking to docker.io/library/sentiment-api:tp6 done
+  #18 DONE 0.1s
+  
+  #19 [api] resolving provenance for metadata file
+  #19 DONE 0.0s
+  
+  #20 [ui 2/6] RUN useradd --create-home --uid 10001 appuser
+  #20 DONE 0.2s
+  
+  #21 [ui 3/6] WORKDIR /app
+  #21 DONE 0.0s
+  
+  #22 [ui 4/6] COPY requirements-ui.txt .
+  #22 DONE 0.0s
+  
+  #23 [ui 5/6] RUN pip install -r requirements-ui.txt
+  #23 1.140 Collecting streamlit==1.39.* (from -r requirements-ui.txt (line 2))
+  #23 6.445   Downloading streamlit-1.39.1-py2.py3-none-any.whl.metadata (8.6 kB)
+  #23 6.499 Collecting httpx==0.27.* (from -r requirements-ui.txt (line 3))
+  #23 6.521   Downloading httpx-0.27.2-py3-none-any.whl.metadata (7.1 kB)
+  #23 6.853 Collecting pandas==2.2.* (from -r requirements-ui.txt (line 4))
+  #23 6.878   Downloading pandas-2.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (89 kB)
+  #23 6.985 Collecting python-dotenv==1.0.* (from -r requirements-ui.txt (line 6))
+  #23 7.006   Downloading python_dotenv-1.0.1-py3-none-any.whl.metadata (23 kB)
+  #23 7.065 Collecting altair<6,>=4.0 (from streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 7.087   Downloading altair-5.5.0-py3-none-any.whl.metadata (11 kB)
+  #23 7.116 Collecting blinker<2,>=1.0.0 (from streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 7.147   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+  #23 7.190 Collecting cachetools<6,>=4.0 (from streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 7.214   Downloading cachetools-5.5.2-py3-none-any.whl.metadata (5.4 kB)
+  #23 7.253 Collecting click<9,>=7.0 (from streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 7.274   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+  #23 7.718 Collecting numpy<3,>=1.20 (from streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 7.750   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+  #23 7.818 Collecting packaging<25,>=20 (from streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 7.842   Downloading packaging-24.2-py3-none-any.whl.metadata (3.2 kB)
+  #23 8.210 Collecting pillow<11,>=7.1.0 (from streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 8.327   Downloading pillow-10.4.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (9.2 kB)
+  #23 8.651 Collecting protobuf<6,>=3.20 (from streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 8.686   Downloading protobuf-5.29.6-cp38-abi3-manylinux2014_x86_64.whl.metadata (592 bytes)
+  #23 8.881 Collecting pyarrow>=7.0 (from streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 8.902   Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+  #23 9.051 Collecting requests<3,>=2.27 (from streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 9.087   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+  #23 9.221 Collecting rich<14,>=10.14.0 (from streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 9.265   Downloading rich-13.9.4-py3-none-any.whl.metadata (18 kB)
+  #23 9.392 Collecting tenacity<10,>=8.1.0 (from streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 9.429   Downloading tenacity-9.2.1-py3-none-any.whl.metadata (1.4 kB)
+  #23 9.469 Collecting toml<2,>=0.10.1 (from streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 9.493   Downloading toml-0.10.2-py2.py3-none-any.whl.metadata (7.1 kB)
+  #23 9.548 Collecting typing-extensions<5,>=4.3.0 (from streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 9.568   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+  #23 9.637 Collecting gitpython!=3.1.19,<4,>=3.0.7 (from streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 9.660   Downloading gitpython-3.2.1-py3-none-any.whl.metadata (13 kB)
+  #23 9.700 Collecting pydeck<1,>=0.8.0b4 (from streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 9.724   Downloading pydeck-0.9.4-py2.py3-none-any.whl.metadata (4.2 kB)
+  #23 9.829 Collecting tornado<7,>=6.0.3 (from streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 9.851   Downloading tornado-6.6.2-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (2.6 kB)
+  #23 9.945 Collecting watchdog<6,>=2.1.5 (from streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 9.972   Downloading watchdog-5.0.3-py3-none-manylinux2014_x86_64.whl.metadata (41 kB)
+  #23 10.06 Collecting anyio (from httpx==0.27.*->-r requirements-ui.txt (line 3))
+  #23 10.08   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+  #23 10.12 Collecting certifi (from httpx==0.27.*->-r requirements-ui.txt (line 3))
+  #23 10.14   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+  #23 10.18 Collecting httpcore==1.* (from httpx==0.27.*->-r requirements-ui.txt (line 3))
+  #23 10.20   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+  #23 10.26 Collecting idna (from httpx==0.27.*->-r requirements-ui.txt (line 3))
+  #23 10.28   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+  #23 10.31 Collecting sniffio (from httpx==0.27.*->-r requirements-ui.txt (line 3))
+  #23 10.33   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+  #23 10.37 Collecting python-dateutil>=2.8.2 (from pandas==2.2.*->-r requirements-ui.txt (line 4))
+  #23 10.39   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+  #23 10.53 Collecting pytz>=2020.1 (from pandas==2.2.*->-r requirements-ui.txt (line 4))
+  #23 10.56   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+  #23 10.62 Collecting tzdata>=2022.7 (from pandas==2.2.*->-r requirements-ui.txt (line 4))
+  #23 10.66   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+  #23 10.68 Collecting h11>=0.16 (from httpcore==1.*->httpx==0.27.*->-r requirements-ui.txt (line 3))
+  #23 10.70   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+  #23 10.79 Collecting jinja2 (from altair<6,>=4.0->streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 10.82   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+  #23 10.89 Collecting jsonschema>=3.0 (from altair<6,>=4.0->streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 10.91   Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+  #23 11.01 Collecting narwhals>=1.14.2 (from altair<6,>=4.0->streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 11.03   Downloading narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+  #23 11.07 Collecting gitdb<5,>=4.0.1 (from gitpython!=3.1.19,<4,>=3.0.7->streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 11.09   Downloading gitdb-4.0.12-py3-none-any.whl.metadata (1.2 kB)
+  #23 11.40 Collecting charset_normalizer<4,>=2 (from requests<3,>=2.27->streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 11.42   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+  #23 11.50 Collecting urllib3<3,>=1.26 (from requests<3,>=2.27->streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 11.52   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+  #23 11.57 Collecting markdown-it-py>=2.2.0 (from rich<14,>=10.14.0->streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 11.59   Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+  #23 11.63 Collecting pygments<3.0.0,>=2.13.0 (from rich<14,>=10.14.0->streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 11.67   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+  #23 11.71 Collecting smmap<6,>=3.0.1 (from gitdb<5,>=4.0.1->gitpython!=3.1.19,<4,>=3.0.7->streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 11.73   Downloading smmap-5.0.3-py3-none-any.whl.metadata (4.6 kB)
+  #23 11.85 Collecting MarkupSafe>=2.0 (from jinja2->altair<6,>=4.0->streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 11.87   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+  #23 11.90 Collecting attrs>=22.2.0 (from jsonschema>=3.0->altair<6,>=4.0->streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 11.92   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+  #23 11.95 Collecting jsonschema-specifications>=2023.03.6 (from jsonschema>=3.0->altair<6,>=4.0->streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 11.97   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+  #23 12.02 Collecting referencing>=0.28.4 (from jsonschema>=3.0->altair<6,>=4.0->streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 12.06   Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+  #23 12.70 Collecting rpds-py>=0.25.0 (from jsonschema>=3.0->altair<6,>=4.0->streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 12.72   Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+  #23 12.74 Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich<14,>=10.14.0->streamlit==1.39.*->-r requirements-ui.txt (line 2))
+  #23 12.76   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+  #23 12.81 Downloading streamlit-1.39.1-py2.py3-none-any.whl (8.7 MB)
+  #23 19.55    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.7/8.7 MB 1.3 MB/s eta 0:00:00
+  #23 19.58 Downloading httpx-0.27.2-py3-none-any.whl (76 kB)
+  #23 19.64 Downloading pandas-2.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.7 MB)
+  #23 31.11    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.7/12.7 MB 1.1 MB/s eta 0:00:00
+  #23 31.14 Downloading python_dotenv-1.0.1-py3-none-any.whl (19 kB)
+  #23 31.18 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+  #23 31.30 Downloading altair-5.5.0-py3-none-any.whl (731 kB)
+  #23 31.93    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 731.2/731.2 kB 1.1 MB/s eta 0:00:00
+  #23 31.97 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+  #23 32.08 Downloading cachetools-5.5.2-py3-none-any.whl (10 kB)
+  #23 32.10 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+  #23 32.26 Downloading gitpython-3.2.1-py3-none-any.whl (231 kB)
+  #23 32.49 Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+  #23 46.23    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 1.1 MB/s eta 0:00:00
+  #23 46.27 Downloading packaging-24.2-py3-none-any.whl (65 kB)
+  #23 46.33 Downloading pillow-10.4.0-cp312-cp312-manylinux_2_28_x86_64.whl (4.5 MB)
+  #23 49.45    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 1.4 MB/s eta 0:00:00
+  #23 49.47 Downloading protobuf-5.29.6-cp38-abi3-manylinux2014_x86_64.whl (320 kB)
+  #23 49.99 Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl (55.0 MB)
+  #23 93.53    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 1.3 MB/s eta 0:00:00
+  #23 93.56 Downloading pydeck-0.9.4-py2.py3-none-any.whl (13.1 MB)
+  #23 101.8    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.1/13.1 MB 1.6 MB/s eta 0:00:00
+  #23 101.8 Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+  #23 101.9 Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+  #23 102.3 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+  #23 102.5 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+  #23 102.7 Downloading idna-3.22-py3-none-any.whl (70 kB)
+  #23 102.7 Downloading rich-13.9.4-py3-none-any.whl (242 kB)
+  #23 102.9 Downloading tenacity-9.2.1-py3-none-any.whl (32 kB)
+  #23 102.9 Downloading toml-0.10.2-py2.py3-none-any.whl (16 kB)
+  #23 102.9 Downloading tornado-6.6.2-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (542 kB)
+  #23 103.3    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 542.5/542.5 kB 1.7 MB/s eta 0:00:00
+  #23 103.3 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+  #23 103.4 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+  #23 103.6 Downloading watchdog-5.0.3-py3-none-manylinux2014_x86_64.whl (79 kB)
+  #23 103.7 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+  #23 103.8 Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+  #23 103.8 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+  #23 104.0 Downloading gitdb-4.0.12-py3-none-any.whl (62 kB)
+  #23 104.1 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+  #23 104.1 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+  #23 104.3 Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+  #23 104.4 Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+  #23 104.4 Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
+  #23 104.8 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+  #23 105.5    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 2.0 MB/s eta 0:00:00
+  #23 105.5 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+  #23 105.6 Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+  #23 105.7 Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+  #23 105.7 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+  #23 105.7 Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+  #23 105.8 Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+  #23 105.8 Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (371 kB)
+  #23 106.0 Downloading smmap-5.0.3-py3-none-any.whl (24 kB)
+  #23 106.2 Installing collected packages: pytz, watchdog, urllib3, tzdata, typing-extensions, tornado, toml, tenacity, sniffio, smmap, rpds-py, python-dotenv, pygments, pyarrow, protobuf, pillow, packaging, numpy, narwhals, mdurl, MarkupSafe, idna, h11, click, charset_normalizer, certifi, cachetools, blinker, attrs, requests, referencing, python-dateutil, markdown-it-py, jinja2, httpcore, gitdb, anyio, rich, pydeck, pandas, jsonschema-specifications, httpx, gitpython, jsonschema, altair, streamlit
+  #23 115.0 Successfully installed MarkupSafe-3.0.4 altair-5.5.0 anyio-4.16.0 attrs-26.1.0 blinker-1.9.0 cachetools-5.5.2 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 gitdb-4.0.12 gitpython-3.2.1 h11-0.16.0 httpcore-1.0.9 httpx-0.27.2 idna-3.22 jinja2-3.1.6 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 markdown-it-py-4.3.0 mdurl-0.1.2 narwhals-2.31.0 numpy-2.5.5 packaging-24.2 pandas-2.2.3 pillow-10.4.0 protobuf-5.29.6 pyarrow-26.0.1 pydeck-0.9.4 pygments-2.21.0 python-dateutil-4.0.0 python-dotenv-1.0.1 pytz-2026.6 referencing-0.37.0 requests-2.34.2 rich-13.9.4 rpds-py-2026.9.1 smmap-5.0.3 sniffio-1.3.1 streamlit-1.39.1 tenacity-9.2.1 toml-0.10.2 tornado-6.6.2 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 watchdog-5.0.3
+  #23 115.0 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+  #23 DONE 115.2s
+  
+  #24 [ui 6/6] COPY ui ./ui
+  #24 DONE 0.1s
+  
+  #25 [ui] exporting to image
+  #25 exporting layers
+  #25 exporting layers 11.8s done
+  #25 exporting manifest sha256:47ee1ce7c7e739ead1871b418fe2386417baa9c1d5608fed647352ca5ec6fda5 done
+  #25 exporting config sha256:86e65d95d16af7f5a2c8e40f90590bd9539f8c76ebdfd0845b2cf38e2df43903 done
+  #25 exporting attestation manifest sha256:7cc1b55a023aa759508dc3b5e7ef9b3efa6dfb6d413d95f5bed964d9a6827fef 0.0s done
+  #25 exporting manifest list sha256:0f13822082c7cd53ea4cc9bc4cff8769bdea179207abe3b87d272ed2fb4571a2 0.0s done
+  #25 naming to docker.io/library/sentiment-ui:tp6 done
+  #25 unpacking to docker.io/library/sentiment-ui:tp6
+  #25 unpacking to docker.io/library/sentiment-ui:tp6 2.4s done
+  #25 DONE 14.2s
+  
+  #26 [ui] resolving provenance for metadata file
+  #26 DONE 0.0s
+   Image sentiment-api:tp6 Built 
+   Image sentiment-ui:tp6 Built 
+   Network sentiment-app_backend Creating 
+   Network sentiment-app_backend Creating 
+   Network sentiment-app_backend Created 
+   Network sentiment-app_backend Created 
+   Container sentiment-app-api-1 Creating 
+   Container sentiment-app-api-1 Created 
+   Container sentiment-app-ui-1 Creating 
+   Container sentiment-app-ui-1 Created 
+   Container sentiment-app-api-1 Starting 
+   Container sentiment-app-api-1 Started 
+   Container sentiment-app-api-1 Waiting 
+   Container sentiment-app-api-1 Healthy 
+   Container sentiment-app-ui-1 Starting 
+   Container sentiment-app-ui-1 Started 
+   Container sentiment-app-api-1 Waiting 
+   Container sentiment-app-ui-1 Waiting 
+   Container sentiment-app-api-1 Healthy 
+   Container sentiment-app-ui-1 Healthy 
+  (code de sortie 0)
+> docker compose ps
+  NAME                  IMAGE               COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+  sentiment-app-api-1   sentiment-api:tp6   "uvicorn api.main:ap…"   api       12 seconds ago   Up 12 seconds (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+  sentiment-app-ui-1    sentiment-ui:tp6    "streamlit run ui/ap…"   ui        12 seconds ago   Up 6 seconds (healthy)    0.0.0.0:8501->8501/tcp, [::]:8501->8501/tcp
+  (code de sortie 0)
+> curl.exe http://localhost:8501/_stcore/health
+  ok [HTTP 200] (code de sortie curl 0)
+> POST /predict : Livraison rapide, produit conforme, tres satisfait
+  {"label":"POSITIVE","score":0.7087,"text":"Livraison rapide, produit conforme, tres satisfait"}
+Experience : MODEL_PATH vers un fichier absent
+> docker compose down
+   Container sentiment-app-ui-1 Stopping 
+   Container sentiment-app-ui-1 Stopped 
+   Container sentiment-app-ui-1 Removing 
+   Container sentiment-app-ui-1 Removed 
+   Container sentiment-app-api-1 Stopping 
+   Container sentiment-app-api-1 Stopped 
+   Container sentiment-app-api-1 Removing 
+   Container sentiment-app-api-1 Removed 
+   Network sentiment-app_backend Removing 
+   Network sentiment-app_backend Removed 
+  (code de sortie 0)
+> docker compose up -d --wait --wait-timeout 40
+   Network sentiment-app_backend Creating 
+   Network sentiment-app_backend Creating 
+   Network sentiment-app_backend Created 
+   Network sentiment-app_backend Created 
+   Container sentiment-app-api-1 Creating 
+   Container sentiment-app-api-1 Created 
+   Container sentiment-app-ui-1 Creating 
+   Container sentiment-app-ui-1 Created 
+   Container sentiment-app-api-1 Starting 
+   Container sentiment-app-api-1 Started 
+   Container sentiment-app-api-1 Waiting 
+   Container sentiment-app-api-1 Error dependency api failed to start
+  dependency failed to start: container sentiment-app-api-1 is unhealthy
+  (code de sortie 1)
+> docker compose ps -a
+  NAME                  IMAGE               COMMAND                  SERVICE   CREATED         STATUS                                     PORTS
+  sentiment-app-api-1   sentiment-api:tp6   "uvicorn api.main:ap…"   api       2 seconds ago   Up Less than a second (health: starting)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+  sentiment-app-ui-1    sentiment-ui:tp6    "streamlit run ui/ap…"   ui        2 seconds ago   Created                                    
+  (code de sortie 0)
+> docker compose logs api --tail 3
+  api-1  | FileNotFoundError: modèle absent : /models/absent.joblib (python src/train.py, ou montez le volume /models)
+  api-1  | 
+  api-1  | ERROR:    Application startup failed. Exiting.
+  (code de sortie 0)
+> docker compose up -d --wait
+   Container sentiment-app-api-1 Recreate 
+   Container sentiment-app-api-1 Recreated 
+   Container sentiment-app-api-1 Starting 
+   Container sentiment-app-api-1 Started 
+   Container sentiment-app-api-1 Waiting 
+   Container sentiment-app-api-1 Healthy 
+   Container sentiment-app-ui-1 Starting 
+   Container sentiment-app-ui-1 Started 
+   Container sentiment-app-api-1 Waiting 
+   Container sentiment-app-ui-1 Waiting 
+   Container sentiment-app-api-1 Healthy 
+   Container sentiment-app-ui-1 Healthy 
+  (code de sortie 0)
+> docker compose ps
+  NAME                  IMAGE               COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+  sentiment-app-api-1   sentiment-api:tp6   "uvicorn api.main:ap…"   api       13 seconds ago   Up 11 seconds (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+  sentiment-app-ui-1    sentiment-ui:tp6    "streamlit run ui/ap…"   ui        15 seconds ago   Up 5 seconds (healthy)    0.0.0.0:8501->8501/tcp, [::]:8501->8501/tcp
+  (code de sortie 0)
+
+==== T10 : niveau de log par .env ====
+> docker compose up -d --wait
+   Container sentiment-app-ui-1 Running 
+   Container sentiment-app-api-1 Recreate 
+   Container sentiment-app-api-1 Recreated 
+   Container sentiment-app-api-1 Starting 
+   Container sentiment-app-api-1 Started 
+   Container sentiment-app-api-1 Waiting 
+   Container sentiment-app-api-1 Healthy 
+   Container sentiment-app-ui-1 Waiting 
+   Container sentiment-app-api-1 Waiting 
+   Container sentiment-app-ui-1 Healthy 
+   Container sentiment-app-api-1 Healthy 
+  (code de sortie 0)
+> curl.exe http://localhost:8000/health
+  {"status":"OK","model":"tfidf-logreg (models/sentiment.joblib)"} [HTTP 200] (code de sortie curl 0)
+> docker compose logs api --since 1m
+  api-1  | 2026-12-13 21:36:02,953 INFO Démarrage de l'API...
+  api-1  | 2026-12-13 21:36:03,748 INFO Modèle chargé : tfidf-logreg (models/sentiment.joblib) ; 2 clé(s) d'API
+  (code de sortie 0)
+> docker compose exec -T api env (seules MODEL_PATH et UVICORN_* sont recopiees)
+  MODEL_PATH=/models/sentiment.joblib
+  UVICORN_LOG_LEVEL=warning
+> docker compose up -d --wait
+   Container sentiment-app-ui-1 Running 
+   Container sentiment-app-api-1 Recreate 
+   Container sentiment-app-api-1 Recreated 
+   Container sentiment-app-api-1 Starting 
+   Container sentiment-app-api-1 Started 
+   Container sentiment-app-api-1 Waiting 
+   Container sentiment-app-api-1 Healthy 
+   Container sentiment-app-api-1 Waiting 
+   Container sentiment-app-ui-1 Waiting 
+   Container sentiment-app-api-1 Healthy 
+   Container sentiment-app-ui-1 Healthy 
+  (code de sortie 0)
+
+==== T11 : profil tracking (MLflow) ====
+> docker compose ps
+  NAME                  IMAGE               COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+  sentiment-app-api-1   sentiment-api:tp6   "uvicorn api.main:ap…"   api       7 seconds ago    Up 6 seconds (healthy)    0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+  sentiment-app-ui-1    sentiment-ui:tp6    "streamlit run ui/ap…"   ui        30 seconds ago   Up 20 seconds (healthy)   0.0.0.0:8501->8501/tcp, [::]:8501->8501/tcp
+  (code de sortie 0)
+> docker compose --profile tracking up -d mlflow
+   Image ghcr.io/mlflow/mlflow:v3.4.0 Pulling 
+   0e9ec008394e Pulling fs layer 0B
+   5e584f8f28c3 Pulling fs layer 0B
+   954774345a61 Pulling fs layer 0B
+   7360b233c860 Pulling fs layer 0B
+   ccaf924377f9 Pulling fs layer 0B
+   a8c5f6613c60 Download complete 0B
+   7360b233c860 Download complete 0B
+   0e9ec008394e Downloading 1.049MB
+   0e9ec008394e Downloading 1.049MB
+   0e9ec008394e Downloading 1.049MB
+   0e9ec008394e Downloading 1.049MB
+   0e9ec008394e Downloading 1.049MB
+   5e584f8f28c3 Download complete 0B
+   0e9ec008394e Downloading 1.049MB
+   0e9ec008394e Downloading 1.049MB
+   0e9ec008394e Downloading 1.049MB
+   0e9ec008394e Downloading 1.049MB
+   0e9ec008394e Downloading 1.049MB
+   0e9ec008394e Downloading 1.049MB
+   0e9ec008394e Downloading 1.049MB
+   954774345a61 Downloading 1.049MB
+   954774345a61 Downloading 1.049MB
+   0e9ec008394e Downloading 1.049MB
+   954774345a61 Downloading 1.049MB
+   0e9ec008394e Downloading 1.049MB
+   0e9ec008394e Downloading 1.049MB
+   954774345a61 Downloading 1.049MB
+   954774345a61 Downloading 1.049MB
+   0e9ec008394e Downloading 1.049MB
+   0e9ec008394e Downloading 1.049MB
+   954774345a61 Downloading 1.049MB
+   954774345a61 Downloading 1.049MB
+   0e9ec008394e Downloading 1.049MB
+   0e9ec008394e Downloading 1.049MB
+   954774345a61 Downloading 1.049MB
+   954774345a61 Downloading 1.049MB
+   0e9ec008394e Downloading 1.049MB
+   0e9ec008394e Downloading 2.097MB
+   954774345a61 Downloading 1.049MB
+   0e9ec008394e Downloading 2.097MB
+   954774345a61 Downloading 1.049MB
+   954774345a61 Downloading 1.049MB
+   0e9ec008394e Downloading 2.097MB
+   0e9ec008394e Downloading 2.097MB
+   954774345a61 Downloading 1.049MB
+   0e9ec008394e Downloading 2.097MB
+   954774345a61 Downloading 1.049MB
+   0e9ec008394e Downloading 2.097MB
+   954774345a61 Downloading 1.049MB
+   0e9ec008394e Downloading 2.097MB
+   954774345a61 Downloading 1.049MB
+   0e9ec008394e Downloading 2.097MB
+   954774345a61 Downloading 1.049MB
+   0e9ec008394e Downloading 2.097MB
+   954774345a61 Downloading 1.049MB
+   954774345a61 Downloading 1.049MB
+   0e9ec008394e Downloading 2.097MB
+   0e9ec008394e Downloading 2.097MB
+   954774345a61 Downloading 1.049MB
+   0e9ec008394e Downloading 2.097MB
+   954774345a61 Downloading 1.049MB
+   0e9ec008394e Downloading 2.097MB
+   954774345a61 Downloading 1.049MB
+   0e9ec008394e Downloading 2.097MB
+   954774345a61 Downloading 1.049MB
+   ccaf924377f9 Downloading 1.049MB
+   0e9ec008394e Downloading 2.097MB
+   954774345a61 Downloading 2.097MB
+   ccaf924377f9 Downloading 1.049MB
+   ccaf924377f9 Downloading 1.049MB
+   0e9ec008394e Downloading 2.097MB
+   954774345a61 Downloading 2.097MB
+   954774345a61 Downloading 2.097MB
+   ccaf924377f9 Downloading 1.049MB
+   0e9ec008394e Downloading 2.097MB
+   0e9ec008394e Downloading 2.097MB
+   954774345a61 Downloading 2.097MB
+   ccaf924377f9 Downloading 1.049MB
+   ccaf924377f9 Downloading 1.049MB
+   0e9ec008394e Downloading 2.097MB
+   954774345a61 Downloading 2.097MB
+   954774345a61 Downloading 2.097MB
+   ccaf924377f9 Downloading 1.049MB
+   0e9ec008394e Downloading 2.097MB
+   ccaf924377f9 Downloading 1.049MB
+   0e9ec008394e Downloading 2.097MB
+   954774345a61 Downloading 2.097MB
+   0e9ec008394e Downloading 2.097MB
+   954774345a61 Downloading 2.097MB
+   ccaf924377f9 Downloading 1.049MB
+   954774345a61 Downloading 2.097MB
+   ccaf924377f9 Downloading 1.049MB
+   0e9ec008394e Downloading 2.097MB
+   0e9ec008394e Downloading 3.146MB
+   954774345a61 Downloading 2.097MB
+   ccaf924377f9 Downloading 1.049MB
+   954774345a61 Downloading 2.097MB
+   ccaf924377f9 Downloading 1.049MB
+   0e9ec008394e Downloading 3.146MB
+   954774345a61 Downloading 2.097MB
+   ccaf924377f9 Downloading 1.049MB
+   0e9ec008394e Downloading 3.146MB
+   ccaf924377f9 Downloading 1.049MB
+   0e9ec008394e Downloading 3.146MB
+   954774345a61 Downloading 2.097MB
+   954774345a61 Downloading 2.097MB
+   ccaf924377f9 Downloading 1.049MB
+   0e9ec008394e Downloading 3.146MB
+   0e9ec008394e Downloading 3.146MB
+   954774345a61 Downloading 2.097MB
+   ccaf924377f9 Downloading 1.049MB
+   0e9ec008394e Downloading 3.146MB
+   954774345a61 Downloading 2.097MB
+   ccaf924377f9 Downloading 1.049MB
+   0e9ec008394e Downloading 3.146MB
+   954774345a61 Downloading 2.097MB
+   ccaf924377f9 Downloading 1.049MB
+   0e9ec008394e Downloading 3.146MB
+   954774345a61 Downloading 2.097MB
+   ccaf924377f9 Downloading 1.049MB
+   0e9ec008394e Downloading 3.146MB
+   954774345a61 Downloading 2.097MB
+   ccaf924377f9 Downloading 1.049MB
+   954774345a61 Downloading 2.097MB
+   ccaf924377f9 Downloading 1.049MB
+   0e9ec008394e Downloading 3.146MB
+   0e9ec008394e Downloading 3.146MB
+   954774345a61 Downloading 2.097MB
+   ccaf924377f9 Downloading 1.049MB
+   0e9ec008394e Downloading 3.146MB
+   954774345a61 Downloading 2.097MB
+   ccaf924377f9 Downloading 1.049MB
+   954774345a61 Downloading 2.097MB
+   ccaf924377f9 Downloading 1.049MB
+   0e9ec008394e Downloading 3.146MB
+   0e9ec008394e Downloading 3.146MB
+   954774345a61 Downloading 2.097MB
+   ccaf924377f9 Downloading 1.049MB
+   ccaf924377f9 Downloading 1.049MB
+   0e9ec008394e Downloading 3.146MB
+   954774345a61 Downloading 2.097MB
+   0e9ec008394e Downloading 3.146MB
+   954774345a61 Downloading 3.146MB
+   ccaf924377f9 Downloading 2.097MB
+   0e9ec008394e Downloading 3.146MB
+   954774345a61 Downloading 3.146MB
+   ccaf924377f9 Downloading 2.097MB
+   954774345a61 Downloading 3.146MB
+   ccaf924377f9 Downloading 2.097MB
+   0e9ec008394e Downloading 3.146MB
+   0e9ec008394e Downloading 3.146MB
+   954774345a61 Downloading 3.146MB
+   ccaf924377f9 Downloading 2.097MB
+   0e9ec008394e Downloading 3.146MB
+   954774345a61 Downloading 3.146MB
+   ccaf924377f9 Downloading 2.097MB
+   0e9ec008394e Downloading 3.146MB
+   954774345a61 Downloading 3.146MB
+   ccaf924377f9 Downloading 2.097MB
+   ccaf924377f9 Downloading 2.097MB
+   0e9ec008394e Downloading 3.146MB
+   954774345a61 Downloading 3.146MB
+   954774345a61 Downloading 3.146MB
+   ccaf924377f9 Downloading 2.097MB
+   0e9ec008394e Downloading 3.146MB
+   0e9ec008394e Downloading 4.194MB
+   954774345a61 Downloading 3.146MB
+   ccaf924377f9 Downloading 2.097MB
+   954774345a61 Downloading 3.146MB
+   ccaf924377f9 Downloading 2.097MB
+   0e9ec008394e Downloading 4.194MB
+   ccaf924377f9 Downloading 2.097MB
+   0e9ec008394e Downloading 4.194MB
+   954774345a61 Downloading 3.146MB
+   ccaf924377f9 Downloading 2.097MB
+   0e9ec008394e Downloading 4.194MB
+   954774345a61 Downloading 3.146MB
+   0e9ec008394e Downloading 4.194MB
+   954774345a61 Downloading 3.146MB
+   ccaf924377f9 Downloading 2.097MB
+   0e9ec008394e Downloading 4.194MB
+   954774345a61 Downloading 3.146MB
+   ccaf924377f9 Downloading 2.097MB
+   ccaf924377f9 Downloading 2.097MB
+   0e9ec008394e Downloading 4.194MB
+   954774345a61 Downloading 3.146MB
+   ccaf924377f9 Downloading 2.097MB
+   0e9ec008394e Downloading 4.194MB
+   954774345a61 Downloading 3.146MB
+   0e9ec008394e Downloading 4.194MB
+   954774345a61 Downloading 3.146MB
+   ccaf924377f9 Downloading 2.097MB
+   ccaf924377f9 Downloading 2.097MB
+   0e9ec008394e Downloading 4.194MB
+   954774345a61 Downloading 3.146MB
+   954774345a61 Downloading 3.146MB
+   ccaf924377f9 Downloading 2.097MB
+   0e9ec008394e Downloading 4.194MB
+   0e9ec008394e Downloading 4.194MB
+   954774345a61 Downloading 3.146MB
+   ccaf924377f9 Downloading 2.097MB
+   0e9ec008394e Downloading 4.194MB
+   954774345a61 Downloading 3.146MB
+   ccaf924377f9 Downloading 2.097MB
+   0e9ec008394e Downloading 4.194MB
+   954774345a61 Downloading 4.194MB
+   ccaf924377f9 Downloading 3.146MB
+   954774345a61 Downloading 4.194MB
+   ccaf924377f9 Downloading 3.146MB
+   0e9ec008394e Downloading 4.194MB
+   ccaf924377f9 Downloading 3.146MB
+   0e9ec008394e Downloading 4.194MB
+   954774345a61 Downloading 4.194MB
+   ccaf924377f9 Downloading 3.146MB
+   0e9ec008394e Downloading 4.194MB
+   954774345a61 Downloading 4.194MB
+   954774345a61 Downloading 4.194MB
+   ccaf924377f9 Downloading 3.146MB
+   0e9ec008394e Downloading 4.194MB
+   0e9ec008394e Downloading 4.194MB
+   954774345a61 Downloading 4.194MB
+   ccaf924377f9 Downloading 3.146MB
+   ccaf924377f9 Downloading 3.146MB
+   0e9ec008394e Downloading 4.194MB
+   954774345a61 Downloading 4.194MB
+   0e9ec008394e Downloading 5.243MB
+   954774345a61 Downloading 4.194MB
+   ccaf924377f9 Downloading 3.146MB
+   954774345a61 Downloading 4.194MB
+   ccaf924377f9 Downloading 3.146MB
+   0e9ec008394e Downloading 5.243MB
+   954774345a61 Downloading 4.194MB
+   ccaf924377f9 Downloading 3.146MB
+   0e9ec008394e Downloading 5.243MB
+   ccaf924377f9 Downloading 3.146MB
+   0e9ec008394e Downloading 5.243MB
+   954774345a61 Downloading 4.194MB
+   954774345a61 Downloading 4.194MB
+   ccaf924377f9 Downloading 3.146MB
+   0e9ec008394e Downloading 5.243MB
+   0e9ec008394e Downloading 5.243MB
+   954774345a61 Downloading 4.194MB
+   ccaf924377f9 Downloading 3.146MB
+   954774345a61 Downloading 4.194MB
+   ccaf924377f9 Downloading 3.146MB
+   0e9ec008394e Downloading 5.243MB
+   0e9ec008394e Downloading 5.243MB
+   954774345a61 Downloading 4.194MB
+   ccaf924377f9 Downloading 3.146MB
+   0e9ec008394e Downloading 5.243MB
+   954774345a61 Downloading 4.194MB
+   ccaf924377f9 Downloading 3.146MB
+   0e9ec008394e Downloading 5.243MB
+   954774345a61 Downloading 4.194MB
+   ccaf924377f9 Downloading 3.146MB
+   0e9ec008394e Downloading 5.243MB
+   954774345a61 Downloading 4.194MB
+   ccaf924377f9 Downloading 3.146MB
+   0e9ec008394e Downloading 5.243MB
+   954774345a61 Downloading 4.194MB
+   ccaf924377f9 Downloading 3.146MB
+   0e9ec008394e Downloading 5.243MB
+   954774345a61 Downloading 4.194MB
+   ccaf924377f9 Downloading 3.146MB
+   ccaf924377f9 Downloading 3.146MB
+   0e9ec008394e Downloading 5.243MB
+   954774345a61 Downloading 4.194MB
+   954774345a61 Downloading 5.243MB
+   ccaf924377f9 Downloading 4.194MB
+   0e9ec008394e Downloading 5.243MB
+   ccaf924377f9 Downloading 4.194MB
+   0e9ec008394e Downloading 5.243MB
+   954774345a61 Downloading 5.243MB
+   ccaf924377f9 Downloading 4.194MB
+   0e9ec008394e Downloading 5.243MB
+   954774345a61 Downloading 5.243MB
+   954774345a61 Downloading 5.243MB
+   ccaf924377f9 Downloading 4.194MB
+   0e9ec008394e Downloading 5.243MB
+   0e9ec008394e Downloading 5.243MB
+   954774345a61 Downloading 5.243MB
+   ccaf924377f9 Downloading 4.194MB
+   954774345a61 Downloading 5.243MB
+   ccaf924377f9 Downloading 4.194MB
+   0e9ec008394e Downloading 5.243MB
+   954774345a61 Downloading 5.243MB
+   ccaf924377f9 Downloading 4.194MB
+   0e9ec008394e Downloading 5.243MB
+   0e9ec008394e Downloading 6.291MB
+   954774345a61 Downloading 5.243MB
+   ccaf924377f9 Downloading 4.194MB
+   0e9ec008394e Downloading 6.291MB
+   954774345a61 Downloading 5.243MB
+   ccaf924377f9 Downloading 4.194MB
+   0e9ec008394e Downloading 6.291MB
+   954774345a61 Downloading 5.243MB
+   ccaf924377f9 Downloading 4.194MB
+   954774345a61 Downloading 5.243MB
+   ccaf924377f9 Downloading 4.194MB
+   0e9ec008394e Downloading 6.291MB
+   ccaf924377f9 Downloading 4.194MB
+   0e9ec008394e Downloading 6.291MB
+   954774345a61 Downloading 5.243MB
+   0e9ec008394e Downloading 6.291MB
+   954774345a61 Downloading 5.243MB
+   ccaf924377f9 Downloading 4.194MB
+   954774345a61 Downloading 5.243MB
+   ccaf924377f9 Downloading 4.194MB
+   0e9ec008394e Downloading 6.291MB
+   954774345a61 Downloading 5.243MB
+   ccaf924377f9 Downloading 4.194MB
+   0e9ec008394e Downloading 6.291MB
+   0e9ec008394e Downloading 6.291MB
+   954774345a61 Downloading 5.243MB
+   ccaf924377f9 Downloading 4.194MB
+   954774345a61 Downloading 5.243MB
+   ccaf924377f9 Downloading 4.194MB
+   0e9ec008394e Downloading 6.291MB
+   ccaf924377f9 Downloading 4.194MB
+   0e9ec008394e Downloading 6.291MB
+   954774345a61 Downloading 5.243MB
+   954774345a61 Downloading 5.243MB
+   ccaf924377f9 Downloading 4.194MB
+   0e9ec008394e Downloading 6.291MB
+   ccaf924377f9 Downloading 4.194MB
+   0e9ec008394e Downloading 6.291MB
+   954774345a61 Downloading 5.243MB
+   ccaf924377f9 Downloading 4.194MB
+   0e9ec008394e Downloading 6.291MB
+   954774345a61 Downloading 5.243MB
+   954774345a61 Downloading 5.243MB
+   ccaf924377f9 Downloading 4.194MB
+   0e9ec008394e Downloading 6.291MB
+   0e9ec008394e Downloading 6.291MB
+   954774345a61 Downloading 5.243MB
+   ccaf924377f9 Downloading 4.194MB
+   0e9ec008394e Downloading 6.291MB
+   954774345a61 Downloading 6.291MB
+   ccaf924377f9 Downloading 5.243MB
+   0e9ec008394e Downloading 6.291MB
+   954774345a61 Downloading 6.291MB
+   ccaf924377f9 Downloading 5.243MB
+   0e9ec008394e Downloading 6.291MB
+   954774345a61 Downloading 6.291MB
+   ccaf924377f9 Downloading 5.243MB
+   954774345a61 Downloading 6.291MB
+   ccaf924377f9 Downloading 5.243MB
+   0e9ec008394e Downloading 6.291MB
+   0e9ec008394e Downloading 6.291MB
+   954774345a61 Downloading 6.291MB
+   ccaf924377f9 Downloading 5.243MB
+   0e9ec008394e Downloading 6.291MB
+   954774345a61 Downloading 6.291MB
+   ccaf924377f9 Downloading 5.243MB
+   ccaf924377f9 Downloading 5.243MB
+   0e9ec008394e Downloading 7.34MB
+   954774345a61 Downloading 6.291MB
+   954774345a61 Downloading 6.291MB
+   ccaf924377f9 Downloading 5.243MB
+   0e9ec008394e Downloading 7.34MB
+   954774345a61 Downloading 6.291MB
+   ccaf924377f9 Downloading 5.243MB
+   0e9ec008394e Downloading 7.34MB
+   0e9ec008394e Downloading 7.34MB
+   954774345a61 Downloading 6.291MB
+   ccaf924377f9 Downloading 5.243MB
+   0e9ec008394e Downloading 7.34MB
+   954774345a61 Downloading 6.291MB
+   ccaf924377f9 Downloading 5.243MB
+   954774345a61 Downloading 6.291MB
+   ccaf924377f9 Downloading 5.243MB
+   0e9ec008394e Downloading 7.34MB
+   0e9ec008394e Downloading 7.34MB
+   954774345a61 Downloading 6.291MB
+   ccaf924377f9 Downloading 5.243MB
+   0e9ec008394e Downloading 7.34MB
+   954774345a61 Downloading 6.291MB
+   ccaf924377f9 Downloading 5.243MB
+   ccaf924377f9 Downloading 5.243MB
+   0e9ec008394e Downloading 7.34MB
+   954774345a61 Downloading 6.291MB
+   ccaf924377f9 Downloading 5.243MB
+   0e9ec008394e Downloading 7.34MB
+   954774345a61 Downloading 6.291MB
+   ccaf924377f9 Downloading 5.243MB
+   0e9ec008394e Downloading 7.34MB
+   954774345a61 Downloading 6.291MB
+   0e9ec008394e Downloading 7.34MB
+   954774345a61 Downloading 6.291MB
+   ccaf924377f9 Downloading 5.243MB
+   0e9ec008394e Downloading 7.34MB
+   954774345a61 Downloading 6.291MB
+   ccaf924377f9 Downloading 5.243MB
+   0e9ec008394e Downloading 7.34MB
+   954774345a61 Downloading 7.34MB
+   ccaf924377f9 Downloading 5.243MB
+   0e9ec008394e Downloading 7.34MB
+   954774345a61 Downloading 7.34MB
+   ccaf924377f9 Downloading 6.291MB
+   ccaf924377f9 Downloading 6.291MB
+   0e9ec008394e Downloading 7.34MB
+   954774345a61 Downloading 7.34MB
+   0e9ec008394e Downloading 7.34MB
+   954774345a61 Downloading 7.34MB
+   ccaf924377f9 Downloading 6.291MB
+   0e9ec008394e Downloading 7.34MB
+   954774345a61 Downloading 7.34MB
+   ccaf924377f9 Downloading 6.291MB
+   0e9ec008394e Downloading 7.34MB
+   954774345a61 Downloading 7.34MB
+   ccaf924377f9 Downloading 6.291MB
+   954774345a61 Downloading 7.34MB
+   ccaf924377f9 Downloading 6.291MB
+   0e9ec008394e Downloading 7.34MB
+   0e9ec008394e Downloading 7.34MB
+   954774345a61 Downloading 7.34MB
+   ccaf924377f9 Downloading 6.291MB
+   954774345a61 Downloading 7.34MB
+   ccaf924377f9 Downloading 6.291MB
+   0e9ec008394e Downloading 8.389MB
+   0e9ec008394e Downloading 8.389MB
+   954774345a61 Downloading 7.34MB
+   ccaf924377f9 Downloading 6.291MB
+   0e9ec008394e Downloading 8.389MB
+   954774345a61 Downloading 7.34MB
+   ccaf924377f9 Downloading 6.291MB
+   ccaf924377f9 Downloading 6.291MB
+   0e9ec008394e Downloading 8.389MB
+   954774345a61 Downloading 7.34MB
+   0e9ec008394e Downloading 8.389MB
+   954774345a61 Downloading 7.34MB
+   ccaf924377f9 Downloading 6.291MB
+   0e9ec008394e Downloading 8.389MB
+   954774345a61 Downloading 7.34MB
+   ccaf924377f9 Downloading 6.291MB
+   0e9ec008394e Downloading 8.389MB
+   954774345a61 Downloading 7.34MB
+   ccaf924377f9 Downloading 6.291MB
+   0e9ec008394e Downloading 8.389MB
+   954774345a61 Downloading 7.34MB
+   ccaf924377f9 Downloading 6.291MB
+   0e9ec008394e Downloading 8.389MB
+   954774345a61 Downloading 7.34MB
+   ccaf924377f9 Downloading 6.291MB
+   0e9ec008394e Downloading 8.389MB
+   954774345a61 Downloading 7.34MB
+   ccaf924377f9 Downloading 6.291MB
+   954774345a61 Downloading 7.34MB
+   ccaf924377f9 Downloading 6.291MB
+   0e9ec008394e Downloading 8.389MB
+   0e9ec008394e Downloading 8.389MB
+   954774345a61 Downloading 7.34MB
+   ccaf924377f9 Downloading 6.291MB
+   0e9ec008394e Downloading 8.389MB
+   954774345a61 Downloading 7.34MB
+   ccaf924377f9 Downloading 6.291MB
+   954774345a61 Downloading 8.389MB
+   ccaf924377f9 Downloading 6.291MB
+   0e9ec008394e Downloading 8.389MB
+   954774345a61 Downloading 8.389MB
+   ccaf924377f9 Downloading 6.291MB
+   0e9ec008394e Downloading 8.389MB
+   954774345a61 Downloading 8.389MB
+   ccaf924377f9 Downloading 6.291MB
+   0e9ec008394e Downloading 8.389MB
+   0e9ec008394e Downloading 8.389MB
+   954774345a61 Downloading 8.389MB
+   ccaf924377f9 Downloading 6.291MB
+   954774345a61 Downloading 8.389MB
+   ccaf924377f9 Downloading 6.291MB
+   0e9ec008394e Downloading 8.389MB
+   0e9ec008394e Downloading 8.389MB
+   954774345a61 Downloading 8.389MB
+   ccaf924377f9 Downloading 6.291MB
+   0e9ec008394e Downloading 9.437MB
+   954774345a61 Downloading 8.389MB
+   ccaf924377f9 Downloading 7.34MB
+   ccaf924377f9 Downloading 7.34MB
+   0e9ec008394e Downloading 9.437MB
+   954774345a61 Downloading 8.389MB
+   0e9ec008394e Downloading 9.437MB
+   954774345a61 Downloading 8.389MB
+   ccaf924377f9 Downloading 7.34MB
+   0e9ec008394e Downloading 9.437MB
+   954774345a61 Downloading 8.389MB
+   ccaf924377f9 Downloading 7.34MB
+   ccaf924377f9 Downloading 7.34MB
+   0e9ec008394e Downloading 9.437MB
+   954774345a61 Downloading 8.389MB
+   ccaf924377f9 Downloading 7.34MB
+   0e9ec008394e Downloading 9.437MB
+   954774345a61 Downloading 8.389MB
+   ccaf924377f9 Downloading 7.34MB
+   0e9ec008394e Downloading 9.437MB
+   954774345a61 Downloading 8.389MB
+   ccaf924377f9 Downloading 7.34MB
+   0e9ec008394e Downloading 9.437MB
+   954774345a61 Downloading 8.389MB
+   0e9ec008394e Downloading 9.437MB
+   954774345a61 Downloading 8.389MB
+   ccaf924377f9 Downloading 7.34MB
+   0e9ec008394e Downloading 9.437MB
+   954774345a61 Downloading 8.389MB
+   ccaf924377f9 Downloading 7.34MB
+   0e9ec008394e Downloading 9.437MB
+   954774345a61 Downloading 8.389MB
+   ccaf924377f9 Downloading 7.34MB
+   954774345a61 Downloading 8.389MB
+   ccaf924377f9 Downloading 7.34MB
+   0e9ec008394e Downloading 9.437MB
+   954774345a61 Downloading 8.389MB
+   ccaf924377f9 Downloading 7.34MB
+   0e9ec008394e Downloading 9.437MB
+   ccaf924377f9 Downloading 7.34MB
+   0e9ec008394e Downloading 9.437MB
+   954774345a61 Downloading 8.389MB
+   0e9ec008394e Downloading 9.437MB
+   954774345a61 Downloading 8.389MB
+   ccaf924377f9 Downloading 7.34MB
+   0e9ec008394e Downloading 9.437MB
+   954774345a61 Downloading 8.389MB
+   ccaf924377f9 Downloading 7.34MB
+   954774345a61 Downloading 9.437MB
+   ccaf924377f9 Downloading 7.34MB
+   0e9ec008394e Downloading 9.437MB
+   954774345a61 Downloading 9.437MB
+   ccaf924377f9 Downloading 7.34MB
+   0e9ec008394e Downloading 9.437MB
+   0e9ec008394e Downloading 9.437MB
+   954774345a61 Downloading 9.437MB
+   ccaf924377f9 Downloading 7.34MB
+   954774345a61 Downloading 9.437MB
+   ccaf924377f9 Downloading 7.34MB
+   0e9ec008394e Downloading 9.437MB
+   954774345a61 Downloading 9.437MB
+   ccaf924377f9 Downloading 7.34MB
+   0e9ec008394e Downloading 9.437MB
+   ccaf924377f9 Downloading 7.34MB
+   0e9ec008394e Downloading 10.49MB
+   954774345a61 Downloading 9.437MB
+   954774345a61 Downloading 9.437MB
+   ccaf924377f9 Downloading 7.34MB
+   0e9ec008394e Downloading 10.49MB
+   ccaf924377f9 Downloading 7.34MB
+   0e9ec008394e Downloading 10.49MB
+   954774345a61 Downloading 9.437MB
+   0e9ec008394e Downloading 10.49MB
+   954774345a61 Downloading 9.437MB
+   ccaf924377f9 Downloading 7.34MB
+   ccaf924377f9 Downloading 8.389MB
+   0e9ec008394e Downloading 10.49MB
+   954774345a61 Downloading 9.437MB
+   954774345a61 Downloading 9.437MB
+   ccaf924377f9 Downloading 8.389MB
+   0e9ec008394e Downloading 10.49MB
+   0e9ec008394e Downloading 10.49MB
+   954774345a61 Downloading 9.437MB
+   ccaf924377f9 Downloading 8.389MB
+   ccaf924377f9 Downloading 8.389MB
+   0e9ec008394e Downloading 10.49MB
+   954774345a61 Downloading 9.437MB
+   0e9ec008394e Downloading 10.49MB
+   954774345a61 Downloading 9.437MB
+   ccaf924377f9 Downloading 8.389MB
+   0e9ec008394e Downloading 10.49MB
+   954774345a61 Downloading 9.437MB
+   ccaf924377f9 Downloading 8.389MB
+   0e9ec008394e Downloading 10.49MB
+   954774345a61 Downloading 9.437MB
+   ccaf924377f9 Downloading 8.389MB
+   ccaf924377f9 Downloading 8.389MB
+   0e9ec008394e Downloading 10.49MB
+   954774345a61 Downloading 9.437MB
+   ccaf924377f9 Downloading 8.389MB
+   0e9ec008394e Downloading 10.49MB
+   954774345a61 Downloading 9.437MB
+   0e9ec008394e Downloading 10.49MB
+   954774345a61 Downloading 9.437MB
+   ccaf924377f9 Downloading 8.389MB
+   0e9ec008394e Downloading 10.49MB
+   954774345a61 Downloading 9.437MB
+   ccaf924377f9 Downloading 8.389MB
+   ccaf924377f9 Downloading 8.389MB
+   0e9ec008394e Downloading 10.49MB
+   954774345a61 Downloading 9.437MB
+   0e9ec008394e Downloading 10.49MB
+   954774345a61 Downloading 9.437MB
+   ccaf924377f9 Downloading 8.389MB
+   954774345a61 Downloading 9.437MB
+   ccaf924377f9 Downloading 8.389MB
+   0e9ec008394e Downloading 10.49MB
+   0e9ec008394e Downloading 10.49MB
+   954774345a61 Downloading 10.49MB
+   ccaf924377f9 Downloading 8.389MB
+   0e9ec008394e Downloading 10.49MB
+   954774345a61 Downloading 10.49MB
+   ccaf924377f9 Downloading 8.389MB
+   0e9ec008394e Downloading 10.49MB
+   954774345a61 Downloading 10.49MB
+   ccaf924377f9 Downloading 8.389MB
+   0e9ec008394e Downloading 10.49MB
+   954774345a61 Downloading 10.49MB
+   ccaf924377f9 Downloading 8.389MB
+   0e9ec008394e Downloading 11.53MB
+   954774345a61 Downloading 10.49MB
+   ccaf924377f9 Downloading 8.389MB
+   ccaf924377f9 Downloading 8.389MB
+   0e9ec008394e Downloading 11.53MB
+   954774345a61 Downloading 10.49MB
+   ccaf924377f9 Downloading 8.389MB
+   0e9ec008394e Downloading 11.53MB
+   954774345a61 Downloading 10.49MB
+   0e9ec008394e Downloading 11.53MB
+   954774345a61 Downloading 10.49MB
+   ccaf924377f9 Downloading 9.437MB
+   0e9ec008394e Downloading 11.53MB
+   954774345a61 Downloading 10.49MB
+   ccaf924377f9 Downloading 9.437MB
+   0e9ec008394e Downloading 11.53MB
+   954774345a61 Downloading 10.49MB
+   ccaf924377f9 Downloading 9.437MB
+   ccaf924377f9 Downloading 9.437MB
+   0e9ec008394e Downloading 11.53MB
+   954774345a61 Downloading 10.49MB
+   954774345a61 Downloading 10.49MB
+   ccaf924377f9 Downloading 9.437MB
+   0e9ec008394e Downloading 11.53MB
+   954774345a61 Downloading 10.49MB
+   ccaf924377f9 Downloading 9.437MB
+   0e9ec008394e Downloading 11.53MB
+   954774345a61 Downloading 10.49MB
+   ccaf924377f9 Downloading 9.437MB
+   0e9ec008394e Downloading 11.53MB
+   0e9ec008394e Downloading 11.53MB
+   954774345a61 Downloading 10.49MB
+   ccaf924377f9 Downloading 9.437MB
+   954774345a61 Downloading 10.49MB
+   ccaf924377f9 Downloading 9.437MB
+   0e9ec008394e Downloading 11.53MB
+   0e9ec008394e Downloading 11.53MB
+   954774345a61 Downloading 10.49MB
+   ccaf924377f9 Downloading 9.437MB
+   0e9ec008394e Downloading 11.53MB
+   954774345a61 Downloading 10.49MB
+   ccaf924377f9 Downloading 9.437MB
+   ccaf924377f9 Downloading 9.437MB
+   0e9ec008394e Downloading 11.53MB
+   954774345a61 Downloading 10.49MB
+   0e9ec008394e Downloading 11.53MB
+   954774345a61 Downloading 10.49MB
+   ccaf924377f9 Downloading 9.437MB
+   0e9ec008394e Downloading 11.53MB
+   954774345a61 Downloading 11.53MB
+   ccaf924377f9 Downloading 9.437MB
+   0e9ec008394e Downloading 11.53MB
+   954774345a61 Downloading 11.53MB
+   ccaf924377f9 Downloading 9.437MB
+   ccaf924377f9 Downloading 9.437MB
+   0e9ec008394e Downloading 11.53MB
+   954774345a61 Downloading 11.53MB
+   954774345a61 Downloading 11.53MB
+   ccaf924377f9 Downloading 9.437MB
+   0e9ec008394e Downloading 11.53MB
+   0e9ec008394e Downloading 12.58MB
+   954774345a61 Downloading 11.53MB
+   ccaf924377f9 Downloading 9.437MB
+   0e9ec008394e Downloading 12.58MB
+   954774345a61 Downloading 11.53MB
+   ccaf924377f9 Downloading 9.437MB
+   954774345a61 Downloading 11.53MB
+   ccaf924377f9 Downloading 9.437MB
+   0e9ec008394e Downloading 12.58MB
+   0e9ec008394e Downloading 12.58MB
+   954774345a61 Downloading 11.53MB
+   ccaf924377f9 Downloading 9.437MB
+   0e9ec008394e Downloading 12.58MB
+   954774345a61 Downloading 11.53MB
+   ccaf924377f9 Downloading 10.49MB
+   0e9ec008394e Downloading 12.58MB
+   954774345a61 Downloading 11.53MB
+   ccaf924377f9 Downloading 10.49MB
+   0e9ec008394e Downloading 12.58MB
+   954774345a61 Downloading 11.53MB
+   ccaf924377f9 Downloading 10.49MB
+   954774345a61 Downloading 11.53MB
+   ccaf924377f9 Downloading 10.49MB
+   0e9ec008394e Downloading 12.58MB
+   ccaf924377f9 Downloading 10.49MB
+   0e9ec008394e Downloading 12.58MB
+   954774345a61 Downloading 11.53MB
+   ccaf924377f9 Downloading 10.49MB
+   0e9ec008394e Downloading 12.58MB
+   954774345a61 Downloading 11.53MB
+   954774345a61 Downloading 11.53MB
+   ccaf924377f9 Downloading 10.49MB
+   0e9ec008394e Downloading 12.58MB
+   0e9ec008394e Downloading 12.58MB
+   954774345a61 Downloading 11.53MB
+   ccaf924377f9 Downloading 10.49MB
+   954774345a61 Downloading 11.53MB
+   ccaf924377f9 Downloading 10.49MB
+   0e9ec008394e Downloading 12.58MB
+   954774345a61 Downloading 11.53MB
+   ccaf924377f9 Downloading 10.49MB
+   0e9ec008394e Downloading 12.58MB
+   954774345a61 Downloading 11.53MB
+   ccaf924377f9 Downloading 10.49MB
+   0e9ec008394e Downloading 12.58MB
+   0e9ec008394e Downloading 12.58MB
+   954774345a61 Downloading 11.53MB
+   ccaf924377f9 Downloading 10.49MB
+   0e9ec008394e Downloading 12.58MB
+   954774345a61 Downloading 12.58MB
+   ccaf924377f9 Downloading 10.49MB
+   954774345a61 Downloading 12.58MB
+   ccaf924377f9 Downloading 10.49MB
+   0e9ec008394e Downloading 12.58MB
+   0e9ec008394e Downloading 12.58MB
+   954774345a61 Downloading 12.58MB
+   ccaf924377f9 Downloading 10.49MB
+   0e9ec008394e Downloading 12.58MB
+   954774345a61 Downloading 12.58MB
+   ccaf924377f9 Downloading 10.49MB
+   0e9ec008394e Downloading 13.63MB
+   954774345a61 Downloading 12.58MB
+   ccaf924377f9 Downloading 10.49MB
+   0e9ec008394e Downloading 13.63MB
+   954774345a61 Downloading 12.58MB
+   ccaf924377f9 Downloading 10.49MB
+   954774345a61 Downloading 12.58MB
+   ccaf924377f9 Downloading 11.53MB
+   0e9ec008394e Downloading 13.63MB
+   0e9ec008394e Downloading 13.63MB
+   954774345a61 Downloading 12.58MB
+   ccaf924377f9 Downloading 11.53MB
+   954774345a61 Downloading 12.58MB
+   ccaf924377f9 Downloading 11.53MB
+   0e9ec008394e Downloading 13.63MB
+   0e9ec008394e Downloading 13.63MB
+   954774345a61 Downloading 12.58MB
+   ccaf924377f9 Downloading 11.53MB
+   0e9ec008394e Downloading 13.63MB
+   954774345a61 Downloading 12.58MB
+   ccaf924377f9 Downloading 11.53MB
+   ccaf924377f9 Downloading 11.53MB
+   0e9ec008394e Downloading 13.63MB
+   954774345a61 Downloading 12.58MB
+   0e9ec008394e Downloading 13.63MB
+   954774345a61 Downloading 12.58MB
+   ccaf924377f9 Downloading 11.53MB
+   0e9ec008394e Downloading 13.63MB
+   954774345a61 Downloading 12.58MB
+   ccaf924377f9 Downloading 11.53MB
+   ccaf924377f9 Downloading 11.53MB
+   0e9ec008394e Downloading 13.63MB
+   954774345a61 Downloading 12.58MB
+   954774345a61 Downloading 12.58MB
+   ccaf924377f9 Downloading 11.53MB
+   0e9ec008394e Downloading 13.63MB
+   ccaf924377f9 Downloading 11.53MB
+   0e9ec008394e Downloading 13.63MB
+   954774345a61 Downloading 12.58MB
+   ccaf924377f9 Downloading 11.53MB
+   0e9ec008394e Downloading 13.63MB
+   954774345a61 Downloading 12.58MB
+   ccaf924377f9 Downloading 11.53MB
+   0e9ec008394e Downloading 13.63MB
+   954774345a61 Downloading 13.63MB
+   954774345a61 Downloading 13.63MB
+   ccaf924377f9 Downloading 11.53MB
+   0e9ec008394e Downloading 13.63MB
+   ccaf924377f9 Downloading 11.53MB
+   0e9ec008394e Downloading 13.63MB
+   954774345a61 Downloading 13.63MB
+   954774345a61 Downloading 13.63MB
+   ccaf924377f9 Downloading 11.53MB
+   0e9ec008394e Downloading 13.63MB
+   0e9ec008394e Downloading 13.63MB
+   954774345a61 Downloading 13.63MB
+   ccaf924377f9 Downloading 11.53MB
+   0e9ec008394e Downloading 14.68MB
+   954774345a61 Downloading 13.63MB
+   ccaf924377f9 Downloading 11.53MB
+   0e9ec008394e Downloading 14.68MB
+   954774345a61 Downloading 13.63MB
+   ccaf924377f9 Downloading 12.58MB
+   954774345a61 Downloading 13.63MB
+   ccaf924377f9 Downloading 12.58MB
+   0e9ec008394e Downloading 14.68MB
+   ccaf924377f9 Downloading 12.58MB
+   0e9ec008394e Downloading 14.68MB
+   954774345a61 Downloading 13.63MB
+   954774345a61 Downloading 13.63MB
+   ccaf924377f9 Downloading 12.58MB
+   0e9ec008394e Downloading 14.68MB
+   0e9ec008394e Downloading 14.68MB
+   954774345a61 Downloading 13.63MB
+   ccaf924377f9 Downloading 12.58MB
+   ccaf924377f9 Downloading 12.58MB
+   0e9ec008394e Downloading 14.68MB
+   954774345a61 Downloading 13.63MB
+   0e9ec008394e Downloading 14.68MB
+   954774345a61 Downloading 13.63MB
+   ccaf924377f9 Downloading 12.58MB
+   ccaf924377f9 Downloading 12.58MB
+   0e9ec008394e Downloading 14.68MB
+   954774345a61 Downloading 13.63MB
+   954774345a61 Downloading 13.63MB
+   ccaf924377f9 Downloading 12.58MB
+   0e9ec008394e Downloading 14.68MB
+   954774345a61 Downloading 13.63MB
+   ccaf924377f9 Downloading 12.58MB
+   0e9ec008394e Downloading 14.68MB
+   0e9ec008394e Downloading 14.68MB
+   954774345a61 Downloading 13.63MB
+   ccaf924377f9 Downloading 12.58MB
+   ccaf924377f9 Downloading 12.58MB
+   0e9ec008394e Downloading 14.68MB
+   954774345a61 Downloading 13.63MB
+   0e9ec008394e Downloading 14.68MB
+   954774345a61 Downloading 13.63MB
+   ccaf924377f9 Downloading 12.58MB
+   954774345a61 Downloading 13.63MB
+   ccaf924377f9 Downloading 12.58MB
+   0e9ec008394e Downloading 14.68MB
+   0e9ec008394e Downloading 14.68MB
+   954774345a61 Downloading 13.63MB
+   ccaf924377f9 Downloading 12.58MB
+   0e9ec008394e Downloading 14.68MB
+   954774345a61 Downloading 14.68MB
+   ccaf924377f9 Downloading 12.58MB
+   0e9ec008394e Downloading 14.68MB
+   954774345a61 Downloading 14.68MB
+   ccaf924377f9 Downloading 12.58MB
+   0e9ec008394e Downloading 14.68MB
+   954774345a61 Downloading 14.68MB
+   ccaf924377f9 Downloading 12.58MB
+   0e9ec008394e Downloading 14.68MB
+   954774345a61 Downloading 14.68MB
+   ccaf924377f9 Downloading 12.58MB
+   954774345a61 Download complete 0B
+   ccaf924377f9 Downloading 12.58MB
+   0e9ec008394e Downloading 14.68MB
+   ccaf924377f9 Downloading 12.58MB
+   0e9ec008394e Downloading 15.73MB
+   0e9ec008394e Downloading 15.73MB
+   ccaf924377f9 Downloading 13.63MB
+   0e9ec008394e Downloading 15.73MB
+   ccaf924377f9 Downloading 13.63MB
+   0e9ec008394e Downloading 15.73MB
+   ccaf924377f9 Downloading 13.63MB
+   0e9ec008394e Downloading 15.73MB
+   ccaf924377f9 Downloading 13.63MB
+   ccaf924377f9 Downloading 13.63MB
+   0e9ec008394e Downloading 15.73MB
+   ccaf924377f9 Downloading 13.63MB
+   0e9ec008394e Downloading 15.73MB
+   0e9ec008394e Downloading 15.73MB
+   ccaf924377f9 Downloading 13.63MB
+   0e9ec008394e Downloading 15.73MB
+   ccaf924377f9 Downloading 13.63MB
+   ccaf924377f9 Downloading 13.63MB
+   0e9ec008394e Downloading 15.73MB
+   0e9ec008394e Downloading 15.73MB
+   ccaf924377f9 Downloading 13.63MB
+   0e9ec008394e Downloading 15.73MB
+   ccaf924377f9 Downloading 13.63MB
+   ccaf924377f9 Downloading 13.63MB
+   0e9ec008394e Downloading 15.73MB
+   ccaf924377f9 Downloading 13.63MB
+   0e9ec008394e Downloading 15.73MB
+   ccaf924377f9 Downloading 13.63MB
+   0e9ec008394e Downloading 15.73MB
+   ccaf924377f9 Downloading 13.63MB
+   0e9ec008394e Downloading 15.73MB
+   ccaf924377f9 Downloading 14.68MB
+   0e9ec008394e Downloading 16.78MB
+   ccaf924377f9 Downloading 14.68MB
+   0e9ec008394e Downloading 16.78MB
+   ccaf924377f9 Downloading 14.68MB
+   0e9ec008394e Downloading 16.78MB
+   0e9ec008394e Downloading 16.78MB
+   ccaf924377f9 Downloading 14.68MB
+   ccaf924377f9 Downloading 14.68MB
+   0e9ec008394e Downloading 16.78MB
+   ccaf924377f9 Downloading 14.68MB
+   0e9ec008394e Downloading 16.78MB
+   0e9ec008394e Downloading 16.78MB
+   ccaf924377f9 Downloading 14.68MB
+   0e9ec008394e Downloading 16.78MB
+   ccaf924377f9 Downloading 14.68MB
+   ccaf924377f9 Downloading 14.68MB
+   0e9ec008394e Downloading 16.78MB
+   ccaf924377f9 Downloading 14.68MB
+   0e9ec008394e Downloading 16.78MB
+   0e9ec008394e Downloading 16.78MB
+   ccaf924377f9 Downloading 14.68MB
+   ccaf924377f9 Downloading 14.68MB
+   0e9ec008394e Downloading 16.78MB
+   ccaf924377f9 Downloading 14.68MB
+   0e9ec008394e Downloading 16.78MB
+   0e9ec008394e Downloading 16.78MB
+   ccaf924377f9 Downloading 14.68MB
+   0e9ec008394e Downloading 16.78MB
+   ccaf924377f9 Downloading 14.68MB
+   ccaf924377f9 Downloading 15.73MB
+   0e9ec008394e Downloading 16.78MB
+   ccaf924377f9 Downloading 15.73MB
+   0e9ec008394e Downloading 17.83MB
+   0e9ec008394e Downloading 17.83MB
+   ccaf924377f9 Downloading 15.73MB
+   0e9ec008394e Downloading 17.83MB
+   ccaf924377f9 Downloading 15.73MB
+   0e9ec008394e Downloading 17.83MB
+   ccaf924377f9 Downloading 15.73MB
+   0e9ec008394e Downloading 17.83MB
+   ccaf924377f9 Downloading 15.73MB
+   ccaf924377f9 Downloading 15.73MB
+   0e9ec008394e Downloading 17.83MB
+   ccaf924377f9 Downloading 15.73MB
+   0e9ec008394e Downloading 17.83MB
+   0e9ec008394e Downloading 17.83MB
+   ccaf924377f9 Downloading 15.73MB
+   ccaf924377f9 Downloading 15.73MB
+   0e9ec008394e Downloading 17.83MB
+   ccaf924377f9 Downloading 15.73MB
+   0e9ec008394e Downloading 17.83MB
+   ccaf924377f9 Downloading 15.73MB
+   0e9ec008394e Downloading 17.83MB
+   0e9ec008394e Downloading 17.83MB
+   ccaf924377f9 Downloading 15.73MB
+   ccaf924377f9 Downloading 15.73MB
+   0e9ec008394e Downloading 17.83MB
+   0e9ec008394e Downloading 18.87MB
+   ccaf924377f9 Downloading 16.78MB
+   0e9ec008394e Downloading 18.87MB
+   ccaf924377f9 Downloading 16.78MB
+   ccaf924377f9 Downloading 16.78MB
+   0e9ec008394e Downloading 18.87MB
+   0e9ec008394e Downloading 18.87MB
+   ccaf924377f9 Downloading 16.78MB
+   ccaf924377f9 Downloading 16.78MB
+   0e9ec008394e Downloading 18.87MB
+   ccaf924377f9 Downloading 16.78MB
+   0e9ec008394e Downloading 18.87MB
+   0e9ec008394e Downloading 18.87MB
+   ccaf924377f9 Downloading 16.78MB
+   0e9ec008394e Downloading 18.87MB
+   ccaf924377f9 Downloading 16.78MB
+   0e9ec008394e Downloading 18.87MB
+   ccaf924377f9 Downloading 16.78MB
+   ccaf924377f9 Downloading 16.78MB
+   0e9ec008394e Downloading 18.87MB
+   0e9ec008394e Downloading 18.87MB
+   ccaf924377f9 Downloading 16.78MB
+   ccaf924377f9 Downloading 16.78MB
+   0e9ec008394e Downloading 18.87MB
+   0e9ec008394e Downloading 18.87MB
+   ccaf924377f9 Downloading 16.78MB
+   0e9ec008394e Downloading 18.87MB
+   ccaf924377f9 Downloading 17.83MB
+   0e9ec008394e Downloading 19.92MB
+   ccaf924377f9 Downloading 17.83MB
+   ccaf924377f9 Downloading 17.83MB
+   0e9ec008394e Downloading 19.92MB
+   0e9ec008394e Downloading 19.92MB
+   ccaf924377f9 Downloading 17.83MB
+   0e9ec008394e Downloading 19.92MB
+   ccaf924377f9 Downloading 17.83MB
+   0e9ec008394e Downloading 19.92MB
+   ccaf924377f9 Downloading 17.83MB
+   0e9ec008394e Downloading 19.92MB
+   ccaf924377f9 Downloading 17.83MB
+   ccaf924377f9 Downloading 17.83MB
+   0e9ec008394e Downloading 19.92MB
+   ccaf924377f9 Downloading 17.83MB
+   0e9ec008394e Downloading 19.92MB
+   0e9ec008394e Downloading 19.92MB
+   ccaf924377f9 Downloading 17.83MB
+   0e9ec008394e Downloading 19.92MB
+   ccaf924377f9 Downloading 17.83MB
+   0e9ec008394e Downloading 19.92MB
+   ccaf924377f9 Downloading 17.83MB
+   ccaf924377f9 Downloading 18.87MB
+   0e9ec008394e Downloading 19.92MB
+   0e9ec008394e Downloading 20.97MB
+   ccaf924377f9 Downloading 18.87MB
+   ccaf924377f9 Downloading 18.87MB
+   0e9ec008394e Downloading 20.97MB
+   ccaf924377f9 Downloading 18.87MB
+   0e9ec008394e Downloading 20.97MB
+   0e9ec008394e Downloading 20.97MB
+   ccaf924377f9 Downloading 18.87MB
+   ccaf924377f9 Downloading 18.87MB
+   0e9ec008394e Downloading 20.97MB
+   0e9ec008394e Downloading 20.97MB
+   ccaf924377f9 Downloading 18.87MB
+   0e9ec008394e Downloading 20.97MB
+   ccaf924377f9 Downloading 18.87MB
+   ccaf924377f9 Downloading 18.87MB
+   0e9ec008394e Downloading 20.97MB
+   0e9ec008394e Downloading 20.97MB
+   ccaf924377f9 Downloading 18.87MB
+   ccaf924377f9 Downloading 18.87MB
+   0e9ec008394e Downloading 20.97MB
+   ccaf924377f9 Downloading 18.87MB
+   0e9ec008394e Downloading 20.97MB
+   ccaf924377f9 Downloading 18.87MB
+   0e9ec008394e Downloading 20.97MB
+   0e9ec008394e Downloading 20.97MB
+   ccaf924377f9 Downloading 18.87MB
+   ccaf924377f9 Downloading 18.87MB
+   0e9ec008394e Downloading 20.97MB
+   0e9ec008394e Downloading 20.97MB
+   ccaf924377f9 Downloading 18.87MB
+   ccaf924377f9 Downloading 19.92MB
+   0e9ec008394e Downloading 20.97MB
+   ccaf924377f9 Downloading 19.92MB
+   0e9ec008394e Downloading 20.97MB
+   ccaf924377f9 Downloading 19.92MB
+   0e9ec008394e Downloading 20.97MB
+   0e9ec008394e Downloading 20.97MB
+   ccaf924377f9 Downloading 19.92MB
+   0e9ec008394e Downloading 20.97MB
+   ccaf924377f9 Downloading 19.92MB
+   0e9ec008394e Downloading 20.97MB
+   ccaf924377f9 Downloading 19.92MB
+   0e9ec008394e Downloading 22.02MB
+   ccaf924377f9 Downloading 19.92MB
+   0e9ec008394e Downloading 22.02MB
+   ccaf924377f9 Downloading 19.92MB
+   ccaf924377f9 Downloading 19.92MB
+   0e9ec008394e Downloading 22.02MB
+   ccaf924377f9 Downloading 19.92MB
+   0e9ec008394e Downloading 22.02MB
+   ccaf924377f9 Downloading 19.92MB
+   0e9ec008394e Downloading 22.02MB
+   0e9ec008394e Downloading 22.02MB
+   ccaf924377f9 Downloading 19.92MB
+   ccaf924377f9 Downloading 19.92MB
+   0e9ec008394e Downloading 22.02MB
+   0e9ec008394e Downloading 22.02MB
+   ccaf924377f9 Downloading 19.92MB
+   ccaf924377f9 Downloading 19.92MB
+   0e9ec008394e Downloading 22.02MB
+   0e9ec008394e Downloading 22.02MB
+   ccaf924377f9 Downloading 19.92MB
+   ccaf924377f9 Downloading 19.92MB
+   0e9ec008394e Downloading 22.02MB
+   ccaf924377f9 Downloading 19.92MB
+   0e9ec008394e Downloading 22.02MB
+   0e9ec008394e Downloading 22.02MB
+   ccaf924377f9 Downloading 19.92MB
+   0e9ec008394e Downloading 22.02MB
+   ccaf924377f9 Downloading 19.92MB
+   ccaf924377f9 Downloading 20.97MB
+   0e9ec008394e Downloading 22.02MB
+   0e9ec008394e Downloading 22.02MB
+   ccaf924377f9 Downloading 20.97MB
+   0e9ec008394e Downloading 22.02MB
+   ccaf924377f9 Downloading 20.97MB
+   0e9ec008394e Downloading 22.02MB
+   ccaf924377f9 Downloading 20.97MB
+   0e9ec008394e Downloading 22.02MB
+   ccaf924377f9 Downloading 20.97MB
+   0e9ec008394e Downloading 23.07MB
+   ccaf924377f9 Downloading 20.97MB
+   ccaf924377f9 Downloading 20.97MB
+   0e9ec008394e Downloading 23.07MB
+   0e9ec008394e Downloading 23.07MB
+   ccaf924377f9 Downloading 20.97MB
+   ccaf924377f9 Downloading 20.97MB
+   0e9ec008394e Downloading 23.07MB
+   0e9ec008394e Downloading 23.07MB
+   ccaf924377f9 Downloading 20.97MB
+   0e9ec008394e Downloading 23.07MB
+   ccaf924377f9 Downloading 20.97MB
+   ccaf924377f9 Downloading 20.97MB
+   0e9ec008394e Downloading 23.07MB
+   ccaf924377f9 Downloading 20.97MB
+   0e9ec008394e Downloading 23.07MB
+   ccaf924377f9 Downloading 20.97MB
+   0e9ec008394e Downloading 23.07MB
+   0e9ec008394e Downloading 23.07MB
+   ccaf924377f9 Downloading 22.02MB
+   0e9ec008394e Downloading 23.07MB
+   ccaf924377f9 Downloading 22.02MB
+   ccaf924377f9 Downloading 22.02MB
+   0e9ec008394e Downloading 23.07MB
+   ccaf924377f9 Downloading 22.02MB
+   0e9ec008394e Downloading 23.07MB
+   ccaf924377f9 Downloading 22.02MB
+   0e9ec008394e Downloading 23.07MB
+   0e9ec008394e Downloading 23.07MB
+   ccaf924377f9 Downloading 22.02MB
+   ccaf924377f9 Downloading 22.02MB
+   0e9ec008394e Downloading 23.07MB
+   0e9ec008394e Downloading 23.07MB
+   ccaf924377f9 Downloading 22.02MB
+   0e9ec008394e Downloading 23.07MB
+   ccaf924377f9 Downloading 22.02MB
+   0e9ec008394e Downloading 23.07MB
+   ccaf924377f9 Downloading 22.02MB
+   ccaf924377f9 Downloading 23.07MB
+   0e9ec008394e Downloading 23.07MB
+   ccaf924377f9 Downloading 23.07MB
+   0e9ec008394e Downloading 24.12MB
+   ccaf924377f9 Downloading 23.07MB
+   0e9ec008394e Downloading 24.12MB
+   ccaf924377f9 Downloading 23.07MB
+   0e9ec008394e Downloading 24.12MB
+   ccaf924377f9 Downloading 23.07MB
+   0e9ec008394e Downloading 24.12MB
+   0e9ec008394e Downloading 24.12MB
+   ccaf924377f9 Downloading 23.07MB
+   ccaf924377f9 Downloading 23.07MB
+   0e9ec008394e Downloading 24.12MB
+   ccaf924377f9 Downloading 23.07MB
+   0e9ec008394e Downloading 24.12MB
+   0e9ec008394e Downloading 24.12MB
+   ccaf924377f9 Downloading 23.07MB
+   ccaf924377f9 Downloading 23.07MB
+   0e9ec008394e Downloading 24.12MB
+   0e9ec008394e Downloading 24.12MB
+   ccaf924377f9 Downloading 23.07MB
+   0e9ec008394e Downloading 24.12MB
+   ccaf924377f9 Downloading 23.07MB
+   0e9ec008394e Downloading 24.12MB
+   ccaf924377f9 Downloading 23.07MB
+   0e9ec008394e Downloading 24.12MB
+   ccaf924377f9 Downloading 24.12MB
+   0e9ec008394e Downloading 24.12MB
+   ccaf924377f9 Downloading 24.12MB
+   0e9ec008394e Downloading 24.12MB
+   ccaf924377f9 Downloading 24.12MB
+   0e9ec008394e Downloading 24.12MB
+   ccaf924377f9 Downloading 24.12MB
+   0e9ec008394e Downloading 24.12MB
+   ccaf924377f9 Downloading 24.12MB
+   ccaf924377f9 Downloading 24.12MB
+   0e9ec008394e Downloading 24.12MB
+   0e9ec008394e Downloading 24.12MB
+   ccaf924377f9 Downloading 24.12MB
+   0e9ec008394e Downloading 24.12MB
+   ccaf924377f9 Downloading 24.12MB
+   0e9ec008394e Downloading 24.12MB
+   ccaf924377f9 Downloading 25.17MB
+   0e9ec008394e Downloading 24.12MB
+   ccaf924377f9 Downloading 25.17MB
+   ccaf924377f9 Downloading 25.17MB
+   0e9ec008394e Downloading 24.12MB
+   0e9ec008394e Downloading 25.17MB
+   ccaf924377f9 Downloading 25.17MB
+   ccaf924377f9 Downloading 25.17MB
+   0e9ec008394e Downloading 25.17MB
+   0e9ec008394e Downloading 25.17MB
+   ccaf924377f9 Downloading 25.17MB
+   0e9ec008394e Downloading 25.17MB
+   ccaf924377f9 Downloading 25.17MB
+   0e9ec008394e Downloading 25.17MB
+   ccaf924377f9 Downloading 25.17MB
+   0e9ec008394e Downloading 25.17MB
+   ccaf924377f9 Downloading 25.17MB
+   ccaf924377f9 Downloading 25.17MB
+   0e9ec008394e Downloading 25.17MB
+   ccaf924377f9 Downloading 25.17MB
+   0e9ec008394e Downloading 25.17MB
+   0e9ec008394e Downloading 25.17MB
+   ccaf924377f9 Downloading 25.17MB
+   ccaf924377f9 Downloading 26.21MB
+   0e9ec008394e Downloading 25.17MB
+   0e9ec008394e Downloading 25.17MB
+   ccaf924377f9 Downloading 26.21MB
+   ccaf924377f9 Downloading 26.21MB
+   0e9ec008394e Downloading 25.17MB
+   0e9ec008394e Downloading 25.17MB
+   ccaf924377f9 Downloading 26.21MB
+   ccaf924377f9 Downloading 26.21MB
+   0e9ec008394e Downloading 25.17MB
+   ccaf924377f9 Downloading 26.21MB
+   0e9ec008394e Downloading 25.17MB
+   0e9ec008394e Downloading 25.17MB
+   ccaf924377f9 Downloading 26.21MB
+   ccaf924377f9 Downloading 26.21MB
+   0e9ec008394e Downloading 25.17MB
+   ccaf924377f9 Downloading 26.21MB
+   0e9ec008394e Downloading 25.17MB
+   0e9ec008394e Downloading 25.17MB
+   ccaf924377f9 Downloading 27.26MB
+   ccaf924377f9 Downloading 27.26MB
+   0e9ec008394e Downloading 25.17MB
+   0e9ec008394e Downloading 26.21MB
+   ccaf924377f9 Downloading 27.26MB
+   0e9ec008394e Downloading 26.21MB
+   ccaf924377f9 Downloading 27.26MB
+   0e9ec008394e Downloading 26.21MB
+   ccaf924377f9 Downloading 27.26MB
+   ccaf924377f9 Downloading 27.26MB
+   0e9ec008394e Downloading 26.21MB
+   0e9ec008394e Downloading 26.21MB
+   ccaf924377f9 Downloading 27.26MB
+   ccaf924377f9 Downloading 27.26MB
+   0e9ec008394e Downloading 26.21MB
+   ccaf924377f9 Downloading 27.26MB
+   0e9ec008394e Downloading 26.21MB
+   0e9ec008394e Downloading 26.21MB
+   ccaf924377f9 Downloading 27.26MB
+   0e9ec008394e Downloading 26.21MB
+   ccaf924377f9 Downloading 28.31MB
+   0e9ec008394e Downloading 26.21MB
+   ccaf924377f9 Downloading 28.31MB
+   0e9ec008394e Downloading 26.21MB
+   ccaf924377f9 Downloading 28.31MB
+   0e9ec008394e Downloading 26.21MB
+   ccaf924377f9 Downloading 28.31MB
+   0e9ec008394e Downloading 26.21MB
+   ccaf924377f9 Downloading 28.31MB
+   ccaf924377f9 Downloading 28.31MB
+   0e9ec008394e Downloading 26.21MB
+   0e9ec008394e Downloading 26.21MB
+   ccaf924377f9 Downloading 28.31MB
+   0e9ec008394e Downloading 26.21MB
+   ccaf924377f9 Downloading 28.31MB
+   ccaf924377f9 Downloading 28.31MB
+   0e9ec008394e Downloading 26.21MB
+   ccaf924377f9 Downloading 28.31MB
+   0e9ec008394e Downloading 26.21MB
+   ccaf924377f9 Downloading 28.31MB
+   0e9ec008394e Downloading 26.21MB
+   0e9ec008394e Downloading 26.21MB
+   ccaf924377f9 Downloading 29.36MB
+   0e9ec008394e Downloading 26.21MB
+   ccaf924377f9 Downloading 29.36MB
+   0e9ec008394e Downloading 26.21MB
+   ccaf924377f9 Downloading 29.36MB
+   ccaf924377f9 Downloading 29.36MB
+   0e9ec008394e Downloading 26.21MB
+   ccaf924377f9 Downloading 29.36MB
+   0e9ec008394e Downloading 27.26MB
+   ccaf924377f9 Downloading 29.36MB
+   0e9ec008394e Downloading 27.26MB
+   ccaf924377f9 Downloading 29.36MB
+   0e9ec008394e Downloading 27.26MB
+   ccaf924377f9 Downloading 29.36MB
+   0e9ec008394e Downloading 27.26MB
+   ccaf924377f9 Downloading 29.36MB
+   0e9ec008394e Downloading 27.26MB
+   0e9ec008394e Downloading 27.26MB
+   ccaf924377f9 Downloading 30.26MB
+   0e9ec008394e Downloading 27.26MB
+   ccaf924377f9 Download complete 0B
+   ccaf924377f9 Extracting 1B
+   0e9ec008394e Downloading 27.26MB
+   ccaf924377f9 Extracting 1B
+   0e9ec008394e Downloading 27.26MB
+   ccaf924377f9 Extracting 1B
+   0e9ec008394e Downloading 27.26MB
+   ccaf924377f9 Extracting 1B
+   0e9ec008394e Downloading 27.26MB
+   ccaf924377f9 Extracting 1B
+   0e9ec008394e Downloading 28.31MB
+   ccaf924377f9 Extracting 1B
+   0e9ec008394e Downloading 28.31MB
+   5e584f8f28c3 Pull complete 0B
+   954774345a61 Extracting 1B
+   ccaf924377f9 Pull complete 0B
+   0e9ec008394e Downloading 28.31MB
+   954774345a61 Extracting 1B
+   0e9ec008394e Downloading 28.31MB
+   954774345a61 Extracting 1B
+   0e9ec008394e Downloading 28.31MB
+   954774345a61 Extracting 1B
+   0e9ec008394e Downloading 29.36MB
+   7360b233c860 Pull complete 0B
+   954774345a61 Pull complete 0B
+   0e9ec008394e Downloading 29.36MB
+   0e9ec008394e Downloading 29.36MB
+   0e9ec008394e Downloading 29.36MB
+   0e9ec008394e Downloading 29.36MB
+   0e9ec008394e Downloading 29.36MB
+   0e9ec008394e Downloading 29.36MB
+   0e9ec008394e Downloading 29.36MB
+   0e9ec008394e Downloading 30.41MB
+   0e9ec008394e Downloading 30.41MB
+   0e9ec008394e Downloading 30.41MB
+   0e9ec008394e Downloading 30.41MB
+   0e9ec008394e Downloading 30.41MB
+   0e9ec008394e Downloading 30.41MB
+   0e9ec008394e Downloading 30.41MB
+   0e9ec008394e Downloading 31.46MB
+   0e9ec008394e Downloading 31.46MB
+   0e9ec008394e Downloading 31.46MB
+   0e9ec008394e Downloading 31.46MB
+   0e9ec008394e Downloading 31.46MB
+   0e9ec008394e Downloading 31.46MB
+   0e9ec008394e Downloading 31.46MB
+   0e9ec008394e Downloading 32.51MB
+   0e9ec008394e Downloading 32.51MB
+   0e9ec008394e Downloading 32.51MB
+   0e9ec008394e Downloading 32.51MB
+   0e9ec008394e Downloading 32.51MB
+   0e9ec008394e Downloading 32.51MB
+   0e9ec008394e Downloading 32.51MB
+   0e9ec008394e Downloading 32.51MB
+   0e9ec008394e Downloading 33.55MB
+   0e9ec008394e Downloading 33.55MB
+   0e9ec008394e Downloading 33.55MB
+   0e9ec008394e Downloading 33.55MB
+   0e9ec008394e Downloading 33.55MB
+   0e9ec008394e Downloading 34.6MB
+   0e9ec008394e Downloading 34.6MB
+   0e9ec008394e Downloading 34.6MB
+   0e9ec008394e Downloading 34.6MB
+   0e9ec008394e Downloading 34.6MB
+   0e9ec008394e Downloading 34.6MB
+   0e9ec008394e Downloading 34.6MB
+   0e9ec008394e Downloading 35.65MB
+   0e9ec008394e Downloading 35.65MB
+   0e9ec008394e Downloading 35.65MB
+   0e9ec008394e Downloading 35.65MB
+   0e9ec008394e Downloading 35.65MB
+   0e9ec008394e Downloading 35.65MB
+   0e9ec008394e Downloading 35.65MB
+   0e9ec008394e Downloading 36.7MB
+   0e9ec008394e Downloading 36.7MB
+   0e9ec008394e Downloading 36.7MB
+   0e9ec008394e Downloading 36.7MB
+   0e9ec008394e Downloading 36.7MB
+   0e9ec008394e Downloading 36.7MB
+   0e9ec008394e Downloading 37.75MB
+   0e9ec008394e Downloading 37.75MB
+   0e9ec008394e Downloading 37.75MB
+   0e9ec008394e Downloading 37.75MB
+   0e9ec008394e Downloading 37.75MB
+   0e9ec008394e Downloading 37.75MB
+   0e9ec008394e Downloading 38.8MB
+   0e9ec008394e Downloading 38.8MB
+   0e9ec008394e Downloading 38.8MB
+   0e9ec008394e Downloading 38.8MB
+   0e9ec008394e Downloading 38.8MB
+   0e9ec008394e Downloading 38.8MB
+   0e9ec008394e Downloading 38.8MB
+   0e9ec008394e Downloading 39.85MB
+   0e9ec008394e Downloading 39.85MB
+   0e9ec008394e Downloading 39.85MB
+   0e9ec008394e Downloading 39.85MB
+   0e9ec008394e Downloading 39.85MB
+   0e9ec008394e Downloading 39.85MB
+   0e9ec008394e Downloading 39.85MB
+   0e9ec008394e Downloading 39.85MB
+   0e9ec008394e Downloading 40.89MB
+   0e9ec008394e Downloading 40.89MB
+   0e9ec008394e Downloading 40.89MB
+   0e9ec008394e Downloading 40.89MB
+   0e9ec008394e Downloading 40.89MB
+   0e9ec008394e Downloading 41.94MB
+   0e9ec008394e Downloading 41.94MB
+   0e9ec008394e Downloading 41.94MB
+   0e9ec008394e Downloading 41.94MB
+   0e9ec008394e Downloading 41.94MB
+   0e9ec008394e Downloading 41.94MB
+   0e9ec008394e Downloading 41.94MB
+   0e9ec008394e Downloading 41.94MB
+   0e9ec008394e Downloading 41.94MB
+   0e9ec008394e Downloading 42.99MB
+   0e9ec008394e Downloading 42.99MB
+   0e9ec008394e Downloading 42.99MB
+   0e9ec008394e Downloading 42.99MB
+   0e9ec008394e Downloading 42.99MB
+   0e9ec008394e Downloading 42.99MB
+   0e9ec008394e Downloading 42.99MB
+   0e9ec008394e Downloading 42.99MB
+   0e9ec008394e Downloading 44.04MB
+   0e9ec008394e Downloading 44.04MB
+   0e9ec008394e Downloading 44.04MB
+   0e9ec008394e Downloading 44.04MB
+   0e9ec008394e Downloading 44.04MB
+   0e9ec008394e Downloading 44.04MB
+   0e9ec008394e Downloading 44.04MB
+   0e9ec008394e Downloading 45.09MB
+   0e9ec008394e Downloading 45.09MB
+   0e9ec008394e Downloading 45.09MB
+   0e9ec008394e Downloading 45.09MB
+   0e9ec008394e Downloading 45.09MB
+   0e9ec008394e Downloading 45.09MB
+   0e9ec008394e Downloading 45.09MB
+   0e9ec008394e Downloading 46.14MB
+   0e9ec008394e Downloading 46.14MB
+   0e9ec008394e Downloading 46.14MB
+   0e9ec008394e Downloading 46.14MB
+   0e9ec008394e Downloading 46.14MB
+   0e9ec008394e Downloading 46.14MB
+   0e9ec008394e Downloading 47.19MB
+   0e9ec008394e Downloading 47.19MB
+   0e9ec008394e Downloading 47.19MB
+   0e9ec008394e Downloading 47.19MB
+   0e9ec008394e Downloading 47.19MB
+   0e9ec008394e Downloading 47.19MB
+   0e9ec008394e Downloading 47.19MB
+   0e9ec008394e Downloading 47.19MB
+   0e9ec008394e Downloading 47.19MB
+   0e9ec008394e Downloading 48.23MB
+   0e9ec008394e Downloading 48.23MB
+   0e9ec008394e Downloading 48.23MB
+   0e9ec008394e Downloading 48.23MB
+   0e9ec008394e Downloading 48.23MB
+   0e9ec008394e Downloading 48.23MB
+   0e9ec008394e Downloading 49.28MB
+   0e9ec008394e Downloading 49.28MB
+   0e9ec008394e Downloading 49.28MB
+   0e9ec008394e Downloading 49.28MB
+   0e9ec008394e Downloading 49.28MB
+   0e9ec008394e Downloading 49.28MB
+   0e9ec008394e Downloading 49.28MB
+   0e9ec008394e Downloading 49.28MB
+   0e9ec008394e Downloading 50.33MB
+   0e9ec008394e Downloading 50.33MB
+   0e9ec008394e Downloading 50.33MB
+   0e9ec008394e Downloading 50.33MB
+   0e9ec008394e Downloading 50.33MB
+   0e9ec008394e Downloading 50.33MB
+   0e9ec008394e Downloading 51.38MB
+   0e9ec008394e Downloading 51.38MB
+   0e9ec008394e Downloading 51.38MB
+   0e9ec008394e Downloading 51.38MB
+   0e9ec008394e Downloading 51.38MB
+   0e9ec008394e Downloading 51.38MB
+   0e9ec008394e Downloading 51.38MB
+   0e9ec008394e Downloading 51.38MB
+   0e9ec008394e Downloading 51.38MB
+   0e9ec008394e Downloading 51.38MB
+   0e9ec008394e Downloading 51.38MB
+   0e9ec008394e Downloading 51.38MB
+   0e9ec008394e Downloading 52.43MB
+   0e9ec008394e Downloading 52.43MB
+   0e9ec008394e Downloading 52.43MB
+   0e9ec008394e Downloading 52.43MB
+   0e9ec008394e Downloading 52.43MB
+   0e9ec008394e Downloading 52.43MB
+   0e9ec008394e Downloading 52.43MB
+   0e9ec008394e Downloading 52.43MB
+   0e9ec008394e Downloading 53.48MB
+   0e9ec008394e Downloading 53.48MB
+   0e9ec008394e Downloading 53.48MB
+   0e9ec008394e Downloading 53.48MB
+   0e9ec008394e Downloading 53.48MB
+   0e9ec008394e Downloading 53.48MB
+   0e9ec008394e Downloading 53.48MB
+   0e9ec008394e Downloading 54.53MB
+   0e9ec008394e Downloading 54.53MB
+   0e9ec008394e Downloading 54.53MB
+   0e9ec008394e Downloading 54.53MB
+   0e9ec008394e Downloading 54.53MB
+   0e9ec008394e Downloading 54.53MB
+   0e9ec008394e Downloading 55.57MB
+   0e9ec008394e Downloading 55.57MB
+   0e9ec008394e Downloading 55.57MB
+   0e9ec008394e Downloading 55.57MB
+   0e9ec008394e Downloading 55.57MB
+   0e9ec008394e Downloading 55.57MB
+   0e9ec008394e Downloading 55.57MB
+   0e9ec008394e Downloading 55.57MB
+   0e9ec008394e Downloading 55.57MB
+   0e9ec008394e Downloading 55.57MB
+   0e9ec008394e Downloading 55.57MB
+   0e9ec008394e Downloading 55.57MB
+   0e9ec008394e Downloading 55.57MB
+   0e9ec008394e Downloading 55.57MB
+   0e9ec008394e Downloading 56.62MB
+   0e9ec008394e Downloading 56.62MB
+   0e9ec008394e Downloading 56.62MB
+   0e9ec008394e Downloading 56.62MB
+   0e9ec008394e Downloading 56.62MB
+   0e9ec008394e Downloading 56.62MB
+   0e9ec008394e Downloading 56.62MB
+   0e9ec008394e Downloading 56.62MB
+   0e9ec008394e Downloading 56.62MB
+   0e9ec008394e Downloading 56.62MB
+   0e9ec008394e Downloading 56.62MB
+   0e9ec008394e Downloading 57.67MB
+   0e9ec008394e Downloading 57.67MB
+   0e9ec008394e Downloading 57.67MB
+   0e9ec008394e Downloading 57.67MB
+   0e9ec008394e Downloading 57.67MB
+   0e9ec008394e Downloading 57.67MB
+   0e9ec008394e Downloading 57.67MB
+   0e9ec008394e Downloading 58.72MB
+   0e9ec008394e Downloading 58.72MB
+   0e9ec008394e Downloading 58.72MB
+   0e9ec008394e Downloading 58.72MB
+   0e9ec008394e Downloading 58.72MB
+   0e9ec008394e Downloading 58.72MB
+   0e9ec008394e Downloading 58.72MB
+   0e9ec008394e Downloading 58.72MB
+   0e9ec008394e Downloading 58.72MB
+   0e9ec008394e Downloading 59.77MB
+   0e9ec008394e Downloading 59.77MB
+   0e9ec008394e Downloading 59.77MB
+   0e9ec008394e Downloading 59.77MB
+   0e9ec008394e Downloading 59.77MB
+   0e9ec008394e Downloading 59.77MB
+   0e9ec008394e Downloading 59.77MB
+   0e9ec008394e Downloading 59.77MB
+   0e9ec008394e Downloading 60.82MB
+   0e9ec008394e Downloading 60.82MB
+   0e9ec008394e Downloading 60.82MB
+   0e9ec008394e Downloading 60.82MB
+   0e9ec008394e Downloading 60.82MB
+   0e9ec008394e Downloading 60.82MB
+   0e9ec008394e Downloading 60.82MB
+   0e9ec008394e Downloading 61.87MB
+   0e9ec008394e Downloading 61.87MB
+   0e9ec008394e Downloading 61.87MB
+   0e9ec008394e Downloading 61.87MB
+   0e9ec008394e Downloading 61.87MB
+   0e9ec008394e Downloading 61.87MB
+   0e9ec008394e Downloading 62.91MB
+   0e9ec008394e Downloading 62.91MB
+   0e9ec008394e Downloading 62.91MB
+   0e9ec008394e Downloading 62.91MB
+   0e9ec008394e Downloading 62.91MB
+   0e9ec008394e Downloading 62.91MB
+   0e9ec008394e Downloading 63.96MB
+   0e9ec008394e Downloading 63.96MB
+   0e9ec008394e Downloading 63.96MB
+   0e9ec008394e Downloading 63.96MB
+   0e9ec008394e Downloading 63.96MB
+   0e9ec008394e Downloading 63.96MB
+   0e9ec008394e Downloading 63.96MB
+   0e9ec008394e Downloading 63.96MB
+   0e9ec008394e Downloading 63.96MB
+   0e9ec008394e Downloading 65.01MB
+   0e9ec008394e Downloading 65.01MB
+   0e9ec008394e Downloading 65.01MB
+   0e9ec008394e Downloading 65.01MB
+   0e9ec008394e Downloading 65.01MB
+   0e9ec008394e Downloading 65.01MB
+   0e9ec008394e Downloading 65.01MB
+   0e9ec008394e Downloading 66.06MB
+   0e9ec008394e Downloading 66.06MB
+   0e9ec008394e Downloading 66.06MB
+   0e9ec008394e Downloading 66.06MB
+   0e9ec008394e Downloading 66.06MB
+   0e9ec008394e Downloading 66.06MB
+   0e9ec008394e Downloading 66.06MB
+   0e9ec008394e Downloading 67.11MB
+   0e9ec008394e Downloading 67.11MB
+   0e9ec008394e Downloading 67.11MB
+   0e9ec008394e Downloading 67.11MB
+   0e9ec008394e Downloading 67.11MB
+   0e9ec008394e Downloading 67.11MB
+   0e9ec008394e Downloading 67.11MB
+   0e9ec008394e Downloading 68.16MB
+   0e9ec008394e Downloading 68.16MB
+   0e9ec008394e Downloading 68.16MB
+   0e9ec008394e Downloading 68.16MB
+   0e9ec008394e Downloading 68.16MB
+   0e9ec008394e Downloading 68.16MB
+   0e9ec008394e Downloading 68.16MB
+   0e9ec008394e Downloading 68.16MB
+   0e9ec008394e Downloading 68.16MB
+   0e9ec008394e Downloading 69.21MB
+   0e9ec008394e Downloading 69.21MB
+   0e9ec008394e Downloading 69.21MB
+   0e9ec008394e Downloading 69.21MB
+   0e9ec008394e Downloading 69.21MB
+   0e9ec008394e Downloading 69.21MB
+   0e9ec008394e Downloading 69.21MB
+   0e9ec008394e Downloading 70.25MB
+   0e9ec008394e Downloading 70.25MB
+   0e9ec008394e Downloading 70.25MB
+   0e9ec008394e Downloading 70.25MB
+   0e9ec008394e Downloading 70.25MB
+   0e9ec008394e Downloading 70.25MB
+   0e9ec008394e Downloading 70.25MB
+   0e9ec008394e Downloading 71.3MB
+   0e9ec008394e Downloading 71.3MB
+   0e9ec008394e Downloading 71.3MB
+   0e9ec008394e Downloading 71.3MB
+   0e9ec008394e Downloading 71.3MB
+   0e9ec008394e Downloading 71.3MB
+   0e9ec008394e Downloading 72.35MB
+   0e9ec008394e Downloading 72.35MB
+   0e9ec008394e Downloading 72.35MB
+   0e9ec008394e Downloading 72.35MB
+   0e9ec008394e Downloading 72.35MB
+   0e9ec008394e Downloading 72.35MB
+   0e9ec008394e Downloading 72.35MB
+   0e9ec008394e Downloading 73.4MB
+   0e9ec008394e Downloading 73.4MB
+   0e9ec008394e Downloading 73.4MB
+   0e9ec008394e Downloading 73.4MB
+   0e9ec008394e Downloading 73.4MB
+   0e9ec008394e Downloading 73.4MB
+   0e9ec008394e Downloading 74.45MB
+   0e9ec008394e Downloading 74.45MB
+   0e9ec008394e Downloading 74.45MB
+   0e9ec008394e Downloading 74.45MB
+   0e9ec008394e Downloading 74.45MB
+   0e9ec008394e Downloading 74.45MB
+   0e9ec008394e Downloading 74.45MB
+   0e9ec008394e Downloading 75.5MB
+   0e9ec008394e Downloading 75.5MB
+   0e9ec008394e Downloading 75.5MB
+   0e9ec008394e Downloading 75.5MB
+   0e9ec008394e Downloading 75.5MB
+   0e9ec008394e Downloading 75.5MB
+   0e9ec008394e Downloading 75.5MB
+   0e9ec008394e Downloading 75.5MB
+   0e9ec008394e Downloading 75.5MB
+   0e9ec008394e Downloading 75.5MB
+   0e9ec008394e Downloading 76.55MB
+   0e9ec008394e Downloading 76.55MB
+   0e9ec008394e Downloading 76.55MB
+   0e9ec008394e Downloading 76.55MB
+   0e9ec008394e Downloading 76.55MB
+   0e9ec008394e Downloading 76.55MB
+   0e9ec008394e Downloading 76.55MB
+   0e9ec008394e Downloading 77.59MB
+   0e9ec008394e Downloading 77.59MB
+   0e9ec008394e Downloading 77.59MB
+   0e9ec008394e Downloading 77.59MB
+   0e9ec008394e Downloading 77.59MB
+   0e9ec008394e Downloading 77.59MB
+   0e9ec008394e Downloading 77.59MB
+   0e9ec008394e Downloading 78.64MB
+   0e9ec008394e Downloading 78.64MB
+   0e9ec008394e Downloading 78.64MB
+   0e9ec008394e Downloading 78.64MB
+   0e9ec008394e Downloading 78.64MB
+   0e9ec008394e Downloading 78.64MB
+   0e9ec008394e Downloading 78.64MB
+   0e9ec008394e Downloading 79.69MB
+   0e9ec008394e Downloading 79.69MB
+   0e9ec008394e Downloading 79.69MB
+   0e9ec008394e Downloading 79.69MB
+   0e9ec008394e Downloading 79.69MB
+   0e9ec008394e Downloading 79.69MB
+   0e9ec008394e Downloading 79.69MB
+   0e9ec008394e Downloading 79.69MB
+   0e9ec008394e Downloading 79.69MB
+   0e9ec008394e Downloading 80.74MB
+   0e9ec008394e Downloading 80.74MB
+   0e9ec008394e Downloading 80.74MB
+   0e9ec008394e Downloading 80.74MB
+   0e9ec008394e Downloading 80.74MB
+   0e9ec008394e Downloading 80.74MB
+   0e9ec008394e Downloading 80.74MB
+   0e9ec008394e Downloading 81.79MB
+   0e9ec008394e Downloading 81.79MB
+   0e9ec008394e Downloading 81.79MB
+   0e9ec008394e Downloading 81.79MB
+   0e9ec008394e Downloading 81.79MB
+   0e9ec008394e Downloading 81.79MB
+   0e9ec008394e Downloading 81.79MB
+   0e9ec008394e Downloading 82.84MB
+   0e9ec008394e Downloading 82.84MB
+   0e9ec008394e Downloading 82.84MB
+   0e9ec008394e Downloading 82.84MB
+   0e9ec008394e Downloading 82.84MB
+   0e9ec008394e Downloading 82.84MB
+   0e9ec008394e Downloading 83.89MB
+   0e9ec008394e Downloading 83.89MB
+   0e9ec008394e Downloading 83.89MB
+   0e9ec008394e Downloading 83.89MB
+   0e9ec008394e Downloading 83.89MB
+   0e9ec008394e Downloading 83.89MB
+   0e9ec008394e Downloading 83.89MB
+   0e9ec008394e Downloading 84.93MB
+   0e9ec008394e Downloading 84.93MB
+   0e9ec008394e Downloading 84.93MB
+   0e9ec008394e Downloading 84.93MB
+   0e9ec008394e Downloading 84.93MB
+   0e9ec008394e Downloading 84.93MB
+   0e9ec008394e Downloading 85.98MB
+   0e9ec008394e Downloading 85.98MB
+   0e9ec008394e Downloading 85.98MB
+   0e9ec008394e Downloading 85.98MB
+   0e9ec008394e Downloading 85.98MB
+   0e9ec008394e Downloading 85.98MB
+   0e9ec008394e Downloading 85.98MB
+   0e9ec008394e Downloading 87.03MB
+   0e9ec008394e Downloading 87.03MB
+   0e9ec008394e Downloading 87.03MB
+   0e9ec008394e Downloading 87.03MB
+   0e9ec008394e Downloading 87.03MB
+   0e9ec008394e Downloading 87.03MB
+   0e9ec008394e Downloading 87.03MB
+   0e9ec008394e Downloading 87.03MB
+   0e9ec008394e Downloading 87.03MB
+   0e9ec008394e Downloading 87.03MB
+   0e9ec008394e Downloading 88.08MB
+   0e9ec008394e Downloading 88.08MB
+   0e9ec008394e Downloading 88.08MB
+   0e9ec008394e Downloading 88.08MB
+   0e9ec008394e Downloading 88.08MB
+   0e9ec008394e Downloading 88.08MB
+   0e9ec008394e Downloading 89.13MB
+   0e9ec008394e Downloading 89.13MB
+   0e9ec008394e Downloading 89.13MB
+   0e9ec008394e Downloading 89.13MB
+   0e9ec008394e Downloading 89.13MB
+   0e9ec008394e Downloading 89.13MB
+   0e9ec008394e Downloading 90.18MB
+   0e9ec008394e Downloading 90.18MB
+   0e9ec008394e Downloading 90.18MB
+   0e9ec008394e Downloading 90.18MB
+   0e9ec008394e Downloading 90.18MB
+   0e9ec008394e Downloading 90.18MB
+   0e9ec008394e Downloading 90.18MB
+   0e9ec008394e Downloading 91.23MB
+   0e9ec008394e Downloading 91.23MB
+   0e9ec008394e Downloading 91.23MB
+   0e9ec008394e Downloading 91.23MB
+   0e9ec008394e Downloading 91.23MB
+   0e9ec008394e Downloading 91.23MB
+   0e9ec008394e Downloading 92.27MB
+   0e9ec008394e Downloading 92.27MB
+   0e9ec008394e Downloading 92.27MB
+   0e9ec008394e Downloading 92.27MB
+   0e9ec008394e Downloading 92.27MB
+   0e9ec008394e Downloading 92.27MB
+   0e9ec008394e Downloading 92.27MB
+   0e9ec008394e Downloading 92.27MB
+   0e9ec008394e Downloading 93.32MB
+   0e9ec008394e Downloading 93.32MB
+   0e9ec008394e Downloading 93.32MB
+   0e9ec008394e Downloading 93.32MB
+   0e9ec008394e Downloading 93.32MB
+   0e9ec008394e Downloading 93.32MB
+   0e9ec008394e Downloading 93.32MB
+   0e9ec008394e Downloading 93.32MB
+   0e9ec008394e Downloading 93.32MB
+   0e9ec008394e Downloading 93.32MB
+   0e9ec008394e Downloading 93.32MB
+   0e9ec008394e Downloading 94.37MB
+   0e9ec008394e Downloading 94.37MB
+   0e9ec008394e Downloading 94.37MB
+   0e9ec008394e Downloading 94.37MB
+   0e9ec008394e Downloading 94.37MB
+   0e9ec008394e Downloading 94.37MB
+   0e9ec008394e Downloading 94.37MB
+   0e9ec008394e Downloading 95.42MB
+   0e9ec008394e Downloading 95.42MB
+   0e9ec008394e Downloading 95.42MB
+   0e9ec008394e Downloading 95.42MB
+   0e9ec008394e Downloading 95.42MB
+   0e9ec008394e Downloading 96.47MB
+   0e9ec008394e Downloading 96.47MB
+   0e9ec008394e Downloading 96.47MB
+   0e9ec008394e Downloading 96.47MB
+   0e9ec008394e Downloading 96.47MB
+   0e9ec008394e Downloading 96.47MB
+   0e9ec008394e Downloading 96.47MB
+   0e9ec008394e Downloading 97.52MB
+   0e9ec008394e Downloading 97.52MB
+   0e9ec008394e Downloading 97.52MB
+   0e9ec008394e Downloading 97.52MB
+   0e9ec008394e Downloading 97.52MB
+   0e9ec008394e Downloading 97.52MB
+   0e9ec008394e Downloading 97.52MB
+   0e9ec008394e Downloading 98.57MB
+   0e9ec008394e Downloading 98.57MB
+   0e9ec008394e Downloading 98.57MB
+   0e9ec008394e Downloading 98.57MB
+   0e9ec008394e Downloading 98.57MB
+   0e9ec008394e Downloading 98.57MB
+   0e9ec008394e Downloading 98.57MB
+   0e9ec008394e Downloading 98.57MB
+   0e9ec008394e Downloading 98.57MB
+   0e9ec008394e Downloading 99.61MB
+   0e9ec008394e Downloading 99.61MB
+   0e9ec008394e Downloading 99.61MB
+   0e9ec008394e Downloading 99.61MB
+   0e9ec008394e Downloading 99.61MB
+   0e9ec008394e Downloading 99.61MB
+   0e9ec008394e Downloading 99.61MB
+   0e9ec008394e Downloading 99.61MB
+   0e9ec008394e Downloading 100.7MB
+   0e9ec008394e Downloading 100.7MB
+   0e9ec008394e Downloading 100.7MB
+   0e9ec008394e Downloading 100.7MB
+   0e9ec008394e Downloading 100.7MB
+   0e9ec008394e Downloading 100.7MB
+   0e9ec008394e Downloading 100.7MB
+   0e9ec008394e Downloading 101.7MB
+   0e9ec008394e Downloading 101.7MB
+   0e9ec008394e Downloading 101.7MB
+   0e9ec008394e Downloading 101.7MB
+   0e9ec008394e Downloading 101.7MB
+   0e9ec008394e Downloading 101.7MB
+   0e9ec008394e Downloading 102.8MB
+   0e9ec008394e Downloading 102.8MB
+   0e9ec008394e Downloading 102.8MB
+   0e9ec008394e Downloading 102.8MB
+   0e9ec008394e Downloading 102.8MB
+   0e9ec008394e Downloading 102.8MB
+   0e9ec008394e Downloading 103.8MB
+   0e9ec008394e Downloading 103.8MB
+   0e9ec008394e Downloading 103.8MB
+   0e9ec008394e Downloading 103.8MB
+   0e9ec008394e Downloading 103.8MB
+   0e9ec008394e Downloading 103.8MB
+   0e9ec008394e Downloading 104.9MB
+   0e9ec008394e Downloading 104.9MB
+   0e9ec008394e Downloading 104.9MB
+   0e9ec008394e Downloading 104.9MB
+   0e9ec008394e Downloading 104.9MB
+   0e9ec008394e Downloading 105.9MB
+   0e9ec008394e Downloading 105.9MB
+   0e9ec008394e Downloading 105.9MB
+   0e9ec008394e Downloading 105.9MB
+   0e9ec008394e Downloading 105.9MB
+   0e9ec008394e Downloading 107MB
+   0e9ec008394e Downloading 107MB
+   0e9ec008394e Downloading 107MB
+   0e9ec008394e Downloading 107MB
+   0e9ec008394e Downloading 107MB
+   0e9ec008394e Downloading 107MB
+   0e9ec008394e Downloading 107MB
+   0e9ec008394e Downloading 108MB
+   0e9ec008394e Downloading 108MB
+   0e9ec008394e Downloading 108MB
+   0e9ec008394e Downloading 108MB
+   0e9ec008394e Downloading 108MB
+   0e9ec008394e Downloading 109.1MB
+   0e9ec008394e Downloading 109.1MB
+   0e9ec008394e Downloading 109.1MB
+   0e9ec008394e Downloading 109.1MB
+   0e9ec008394e Downloading 110.1MB
+   0e9ec008394e Downloading 110.1MB
+   0e9ec008394e Downloading 110.1MB
+   0e9ec008394e Downloading 110.1MB
+   0e9ec008394e Downloading 110.1MB
+   0e9ec008394e Downloading 110.1MB
+   0e9ec008394e Downloading 111.1MB
+   0e9ec008394e Downloading 111.1MB
+   0e9ec008394e Downloading 111.1MB
+   0e9ec008394e Downloading 111.1MB
+   0e9ec008394e Downloading 111.1MB
+   0e9ec008394e Downloading 111.1MB
+   0e9ec008394e Downloading 111.1MB
+   0e9ec008394e Downloading 112.2MB
+   0e9ec008394e Downloading 112.2MB
+   0e9ec008394e Downloading 112.2MB
+   0e9ec008394e Downloading 112.2MB
+   0e9ec008394e Downloading 112.2MB
+   0e9ec008394e Downloading 112.2MB
+   0e9ec008394e Downloading 113.2MB
+   0e9ec008394e Downloading 113.2MB
+   0e9ec008394e Downloading 113.2MB
+   0e9ec008394e Downloading 113.2MB
+   0e9ec008394e Downloading 113.2MB
+   0e9ec008394e Downloading 113.2MB
+   0e9ec008394e Downloading 113.2MB
+   0e9ec008394e Downloading 113.2MB
+   0e9ec008394e Downloading 114.3MB
+   0e9ec008394e Downloading 114.3MB
+   0e9ec008394e Downloading 114.3MB
+   0e9ec008394e Downloading 114.3MB
+   0e9ec008394e Downloading 114.3MB
+   0e9ec008394e Downloading 114.3MB
+   0e9ec008394e Downloading 115.3MB
+   0e9ec008394e Downloading 115.3MB
+   0e9ec008394e Downloading 115.3MB
+   0e9ec008394e Downloading 115.3MB
+   0e9ec008394e Downloading 115.3MB
+   0e9ec008394e Downloading 115.3MB
+   0e9ec008394e Downloading 116.4MB
+   0e9ec008394e Downloading 116.4MB
+   0e9ec008394e Downloading 116.4MB
+   0e9ec008394e Downloading 116.4MB
+   0e9ec008394e Downloading 116.4MB
+   0e9ec008394e Downloading 116.4MB
+   0e9ec008394e Downloading 116.4MB
+   0e9ec008394e Downloading 117.4MB
+   0e9ec008394e Downloading 117.4MB
+   0e9ec008394e Downloading 117.4MB
+   0e9ec008394e Downloading 117.4MB
+   0e9ec008394e Downloading 117.4MB
+   0e9ec008394e Downloading 117.4MB
+   0e9ec008394e Downloading 117.4MB
+   0e9ec008394e Downloading 117.4MB
+   0e9ec008394e Downloading 117.4MB
+   0e9ec008394e Downloading 118.5MB
+   0e9ec008394e Downloading 118.5MB
+   0e9ec008394e Downloading 118.5MB
+   0e9ec008394e Downloading 118.5MB
+   0e9ec008394e Downloading 118.5MB
+   0e9ec008394e Downloading 118.5MB
+   0e9ec008394e Downloading 119.5MB
+   0e9ec008394e Downloading 119.5MB
+   0e9ec008394e Downloading 119.5MB
+   0e9ec008394e Downloading 119.5MB
+   0e9ec008394e Downloading 119.5MB
+   0e9ec008394e Downloading 119.5MB
+   0e9ec008394e Downloading 119.5MB
+   0e9ec008394e Downloading 120.6MB
+   0e9ec008394e Downloading 120.6MB
+   0e9ec008394e Downloading 120.6MB
+   0e9ec008394e Downloading 120.6MB
+   0e9ec008394e Downloading 120.6MB
+   0e9ec008394e Downloading 121.6MB
+   0e9ec008394e Downloading 121.6MB
+   0e9ec008394e Downloading 121.6MB
+   0e9ec008394e Downloading 121.6MB
+   0e9ec008394e Downloading 121.6MB
+   0e9ec008394e Downloading 121.6MB
+   0e9ec008394e Downloading 122.7MB
+   0e9ec008394e Downloading 122.7MB
+   0e9ec008394e Downloading 122.7MB
+   0e9ec008394e Downloading 122.7MB
+   0e9ec008394e Downloading 123.7MB
+   0e9ec008394e Downloading 123.7MB
+   0e9ec008394e Downloading 123.7MB
+   0e9ec008394e Downloading 123.7MB
+   0e9ec008394e Downloading 123.7MB
+   0e9ec008394e Downloading 123.7MB
+   0e9ec008394e Downloading 124.8MB
+   0e9ec008394e Downloading 124.8MB
+   0e9ec008394e Downloading 124.8MB
+   0e9ec008394e Downloading 124.8MB
+   0e9ec008394e Downloading 124.8MB
+   0e9ec008394e Downloading 124.8MB
+   0e9ec008394e Downloading 124.8MB
+   0e9ec008394e Downloading 125.8MB
+   0e9ec008394e Downloading 125.8MB
+   0e9ec008394e Downloading 125.8MB
+   0e9ec008394e Downloading 125.8MB
+   0e9ec008394e Downloading 125.8MB
+   0e9ec008394e Downloading 125.8MB
+   0e9ec008394e Downloading 125.8MB
+   0e9ec008394e Downloading 125.8MB
+   0e9ec008394e Downloading 126.9MB
+   0e9ec008394e Downloading 126.9MB
+   0e9ec008394e Downloading 126.9MB
+   0e9ec008394e Downloading 126.9MB
+   0e9ec008394e Downloading 126.9MB
+   0e9ec008394e Downloading 126.9MB
+   0e9ec008394e Downloading 127.9MB
+   0e9ec008394e Downloading 127.9MB
+   0e9ec008394e Downloading 127.9MB
+   0e9ec008394e Downloading 127.9MB
+   0e9ec008394e Downloading 127.9MB
+   0e9ec008394e Downloading 127.9MB
+   0e9ec008394e Downloading 129MB
+   0e9ec008394e Downloading 129MB
+   0e9ec008394e Downloading 129MB
+   0e9ec008394e Downloading 129MB
+   0e9ec008394e Downloading 129MB
+   0e9ec008394e Downloading 129MB
+   0e9ec008394e Downloading 129MB
+   0e9ec008394e Downloading 130MB
+   0e9ec008394e Downloading 130MB
+   0e9ec008394e Downloading 130MB
+   0e9ec008394e Downloading 130MB
+   0e9ec008394e Downloading 130MB
+   0e9ec008394e Downloading 130MB
+   0e9ec008394e Downloading 131.1MB
+   0e9ec008394e Downloading 131.1MB
+   0e9ec008394e Downloading 131.1MB
+   0e9ec008394e Downloading 131.1MB
+   0e9ec008394e Downloading 131.1MB
+   0e9ec008394e Downloading 131.1MB
+   0e9ec008394e Downloading 131.1MB
+   0e9ec008394e Downloading 132.1MB
+   0e9ec008394e Downloading 132.1MB
+   0e9ec008394e Downloading 132.1MB
+   0e9ec008394e Downloading 132.1MB
+   0e9ec008394e Downloading 132.1MB
+   0e9ec008394e Downloading 133.2MB
+   0e9ec008394e Downloading 133.2MB
+   0e9ec008394e Downloading 133.2MB
+   0e9ec008394e Downloading 133.2MB
+   0e9ec008394e Downloading 133.2MB
+   0e9ec008394e Downloading 133.2MB
+   0e9ec008394e Downloading 133.2MB
+   0e9ec008394e Downloading 134.2MB
+   0e9ec008394e Downloading 134.2MB
+   0e9ec008394e Downloading 134.2MB
+   0e9ec008394e Downloading 134.2MB
+   0e9ec008394e Downloading 134.2MB
+   0e9ec008394e Downloading 135.3MB
+   0e9ec008394e Downloading 135.3MB
+   0e9ec008394e Downloading 135.3MB
+   0e9ec008394e Downloading 135.3MB
+   0e9ec008394e Downloading 135.3MB
+   0e9ec008394e Downloading 135.3MB
+   0e9ec008394e Downloading 135.3MB
+   0e9ec008394e Downloading 136.3MB
+   0e9ec008394e Downloading 136.3MB
+   0e9ec008394e Downloading 136.3MB
+   0e9ec008394e Downloading 136.3MB
+   0e9ec008394e Downloading 136.3MB
+   0e9ec008394e Downloading 137.4MB
+   0e9ec008394e Downloading 137.4MB
+   0e9ec008394e Downloading 137.4MB
+   0e9ec008394e Downloading 137.4MB
+   0e9ec008394e Downloading 137.4MB
+   0e9ec008394e Downloading 138.4MB
+   0e9ec008394e Downloading 138.4MB
+   0e9ec008394e Downloading 138.4MB
+   0e9ec008394e Downloading 138.4MB
+   0e9ec008394e Downloading 138.4MB
+   0e9ec008394e Downloading 138.4MB
+   0e9ec008394e Downloading 138.4MB
+   0e9ec008394e Downloading 139.5MB
+   0e9ec008394e Downloading 139.5MB
+   0e9ec008394e Downloading 139.5MB
+   0e9ec008394e Downloading 139.5MB
+   0e9ec008394e Downloading 139.5MB
+   0e9ec008394e Downloading 139.5MB
+   0e9ec008394e Downloading 140.5MB
+   0e9ec008394e Downloading 140.5MB
+   0e9ec008394e Downloading 140.5MB
+   0e9ec008394e Downloading 140.5MB
+   0e9ec008394e Downloading 140.5MB
+   0e9ec008394e Downloading 140.5MB
+   0e9ec008394e Downloading 140.5MB
+   0e9ec008394e Downloading 140.5MB
+   0e9ec008394e Downloading 141.6MB
+   0e9ec008394e Downloading 141.6MB
+   0e9ec008394e Downloading 141.6MB
+   0e9ec008394e Downloading 141.6MB
+   0e9ec008394e Downloading 141.6MB
+   0e9ec008394e Downloading 142.6MB
+   0e9ec008394e Downloading 142.6MB
+   0e9ec008394e Downloading 142.6MB
+   0e9ec008394e Downloading 142.6MB
+   0e9ec008394e Downloading 142.6MB
+   0e9ec008394e Downloading 142.6MB
+   0e9ec008394e Downloading 143.7MB
+   0e9ec008394e Downloading 143.7MB
+   0e9ec008394e Downloading 143.7MB
+   0e9ec008394e Downloading 143.7MB
+   0e9ec008394e Downloading 143.7MB
+   0e9ec008394e Downloading 143.7MB
+   0e9ec008394e Downloading 144.7MB
+   0e9ec008394e Downloading 144.7MB
+   0e9ec008394e Downloading 144.7MB
+   0e9ec008394e Downloading 144.7MB
+   0e9ec008394e Downloading 144.7MB
+   0e9ec008394e Downloading 144.7MB
+   0e9ec008394e Downloading 145.8MB
+   0e9ec008394e Downloading 145.8MB
+   0e9ec008394e Downloading 145.8MB
+   0e9ec008394e Downloading 145.8MB
+   0e9ec008394e Downloading 145.8MB
+   0e9ec008394e Downloading 145.8MB
+   0e9ec008394e Downloading 145.8MB
+   0e9ec008394e Downloading 145.8MB
+   0e9ec008394e Downloading 146.8MB
+   0e9ec008394e Downloading 146.8MB
+   0e9ec008394e Downloading 146.8MB
+   0e9ec008394e Downloading 146.8MB
+   0e9ec008394e Downloading 146.8MB
+   0e9ec008394e Downloading 146.8MB
+   0e9ec008394e Downloading 147.8MB
+   0e9ec008394e Downloading 147.8MB
+   0e9ec008394e Downloading 147.8MB
+   0e9ec008394e Downloading 147.8MB
+   0e9ec008394e Downloading 147.8MB
+   0e9ec008394e Downloading 147.8MB
+   0e9ec008394e Downloading 147.8MB
+   0e9ec008394e Downloading 147.8MB
+   0e9ec008394e Downloading 147.8MB
+   0e9ec008394e Downloading 147.8MB
+   0e9ec008394e Downloading 148.9MB
+   0e9ec008394e Downloading 148.9MB
+   0e9ec008394e Downloading 148.9MB
+   0e9ec008394e Downloading 148.9MB
+   0e9ec008394e Downloading 148.9MB
+   0e9ec008394e Downloading 148.9MB
+   0e9ec008394e Downloading 148.9MB
+   0e9ec008394e Downloading 148.9MB
+   0e9ec008394e Downloading 149.9MB
+   0e9ec008394e Downloading 149.9MB
+   0e9ec008394e Downloading 149.9MB
+   0e9ec008394e Downloading 149.9MB
+   0e9ec008394e Downloading 149.9MB
+   0e9ec008394e Downloading 149.9MB
+   0e9ec008394e Downloading 151MB
+   0e9ec008394e Downloading 151MB
+   0e9ec008394e Downloading 151MB
+   0e9ec008394e Downloading 151MB
+   0e9ec008394e Downloading 151MB
+   0e9ec008394e Downloading 151MB
+   0e9ec008394e Downloading 151MB
+   0e9ec008394e Downloading 152MB
+   0e9ec008394e Downloading 152MB
+   0e9ec008394e Downloading 152MB
+   0e9ec008394e Downloading 152MB
+   0e9ec008394e Downloading 152MB
+   0e9ec008394e Downloading 152MB
+   0e9ec008394e Downloading 152MB
+   0e9ec008394e Downloading 152MB
+   0e9ec008394e Downloading 153.1MB
+   0e9ec008394e Downloading 153.1MB
+   0e9ec008394e Downloading 153.1MB
+   0e9ec008394e Downloading 153.1MB
+   0e9ec008394e Downloading 153.1MB
+   0e9ec008394e Downloading 153.1MB
+   0e9ec008394e Downloading 154.1MB
+   0e9ec008394e Downloading 154.1MB
+   0e9ec008394e Downloading 154.1MB
+   0e9ec008394e Downloading 154.1MB
+   0e9ec008394e Downloading 154.1MB
+   0e9ec008394e Downloading 154.1MB
+   0e9ec008394e Downloading 154.1MB
+   0e9ec008394e Downloading 155.2MB
+   0e9ec008394e Downloading 155.2MB
+   0e9ec008394e Downloading 155.2MB
+   0e9ec008394e Downloading 155.2MB
+   0e9ec008394e Downloading 155.2MB
+   0e9ec008394e Downloading 155.2MB
+   0e9ec008394e Downloading 155.2MB
+   0e9ec008394e Downloading 156.2MB
+   0e9ec008394e Downloading 156.2MB
+   0e9ec008394e Downloading 156.2MB
+   0e9ec008394e Downloading 156.2MB
+   0e9ec008394e Downloading 156.2MB
+   0e9ec008394e Downloading 156.2MB
+   0e9ec008394e Downloading 156.2MB
+   0e9ec008394e Downloading 157.3MB
+   0e9ec008394e Downloading 157.3MB
+   0e9ec008394e Downloading 157.3MB
+   0e9ec008394e Downloading 157.3MB
+   0e9ec008394e Downloading 157.3MB
+   0e9ec008394e Downloading 157.3MB
+   0e9ec008394e Downloading 157.3MB
+   0e9ec008394e Downloading 157.3MB
+   0e9ec008394e Downloading 158.3MB
+   0e9ec008394e Downloading 158.3MB
+   0e9ec008394e Downloading 158.3MB
+   0e9ec008394e Downloading 158.3MB
+   0e9ec008394e Downloading 158.3MB
+   0e9ec008394e Downloading 158.3MB
+   0e9ec008394e Downloading 158.3MB
+   0e9ec008394e Downloading 158.3MB
+   0e9ec008394e Downloading 159.4MB
+   0e9ec008394e Downloading 159.4MB
+   0e9ec008394e Downloading 159.4MB
+   0e9ec008394e Downloading 159.4MB
+   0e9ec008394e Downloading 159.4MB
+   0e9ec008394e Downloading 159.4MB
+   0e9ec008394e Downloading 159.4MB
+   0e9ec008394e Downloading 160.4MB
+   0e9ec008394e Downloading 160.4MB
+   0e9ec008394e Downloading 160.4MB
+   0e9ec008394e Downloading 160.4MB
+   0e9ec008394e Downloading 160.4MB
+   0e9ec008394e Downloading 160.4MB
+   0e9ec008394e Downloading 160.4MB
+   0e9ec008394e Downloading 160.4MB
+   0e9ec008394e Downloading 161.5MB
+   0e9ec008394e Downloading 161.5MB
+   0e9ec008394e Downloading 161.5MB
+   0e9ec008394e Downloading 161.5MB
+   0e9ec008394e Downloading 161.5MB
+   0e9ec008394e Downloading 161.5MB
+   0e9ec008394e Downloading 161.5MB
+   0e9ec008394e Downloading 162.5MB
+   0e9ec008394e Downloading 162.5MB
+   0e9ec008394e Downloading 162.5MB
+   0e9ec008394e Downloading 162.5MB
+   0e9ec008394e Downloading 162.5MB
+   0e9ec008394e Downloading 162.5MB
+   0e9ec008394e Downloading 162.5MB
+   0e9ec008394e Downloading 163.6MB
+   0e9ec008394e Downloading 163.6MB
+   0e9ec008394e Downloading 163.6MB
+   0e9ec008394e Downloading 163.6MB
+   0e9ec008394e Downloading 163.6MB
+   0e9ec008394e Downloading 163.6MB
+   0e9ec008394e Downloading 163.6MB
+   0e9ec008394e Downloading 164.6MB
+   0e9ec008394e Downloading 164.6MB
+   0e9ec008394e Downloading 164.6MB
+   0e9ec008394e Downloading 164.6MB
+   0e9ec008394e Downloading 164.6MB
+   0e9ec008394e Downloading 164.6MB
+   0e9ec008394e Downloading 164.6MB
+   0e9ec008394e Downloading 164.6MB
+   0e9ec008394e Downloading 164.6MB
+   0e9ec008394e Downloading 165.7MB
+   0e9ec008394e Downloading 165.7MB
+   0e9ec008394e Downloading 165.7MB
+   0e9ec008394e Downloading 165.7MB
+   0e9ec008394e Downloading 165.7MB
+   0e9ec008394e Downloading 165.7MB
+   0e9ec008394e Downloading 165.7MB
+   0e9ec008394e Downloading 165.7MB
+   0e9ec008394e Downloading 166.7MB
+   0e9ec008394e Downloading 166.7MB
+   0e9ec008394e Downloading 166.7MB
+   0e9ec008394e Downloading 166.7MB
+   0e9ec008394e Downloading 166.7MB
+   0e9ec008394e Downloading 166.7MB
+   0e9ec008394e Downloading 166.7MB
+   0e9ec008394e Downloading 167.8MB
+   0e9ec008394e Downloading 167.8MB
+   0e9ec008394e Downloading 167.8MB
+   0e9ec008394e Downloading 167.8MB
+   0e9ec008394e Downloading 167.8MB
+   0e9ec008394e Downloading 167.8MB
+   0e9ec008394e Downloading 167.8MB
+   0e9ec008394e Downloading 167.8MB
+   0e9ec008394e Downloading 168.8MB
+   0e9ec008394e Downloading 168.8MB
+   0e9ec008394e Downloading 168.8MB
+   0e9ec008394e Downloading 168.8MB
+   0e9ec008394e Downloading 168.8MB
+   0e9ec008394e Downloading 168.8MB
+   0e9ec008394e Downloading 168.8MB
+   0e9ec008394e Downloading 168.8MB
+   0e9ec008394e Downloading 168.8MB
+   0e9ec008394e Downloading 169.9MB
+   0e9ec008394e Downloading 169.9MB
+   0e9ec008394e Downloading 169.9MB
+   0e9ec008394e Downloading 169.9MB
+   0e9ec008394e Downloading 169.9MB
+   0e9ec008394e Downloading 169.9MB
+   0e9ec008394e Downloading 170.9MB
+   0e9ec008394e Downloading 170.9MB
+   0e9ec008394e Downloading 170.9MB
+   0e9ec008394e Downloading 170.9MB
+   0e9ec008394e Downloading 170.9MB
+   0e9ec008394e Downloading 170.9MB
+   0e9ec008394e Downloading 172MB
+   0e9ec008394e Downloading 172MB
+   0e9ec008394e Downloading 172MB
+   0e9ec008394e Downloading 172MB
+   0e9ec008394e Downloading 172MB
+   0e9ec008394e Downloading 172MB
+   0e9ec008394e Downloading 173MB
+   0e9ec008394e Downloading 173MB
+   0e9ec008394e Downloading 173MB
+   0e9ec008394e Downloading 173MB
+   0e9ec008394e Downloading 173MB
+   0e9ec008394e Downloading 173MB
+   0e9ec008394e Downloading 173MB
+   0e9ec008394e Downloading 174.1MB
+   0e9ec008394e Downloading 174.1MB
+   0e9ec008394e Downloading 174.1MB
+   0e9ec008394e Downloading 174.1MB
+   0e9ec008394e Downloading 174.1MB
+   0e9ec008394e Downloading 174.1MB
+   0e9ec008394e Downloading 174.1MB
+   0e9ec008394e Downloading 174.1MB
+   0e9ec008394e Downloading 174.1MB
+   0e9ec008394e Downloading 175.1MB
+   0e9ec008394e Downloading 175.1MB
+   0e9ec008394e Downloading 175.1MB
+   0e9ec008394e Downloading 175.1MB
+   0e9ec008394e Downloading 175.1MB
+   0e9ec008394e Downloading 175.1MB
+   0e9ec008394e Downloading 175.1MB
+   0e9ec008394e Downloading 176.2MB
+   0e9ec008394e Downloading 176.2MB
+   0e9ec008394e Downloading 176.2MB
+   0e9ec008394e Downloading 176.2MB
+   0e9ec008394e Downloading 176.2MB
+   0e9ec008394e Downloading 176.2MB
+   0e9ec008394e Downloading 176.2MB
+   0e9ec008394e Downloading 176.2MB
+   0e9ec008394e Downloading 177.2MB
+   0e9ec008394e Downloading 177.2MB
+   0e9ec008394e Downloading 177.2MB
+   0e9ec008394e Downloading 177.2MB
+   0e9ec008394e Downloading 177.2MB
+   0e9ec008394e Downloading 177.2MB
+   0e9ec008394e Downloading 177.2MB
+   0e9ec008394e Downloading 178.3MB
+   0e9ec008394e Downloading 178.3MB
+   0e9ec008394e Downloading 178.3MB
+   0e9ec008394e Downloading 178.3MB
+   0e9ec008394e Downloading 178.3MB
+   0e9ec008394e Downloading 178.3MB
+   0e9ec008394e Downloading 178.3MB
+   0e9ec008394e Downloading 179.3MB
+   0e9ec008394e Downloading 179.3MB
+   0e9ec008394e Downloading 179.3MB
+   0e9ec008394e Downloading 179.3MB
+   0e9ec008394e Downloading 179.3MB
+   0e9ec008394e Downloading 179.3MB
+   0e9ec008394e Downloading 179.3MB
+   0e9ec008394e Downloading 179.3MB
+   0e9ec008394e Downloading 179.3MB
+   0e9ec008394e Downloading 180.4MB
+   0e9ec008394e Downloading 180.4MB
+   0e9ec008394e Downloading 180.4MB
+   0e9ec008394e Downloading 180.4MB
+   0e9ec008394e Downloading 180.4MB
+   0e9ec008394e Downloading 180.4MB
+   0e9ec008394e Downloading 180.4MB
+   0e9ec008394e Downloading 180.4MB
+   0e9ec008394e Downloading 181.4MB
+   0e9ec008394e Downloading 181.4MB
+   0e9ec008394e Downloading 181.4MB
+   0e9ec008394e Downloading 181.4MB
+   0e9ec008394e Downloading 181.4MB
+   0e9ec008394e Downloading 181.4MB
+   0e9ec008394e Downloading 181.4MB
+   0e9ec008394e Downloading 182.5MB
+   0e9ec008394e Downloading 182.5MB
+   0e9ec008394e Downloading 182.5MB
+   0e9ec008394e Downloading 182.5MB
+   0e9ec008394e Downloading 182.5MB
+   0e9ec008394e Downloading 182.5MB
+   0e9ec008394e Downloading 183.5MB
+   0e9ec008394e Downloading 183.5MB
+   0e9ec008394e Downloading 183.5MB
+   0e9ec008394e Downloading 183.5MB
+   0e9ec008394e Downloading 183.5MB
+   0e9ec008394e Downloading 183.5MB
+   0e9ec008394e Downloading 184.5MB
+   0e9ec008394e Downloading 184.5MB
+   0e9ec008394e Downloading 184.5MB
+   0e9ec008394e Downloading 184.5MB
+   0e9ec008394e Downloading 184.5MB
+   0e9ec008394e Downloading 184.5MB
+   0e9ec008394e Downloading 185.6MB
+   0e9ec008394e Downloading 185.6MB
+   0e9ec008394e Downloading 185.6MB
+   0e9ec008394e Downloading 185.6MB
+   0e9ec008394e Downloading 185.6MB
+   0e9ec008394e Downloading 185.6MB
+   0e9ec008394e Downloading 185.6MB
+   0e9ec008394e Downloading 185.6MB
+   0e9ec008394e Downloading 186.6MB
+   0e9ec008394e Downloading 186.6MB
+   0e9ec008394e Downloading 186.6MB
+   0e9ec008394e Downloading 186.6MB
+   0e9ec008394e Downloading 186.6MB
+   0e9ec008394e Downloading 186.6MB
+   0e9ec008394e Downloading 186.6MB
+   0e9ec008394e Downloading 187.7MB
+   0e9ec008394e Downloading 187.7MB
+   0e9ec008394e Downloading 187.7MB
+   0e9ec008394e Downloading 187.7MB
+   0e9ec008394e Downloading 187.7MB
+   0e9ec008394e Downloading 187.7MB
+   0e9ec008394e Downloading 187.7MB
+   0e9ec008394e Downloading 188.7MB
+   0e9ec008394e Downloading 188.7MB
+   0e9ec008394e Downloading 188.7MB
+   0e9ec008394e Downloading 188.7MB
+   0e9ec008394e Downloading 188.7MB
+   0e9ec008394e Downloading 188.7MB
+   0e9ec008394e Downloading 189.8MB
+   0e9ec008394e Downloading 189.8MB
+   0e9ec008394e Downloading 189.8MB
+   0e9ec008394e Downloading 189.8MB
+   0e9ec008394e Downloading 189.8MB
+   0e9ec008394e Downloading 190.8MB
+   0e9ec008394e Downloading 190.8MB
+   0e9ec008394e Downloading 190.8MB
+   0e9ec008394e Downloading 190.8MB
+   0e9ec008394e Downloading 190.8MB
+   0e9ec008394e Downloading 190.8MB
+   0e9ec008394e Downloading 190.8MB
+   0e9ec008394e Downloading 191.9MB
+   0e9ec008394e Downloading 191.9MB
+   0e9ec008394e Downloading 191.9MB
+   0e9ec008394e Downloading 191.9MB
+   0e9ec008394e Downloading 191.9MB
+   0e9ec008394e Downloading 191.9MB
+   0e9ec008394e Downloading 191.9MB
+   0e9ec008394e Downloading 192.9MB
+   0e9ec008394e Downloading 192.9MB
+   0e9ec008394e Downloading 192.9MB
+   0e9ec008394e Downloading 192.9MB
+   0e9ec008394e Downloading 192.9MB
+   0e9ec008394e Downloading 192.9MB
+   0e9ec008394e Downloading 192.9MB
+   0e9ec008394e Downloading 194MB
+   0e9ec008394e Downloading 194MB
+   0e9ec008394e Downloading 194MB
+   0e9ec008394e Downloading 194MB
+   0e9ec008394e Downloading 194MB
+   0e9ec008394e Downloading 194MB
+   0e9ec008394e Downloading 194MB
+   0e9ec008394e Downloading 194MB
+   0e9ec008394e Downloading 194MB
+   0e9ec008394e Downloading 195MB
+   0e9ec008394e Downloading 195MB
+   0e9ec008394e Downloading 195MB
+   0e9ec008394e Downloading 195MB
+   0e9ec008394e Downloading 195MB
+   0e9ec008394e Downloading 195MB
+   0e9ec008394e Downloading 196.1MB
+   0e9ec008394e Downloading 196.1MB
+   0e9ec008394e Downloading 196.1MB
+   0e9ec008394e Downloading 196.1MB
+   0e9ec008394e Downloading 196.1MB
+   0e9ec008394e Downloading 196.1MB
+   0e9ec008394e Downloading 197.1MB
+   0e9ec008394e Downloading 197.1MB
+   0e9ec008394e Downloading 197.1MB
+   0e9ec008394e Downloading 197.1MB
+   0e9ec008394e Downloading 197.1MB
+   0e9ec008394e Downloading 197.1MB
+   0e9ec008394e Downloading 197.1MB
+   0e9ec008394e Downloading 198.2MB
+   0e9ec008394e Downloading 198.2MB
+   0e9ec008394e Downloading 198.2MB
+   0e9ec008394e Downloading 198.2MB
+   0e9ec008394e Downloading 198.2MB
+   0e9ec008394e Downloading 198.2MB
+   0e9ec008394e Downloading 198.2MB
+   0e9ec008394e Downloading 199.2MB
+   0e9ec008394e Downloading 199.2MB
+   0e9ec008394e Downloading 199.2MB
+   0e9ec008394e Downloading 199.2MB
+   0e9ec008394e Downloading 199.2MB
+   0e9ec008394e Downloading 199.2MB
+   0e9ec008394e Downloading 200.3MB
+   0e9ec008394e Downloading 200.3MB
+   0e9ec008394e Downloading 200.3MB
+   0e9ec008394e Downloading 200.3MB
+   0e9ec008394e Downloading 200.3MB
+   0e9ec008394e Downloading 200.3MB
+   0e9ec008394e Downloading 200.3MB
+   0e9ec008394e Downloading 201.3MB
+   0e9ec008394e Downloading 201.3MB
+   0e9ec008394e Downloading 201.3MB
+   0e9ec008394e Downloading 201.3MB
+   0e9ec008394e Downloading 201.3MB
+   0e9ec008394e Downloading 201.3MB
+   0e9ec008394e Downloading 201.3MB
+   0e9ec008394e Downloading 202.4MB
+   0e9ec008394e Downloading 202.4MB
+   0e9ec008394e Downloading 202.4MB
+   0e9ec008394e Downloading 202.4MB
+   0e9ec008394e Downloading 202.4MB
+   0e9ec008394e Downloading 202.4MB
+   0e9ec008394e Downloading 203.4MB
+   0e9ec008394e Downloading 203.4MB
+   0e9ec008394e Downloading 203.4MB
+   0e9ec008394e Downloading 203.4MB
+   0e9ec008394e Downloading 203.4MB
+   0e9ec008394e Downloading 203.4MB
+   0e9ec008394e Downloading 204.5MB
+   0e9ec008394e Downloading 204.5MB
+   0e9ec008394e Downloading 204.5MB
+   0e9ec008394e Downloading 204.5MB
+   0e9ec008394e Downloading 204.5MB
+   0e9ec008394e Downloading 204.5MB
+   0e9ec008394e Downloading 204.5MB
+   0e9ec008394e Downloading 205.5MB
+   0e9ec008394e Downloading 205.5MB
+   0e9ec008394e Downloading 205.5MB
+   0e9ec008394e Downloading 205.5MB
+   0e9ec008394e Downloading 205.5MB
+   0e9ec008394e Downloading 205.5MB
+   0e9ec008394e Downloading 205.5MB
+   0e9ec008394e Downloading 205.5MB
+   0e9ec008394e Downloading 206.6MB
+   0e9ec008394e Downloading 206.6MB
+   0e9ec008394e Downloading 206.6MB
+   0e9ec008394e Downloading 206.6MB
+   0e9ec008394e Downloading 206.6MB
+   0e9ec008394e Downloading 206.6MB
+   0e9ec008394e Downloading 207.6MB
+   0e9ec008394e Downloading 207.6MB
+   0e9ec008394e Downloading 207.6MB
+   0e9ec008394e Downloading 207.6MB
+   0e9ec008394e Downloading 207.6MB
+   0e9ec008394e Downloading 207.6MB
+   0e9ec008394e Downloading 208.7MB
+   0e9ec008394e Downloading 208.7MB
+   0e9ec008394e Downloading 208.7MB
+   0e9ec008394e Downloading 208.7MB
+   0e9ec008394e Downloading 208.7MB
+   0e9ec008394e Downloading 208.7MB
+   0e9ec008394e Downloading 208.7MB
+   0e9ec008394e Downloading 209.7MB
+   0e9ec008394e Downloading 209.7MB
+   0e9ec008394e Downloading 209.7MB
+   0e9ec008394e Downloading 209.7MB
+   0e9ec008394e Downloading 209.7MB
+   0e9ec008394e Downloading 209.7MB
+   0e9ec008394e Downloading 209.7MB
+   0e9ec008394e Downloading 209.7MB
+   0e9ec008394e Downloading 210.8MB
+   0e9ec008394e Downloading 210.8MB
+   0e9ec008394e Downloading 210.8MB
+   0e9ec008394e Downloading 210.8MB
+   0e9ec008394e Downloading 210.8MB
+   0e9ec008394e Downloading 210.8MB
+   0e9ec008394e Downloading 210.8MB
+   0e9ec008394e Downloading 211.8MB
+   0e9ec008394e Downloading 211.8MB
+   0e9ec008394e Downloading 211.8MB
+   0e9ec008394e Downloading 211.8MB
+   0e9ec008394e Downloading 211.8MB
+   0e9ec008394e Downloading 211.8MB
+   0e9ec008394e Downloading 211.8MB
+   0e9ec008394e Downloading 211.8MB
+   0e9ec008394e Downloading 211.8MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 212.9MB
+   0e9ec008394e Downloading 213.9MB
+   0e9ec008394e Downloading 213.9MB
+   0e9ec008394e Downloading 213.9MB
+   0e9ec008394e Downloading 213.9MB
+   0e9ec008394e Downloading 213.9MB
+   0e9ec008394e Downloading 213.9MB
+   0e9ec008394e Downloading 213.9MB
+   0e9ec008394e Downloading 215MB
+   0e9ec008394e Downloading 215MB
+   0e9ec008394e Downloading 215MB
+   0e9ec008394e Downloading 215MB
+   0e9ec008394e Downloading 215MB
+   0e9ec008394e Downloading 215MB
+   0e9ec008394e Downloading 215MB
+   0e9ec008394e Downloading 216MB
+   0e9ec008394e Downloading 216MB
+   0e9ec008394e Downloading 216MB
+   0e9ec008394e Downloading 216MB
+   0e9ec008394e Downloading 216MB
+   0e9ec008394e Downloading 216MB
+   0e9ec008394e Downloading 216MB
+   0e9ec008394e Downloading 217.1MB
+   0e9ec008394e Downloading 217.1MB
+   0e9ec008394e Downloading 217.1MB
+   0e9ec008394e Downloading 217.1MB
+   0e9ec008394e Downloading 217.1MB
+   0e9ec008394e Downloading 217.1MB
+   0e9ec008394e Downloading 217.1MB
+   0e9ec008394e Downloading 217.1MB
+   0e9ec008394e Downloading 217.1MB
+   0e9ec008394e Downloading 217.1MB
+   0e9ec008394e Downloading 218.1MB
+   0e9ec008394e Downloading 218.1MB
+   0e9ec008394e Downloading 218.1MB
+   0e9ec008394e Downloading 218.1MB
+   0e9ec008394e Downloading 218.1MB
+   0e9ec008394e Downloading 218.1MB
+   0e9ec008394e Downloading 219.2MB
+   0e9ec008394e Downloading 219.2MB
+   0e9ec008394e Downloading 219.2MB
+   0e9ec008394e Downloading 219.2MB
+   0e9ec008394e Downloading 219.2MB
+   0e9ec008394e Downloading 219.2MB
+   0e9ec008394e Downloading 220.2MB
+   0e9ec008394e Downloading 220.2MB
+   0e9ec008394e Downloading 220.2MB
+   0e9ec008394e Downloading 220.2MB
+   0e9ec008394e Downloading 220.2MB
+   0e9ec008394e Downloading 220.2MB
+   0e9ec008394e Downloading 220.2MB
+   0e9ec008394e Downloading 220.2MB
+   0e9ec008394e Downloading 221.2MB
+   0e9ec008394e Downloading 221.2MB
+   0e9ec008394e Downloading 221.2MB
+   0e9ec008394e Downloading 221.2MB
+   0e9ec008394e Downloading 221.2MB
+   0e9ec008394e Downloading 221.2MB
+   0e9ec008394e Downloading 221.2MB
+   0e9ec008394e Downloading 221.2MB
+   0e9ec008394e Downloading 221.2MB
+   0e9ec008394e Downloading 221.2MB
+   0e9ec008394e Downloading 222.3MB
+   0e9ec008394e Downloading 222.3MB
+   0e9ec008394e Downloading 222.3MB
+   0e9ec008394e Downloading 222.3MB
+   0e9ec008394e Downloading 222.3MB
+   0e9ec008394e Downloading 222.3MB
+   0e9ec008394e Downloading 222.3MB
+   0e9ec008394e Downloading 222.3MB
+   0e9ec008394e Downloading 222.3MB
+   0e9ec008394e Downloading 222.3MB
+   0e9ec008394e Downloading 222.3MB
+   0e9ec008394e Downloading 223.3MB
+   0e9ec008394e Downloading 223.3MB
+   0e9ec008394e Downloading 223.3MB
+   0e9ec008394e Downloading 223.3MB
+   0e9ec008394e Downloading 223.3MB
+   0e9ec008394e Downloading 223.3MB
+   0e9ec008394e Downloading 224.4MB
+   0e9ec008394e Downloading 224.4MB
+   0e9ec008394e Downloading 224.4MB
+   0e9ec008394e Downloading 224.4MB
+   0e9ec008394e Downloading 224.4MB
+   0e9ec008394e Downloading 224.4MB
+   0e9ec008394e Downloading 224.4MB
+   0e9ec008394e Downloading 224.4MB
+   0e9ec008394e Downloading 225.4MB
+   0e9ec008394e Downloading 225.4MB
+   0e9ec008394e Downloading 225.4MB
+   0e9ec008394e Downloading 225.4MB
+   0e9ec008394e Downloading 225.4MB
+   0e9ec008394e Downloading 225.4MB
+   0e9ec008394e Downloading 225.4MB
+   0e9ec008394e Downloading 226.5MB
+   0e9ec008394e Downloading 226.5MB
+   0e9ec008394e Downloading 226.5MB
+   0e9ec008394e Downloading 226.5MB
+   0e9ec008394e Downloading 226.5MB
+   0e9ec008394e Downloading 226.5MB
+   0e9ec008394e Downloading 226.5MB
+   0e9ec008394e Downloading 226.5MB
+   0e9ec008394e Downloading 226.5MB
+   0e9ec008394e Downloading 226.5MB
+   0e9ec008394e Downloading 227.5MB
+   0e9ec008394e Downloading 227.5MB
+   0e9ec008394e Downloading 227.5MB
+   0e9ec008394e Downloading 227.5MB
+   0e9ec008394e Downloading 227.5MB
+   0e9ec008394e Downloading 227.5MB
+   0e9ec008394e Downloading 228.6MB
+   0e9ec008394e Downloading 228.6MB
+   0e9ec008394e Downloading 228.6MB
+   0e9ec008394e Downloading 228.6MB
+   0e9ec008394e Downloading 228.6MB
+   0e9ec008394e Downloading 228.6MB
+   0e9ec008394e Downloading 229.6MB
+   0e9ec008394e Download complete 0B
+   0e9ec008394e Extracting 1B
+   0e9ec008394e Extracting 1B
+   0e9ec008394e Extracting 1B
+   0e9ec008394e Extracting 1B
+   0e9ec008394e Extracting 1B
+   0e9ec008394e Extracting 1B
+   0e9ec008394e Extracting 1B
+   0e9ec008394e Extracting 1B
+   0e9ec008394e Extracting 1B
+   0e9ec008394e Extracting 1B
+   0e9ec008394e Extracting 1B
+   0e9ec008394e Extracting 2B
+   0e9ec008394e Extracting 2B
+   0e9ec008394e Extracting 2B
+   0e9ec008394e Extracting 2B
+   0e9ec008394e Extracting 2B
+   0e9ec008394e Extracting 2B
+   0e9ec008394e Extracting 2B
+   0e9ec008394e Extracting 2B
+   0e9ec008394e Extracting 2B
+   0e9ec008394e Extracting 2B
+   0e9ec008394e Extracting 3B
+   0e9ec008394e Extracting 3B
+   0e9ec008394e Extracting 3B
+   0e9ec008394e Extracting 3B
+   0e9ec008394e Extracting 3B
+   0e9ec008394e Extracting 3B
+   0e9ec008394e Extracting 3B
+   0e9ec008394e Extracting 3B
+   0e9ec008394e Extracting 3B
+   0e9ec008394e Extracting 3B
+   0e9ec008394e Extracting 4B
+   0e9ec008394e Extracting 4B
+   0e9ec008394e Extracting 4B
+   0e9ec008394e Extracting 4B
+   0e9ec008394e Extracting 4B
+   0e9ec008394e Extracting 4B
+   0e9ec008394e Extracting 4B
+   0e9ec008394e Extracting 4B
+   0e9ec008394e Extracting 4B
+   0e9ec008394e Extracting 4B
+   0e9ec008394e Extracting 5B
+   0e9ec008394e Extracting 5B
+   0e9ec008394e Extracting 5B
+   0e9ec008394e Extracting 5B
+   0e9ec008394e Extracting 5B
+   0e9ec008394e Pull complete 0B
+   Image ghcr.io/mlflow/mlflow:v3.4.0 Pulled 
+   Volume sentiment-app_mlflow-data Creating 
+   Volume sentiment-app_mlflow-data Creating 
+   Volume sentiment-app_mlflow-data Created 
+   Volume sentiment-app_mlflow-data Created 
+   Container sentiment-app-mlflow-1 Creating 
+   Container sentiment-app-mlflow-1 Created 
+   Container sentiment-app-mlflow-1 Starting 
+   Container sentiment-app-mlflow-1 Started 
+  (code de sortie 0)
+  code HTTP de MLflow : 200
+> docker compose --profile tracking ps
+  NAME                     IMAGE                          COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+  sentiment-app-api-1      sentiment-api:tp6              "uvicorn api.main:ap…"   api       3 minutes ago   Up 3 minutes (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+  sentiment-app-mlflow-1   ghcr.io/mlflow/mlflow:v3.4.0   "mlflow server --hos…"   mlflow    8 seconds ago   Up 8 seconds             0.0.0.0:5000->5000/tcp, [::]:5000->5000/tcp
+  sentiment-app-ui-1       sentiment-ui:tp6               "streamlit run ui/ap…"   ui        4 minutes ago   Up 3 minutes (healthy)   0.0.0.0:8501->8501/tcp, [::]:8501->8501/tcp
+  (code de sortie 0)
+> docker compose --profile tracking down
+   Container sentiment-app-mlflow-1 Stopping 
+   Container sentiment-app-ui-1 Stopping 
+   Container sentiment-app-ui-1 Stopped 
+   Container sentiment-app-ui-1 Removing 
+   Container sentiment-app-ui-1 Removed 
+   Container sentiment-app-api-1 Stopping 
+   Container sentiment-app-api-1 Stopped 
+   Container sentiment-app-api-1 Removing 
+   Container sentiment-app-api-1 Removed 
+   Container sentiment-app-mlflow-1 Stopped 
+   Container sentiment-app-mlflow-1 Removing 
+   Container sentiment-app-mlflow-1 Removed 
+   Network sentiment-app_backend Removing 
+   Network sentiment-app_backend Removed 
+  (code de sortie 0)
+> docker volume ls
+  DRIVER    VOLUME NAME
+  local     1bb64630c0bb293a34a1a01066b5a7106b5b7c338009246b2cc8f51ba9b2a553
+  local     2aeb605a7bb17d073992b3a521ad3b9081a48f6adbc34c58b4390d8f6c2e1929
+  local     5c45ed7c81e55ad9b6539da4f402265451252ae50488148b35bb6b466e0c0fb3
+  local     24efd77bf2aa1d78b48b238468c4f0b38ab0ba9561f39607414134fbac72fb22
+  local     747b185d66f6d45ef48bfc2b4dd86c880be75e4099622b5d470cb76e23233d88
+  local     4290cc2e2cb33e54c4bc9060c6bf14bd49def94cfcbbcc9a35c4349d63431695
+  local     aaf3bb8130652d2168c2d49340224623a36768efa286b94cbf2ba98c26ddb725
+  local     amazon-demand-platform_minio_data
+  local     amazon-demand-platform_pg_dwh
+  local     amazon-demand-platform_pg_meta
+  local     de68bc9ad6a2bbf8bcf31c4178f40d9b40520ccc0ca120b046d04075a1a5af49
+  local     f9ae49bdaca2ee98d01b684db030576053a831e4bf70ac88790c43df1534bdbc
+  local     sentiment-app_mlflow-data
+  (code de sortie 0)
+
+==== T12 : test de reception et tests ====
+> python scripts\smoke_test.py
+  == Test de réception TP6 ==
+  1) Démarrage : docker compose up -d --wait --wait-timeout 180 --build
+    [OK    ] docker compose up --wait (services healthy)
+  2) API
+    [OK    ] GET /health répond 200 (code 200)
+    [OK    ] l'API annonce son modèle ({"status":"OK","model":"tfidf-logreg (models/sentiment.joblib)"})
+    [OK    ] POST /predict avis positif (pas NEGATIVE) ({"label":"POSITIVE","score":0.777,"text":"Livraison rapide, produit conforme, tr)
+    [OK    ] POST /predict avis négatif (pas POSITIVE) ({"label":"NEGATIVE","score":0.7465,"text":"Produit cassé et service injoignable,)
+    [OK    ] POST /predict texte vide refusé (422) (code 422)
+  3) Interface
+    [OK    ] Streamlit répond (/_stcore/health) (code 200)
+  4) Hygiène de l'image
+    [OK    ] l'API ne tourne pas en root (uid 10001)
+    [OK    ] aucun .env dans l'image
+  
+  5) Arrêt : docker compose down
+  
+  Résultat : 9/9 vérifications réussies
+> python -m pytest -q
+  ........................................................................ [ 48%]
+  ........................................................................ [ 96%]
+  ......                                                                   [100%]
+  =========================== short test summary info ===========================
+  SKIPPED [1] tests\test_paquet.py:17: paquet non installé : python scripts/verifier_livrable.py
+  150 passed, 1 skipped in 24.03s
+
+==== Fin ====
+> docker image ls sentiment-api
+  IMAGE               ID             DISK USAGE   CONTENT SIZE   EXTRA
+  sentiment-api:tp6   3737ce605096        619MB          143MB        
+  sentiment-api:v1    c756e2dc2016        777MB          222MB        
+  sentiment-api:v2    3e957f57f987        602MB          139MB        
+  sentiment-api:v3    f6b3af8ecded        619MB          143MB        
+  (code de sortie 0)
+> docker image ls sentiment-ui
+  IMAGE              ID             DISK USAGE   CONTENT SIZE   EXTRA
+  sentiment-ui:tp6   51f7b359ff28        806MB          184MB        
+  (code de sortie 0)
+> docker system df
+  TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+  Images          20        14        18.68GB   2.901GB (15%)
+  Containers      15        2         607.7MB   403.8MB (66%)
+  Local Volumes   13        12        368.4MB   442.4kB (0%)
+  Build Cache     158       0         31.88GB   21.24GB
+  (code de sortie 0)
+Journal complet : docs\mesures_tp6.txt
