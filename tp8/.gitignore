@@ -2,3 +2,4 @@ local_outputs/
 pipeline.yaml
 journal.txt
 __pycache__/
+pipeline_cluster.yaml

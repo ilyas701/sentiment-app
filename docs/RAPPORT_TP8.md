@@ -150,3 +150,48 @@ Le refus et la promotion ne s'affichent jamais ensemble, car `dsl.If` et `dsl.El
 ## Réponses aux questions 1 à 5
 
 À compléter.
+
+## Interface Kubeflow (partie facultative, T6 à T10)
+
+Le même pipeline a été exécuté sur un cluster Kubernetes local (Docker Desktop, kubeadm, v1.36.1) avec Kubeflow Pipelines 2.18.3. L'image `tp8-kfp:cluster` contient les bibliothèques et les données.
+
+### Exécutions
+
+| Exécution | Seuil | Durée | Résultat |
+| --- | --- | --- | --- |
+| Première | 0,80 | 4 min 27 s | `promouvoir` exécutée, `signaler_refus` ignorée |
+| Deuxième | 0,85 | 1 min 40 s | `signaler_refus` exécutée, `promouvoir` ignorée ; les autres étapes viennent du cache |
+| Troisième | 0,80 | 1 min 41 s | Relance au premier seuil, avec le cache |
+
+![Durées des trois exécutions](images/kfp_durees.png)
+
+Promotion au seuil 0,80 :
+
+![Graphe de la promotion](images/kfp_promotion.png)
+
+Refus au seuil 0,85 :
+
+![Graphe du refus](images/kfp_refus.png)
+
+Le journal de `signaler-refus` contient : `Refus : F1 = 0.8445, sous le seuil 0.85`.
+
+Dans la liste des exécutions, la promotion et le refus ont la même coche verte. Il faut ouvrir le graphe pour les distinguer : c'est le silence déjà observé au T3.
+
+### Réponses aux questions du T10
+
+**1. Durée au T1 et au T8.** Le pipeline dure 9,7 s au T1 et 4 min 27 s sur le cluster. À nombre d'essais égal (quatre), c'est 12,0 s en local contre 267 s, soit environ 22 fois plus. Le calcul est le même. La différence vient surtout du démarrage des pods : chaque étape a le sien, avec en plus des pods qui la préparent. Le cache ramène la durée à 1 min 40 s, mais ne supprime pas ce coût.
+
+**2. Essais en même temps.** Oui. Sur la capture ci-dessous, les quatre `entrainer` (`for-loop-2.0` à `for-loop-2.3`) sont en cours au même moment. C'est possible car aucun ne dépend d'un autre. En local, ils passaient l'un après l'autre.
+
+![Les quatre essais en cours](images/kfp_essais_paralleles.png)
+
+**3. Données dans l'image.** Un pod ne voit pas le dossier `tp8` de notre poste : sans les données dans l'image, `preparer` ne trouverait pas le fichier CSV. Pour 290 avis, c'est simple. Avec 10 Go, l'image serait très lourde et il faudrait la reconstruire à chaque changement des données. Nous mettrions plutôt les données dans un stockage partagé (par exemple compatible S3), versionnées avec DVC, et le pipeline recevrait seulement leur adresse dans le paramètre `source`.
+
+**4. Kubeflow et MLflow.** L'interface Kubeflow montre l'enchaînement : le graphe, l'état et le journal de chaque étape, la branche ignorée, les étapes reprises du cache. MLflow ne montre pas cet enchaînement. Il sert à comparer les essais (paramètres et scores côte à côte) et à ranger les versions du modèle, avec l'alias `champion` du TP 5. Les deux outils se complètent.
+
+### Difficultés rencontrées
+
+| Message | Cause | Correction |
+| --- | --- | --- |
+| `Startup probe failed: HTTP probe failed with statuscode: 404` | `env/dev`, en version 2.18.3, installe les images `master`, qui ne répondent pas à `/apis/v1beta1/healthz` | Installer `env/platform-agnostic?ref=2.18.3` |
+| `AutoMigrate failed: Error 1068 (42000): Multiple primary key defined` | La base avait déjà été préparée par la version `master` | Arrêter `ml-pipeline`, supprimer la base `mlpipeline`, puis relancer |
