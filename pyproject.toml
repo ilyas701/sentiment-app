@@ -44,6 +44,7 @@ select = ["E4", "E7", "E9", "F", "I", "B"]
 "rag/eval.py" = ["E741"]
 "rag/chunking.py" = ["E741"]
 "rag/retrieve.py" = ["B905"]
+"tp8/lancer.py" = ["I001"]
 
 [tool.mypy]
 python_version = "3.11"
